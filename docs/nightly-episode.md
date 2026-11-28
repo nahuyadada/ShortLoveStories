@@ -1,13 +1,17 @@
 # Nightly episode runbook
 
 The scheduled nightly session follows this, start to finish, without asking questions.
-Goal: by morning, one new two-part story is rendered, checked and sent to the owner, who
-posts it to TikTok by hand and says **"post"** to publish it on YouTube.
+Goal: by 6:00 AM Manila time, one new two-part story is rendered, checked and sent to the
+owner. **The owner uploads to TikTok and YouTube themselves. Never upload or post anything
+unless the owner explicitly asks in that session.**
 
 ## 1. Pick the story
-- Work on the repo's main branch: `git pull`.
-- Take the first unchecked item in `stories/backlog.md`. The next episode id is the next
-  free number: `episodes/NNN-<slug>/`.
+- Nightly sessions push to their own branches, so first collect every episode that exists on
+  any branch: `git fetch origin '+refs/heads/*:refs/remotes/origin/*'` then
+  `for b in $(git for-each-ref --format='%(refname)' refs/remotes/origin); do git ls-tree --name-only $b episodes/; done | sort -u`.
+- Take the first item in `stories/backlog.md` that is unchecked **and** whose premise has no
+  episode yet (compare by slug/premise). The next episode id is the next free number across
+  all branches: `episodes/NNN-<slug>/`.
 - If the backlog has fewer than 5 unchecked items, add 10 new original premises in the same
   format (popular trope, new story, a counter, a Part 1 cliffhanger). Only premises that fit
   the existing sets.
@@ -64,10 +68,10 @@ In `episodes/NNN-<slug>/out/`:
 ## 6. Deliver
 - `SendUserFile` with `status: "proactive"`: `out/part1.mp4`, `out/part2.mp4` and
   `out/tiktok.txt`.
-- `PushNotification`: "Story NNN is ready: <screenTitle>. Reply 'post' to publish on YouTube."
-- Then stop and wait.
+- `PushNotification`: "Story NNN is ready: <screenTitle>. Part 1 + Part 2 and captions are in the session."
+- Then stop. Do not upload.
 
-## 7. When the owner says "post"
+## 7. Only if the owner asks for a YouTube upload
 - `bash scripts/check-youtube.sh`, then
   `python3 -I tools/youtube_upload.py out/part1.mp4 out/part1-post.json`.
 - Part 2: set `publishAt` in `part2-post.json` to the owner's chosen delay (default +3 h)
