@@ -2,3 +2,5 @@ episodes/*/build/
 .hyperframes/
 node_modules/
 __pycache__/
+episodes/*/out/work-*/
+episodes/*/out/.*.hf-transaction-*/
