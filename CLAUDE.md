@@ -46,7 +46,7 @@ profile for the next part.
 ## Daily workflow
 - A nightly scheduled session follows `docs/nightly-episode.md`: next premise from
   `stories/backlog.md` -> script + spec -> `bash scripts/make-episode.sh episodes/<id>` ->
-  review -> post files -> send the MP4s and TikTok text to the owner -> wait.
+  review -> post files -> upload to YouTube -> send the MP4s and the post kit to the owner.
 - **YouTube is uploaded automatically** by the nightly run (owner's instruction): Part 1 public
   right away, Part 2 scheduled +3 h with a link to Part 1 (`tools/youtube_upload.py`).
 - **TikTok is posted by the owner by hand.** Never post to TikTok. The nightly run sends
