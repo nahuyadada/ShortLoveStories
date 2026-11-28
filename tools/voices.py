@@ -13,6 +13,8 @@ line's duration and a 15 fps loudness envelope (0..1) used for mouth movement.
 """
 import json, os, re, subprocess, sys, time
 import numpy as np, soundfile as sf
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tighten import tighten  # noqa: E402
 
 lines_path, kokoro_dir, out_dir = sys.argv[1], sys.argv[2], sys.argv[3]
 only = set(sys.argv[4].split(",")) if len(sys.argv) > 4 else None
@@ -109,6 +111,8 @@ for line in data["lines"]:
                     f"{out_dir}/{lid}.wav"], check=True)
     os.remove(tmp)
     a, sr = sf.read(f"{out_dir}/{lid}.wav", dtype="float32")
+    a = tighten(a, sr, 0.26)
+    sf.write(f"{out_dir}/{lid}.wav", a, sr)
     manifest[lid] = {"file": f"{lid}.wav", "speaker": line["speaker"], "text": text,
                      "duration": round(len(a) / sr, 3), "env": envelope(a, sr)}
     json.dump(manifest, open(manifest_path, "w"), indent=1)

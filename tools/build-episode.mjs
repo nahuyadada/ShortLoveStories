@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { resolve, join, dirname } from 'node:path';
 import { mkdirSync, writeFileSync, readFileSync, copyFileSync, existsSync } from 'node:fs';
 import { sketchbook, notebook } from '../engine/overlays.js';
+import { execFileSync } from 'node:child_process';
 
 const [specPath, part = 'part1'] = process.argv.slice(2);
 const ep = (await import(pathToFileURL(resolve(specPath)).href)).default;
@@ -20,7 +21,7 @@ copyFileSync(join(ROOT, 'engine/rig.js'), join(out, 'assets/lib/rig.js'));
 copyFileSync(join(ROOT, 'engine/stage.js'), join(out, 'assets/lib/stage.js'));
 copyFileSync(join(ROOT, 'engine/fonts/PatrickHand.woff2'), join(out, 'assets/fonts/PatrickHand.woff2'));
 
-const PRE = 0.12, POST = 0.38;
+const PRE = 0.04, POST = 0.16, POST_NARRATOR = 0.24;
 const PANEL_TOP = 556, PANEL_H = 608;
 const PLUM = '#2A2433', PINK = '#E0566F';
 const SPEAKER_COLORS = { leo: '#2F5D50', mira: '#E0566F', theo: '#C98A12', teacher: '#5B6F8C', kidleo: '#2F5D50', kidmira: '#E0566F' };
@@ -38,7 +39,7 @@ const scenes = ep[part].map((scene) => {
       const id = `${scene.id}-${i}`;
       const m = vo[id];
       if (!m) throw new Error(`missing voice line ${id}; run tools/voices.py`);
-      dur = PRE + m.duration + POST;
+      dur = PRE + m.duration + (b.gap != null ? b.gap : b.say === 'narrator' ? POST_NARRATOR : POST);
       line = { id, start: start + PRE, dur: m.duration, speaker: b.say, text: b.text, env: m.env, file: m.file };
     } else dur = b.hold;
     t += dur;
@@ -264,6 +265,22 @@ for (const s of scenes) for (const b of s.beats) if (b.line) {
   copyFileSync(join(epDir, 'build/vo', b.line.file), join(out, 'assets/vo', b.line.file));
   audio += `    <audio id="vo-${b.line.id}" class="clip" src="assets/vo/${b.line.file}" data-start="${r3(s.at + b.line.start)}" data-duration="${r3(b.line.dur)}" data-track-index="2" data-volume="1"></audio>\n`;
 }
+// background music: loudness-matched copies, placed over scene ranges
+let music = '';
+const credits = [];
+mkdirSync(join(out, 'assets/music'), { recursive: true });
+const creditsDb = JSON.parse(readFileSync(join(ROOT, 'music/kevin-macleod/CREDITS.json'), 'utf8'));
+(((ep.music || {})[part]) || []).forEach((m, k) => {
+  const a = scenes.find((s) => s.id === m.from), b = scenes.find((s) => s.id === m.to);
+  const start = Math.max(0, r3(a.at - (m.lead || 0)));
+  const endT = k === ((ep.music[part]).length - 1) ? TOTAL : r3(b.at + b.duration + 0.6);
+  const dst = join(out, 'assets/music', m.file.replace(/\.mp3$/, '.m4a'));
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', join(ROOT, 'music/kevin-macleod', m.file), '-vn', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', dst]);
+  music += `    <audio id="bgm-${k}" class="clip" src="assets/music/${m.file.replace(/\.mp3$/, '.m4a')}" data-start="${start}" data-duration="${r3(Math.min(endT, TOTAL) - start)}" data-media-start="${m.mediaStart || 0}" data-track-index="4" data-volume="${m.volume}" data-fade-in="${m.fadeIn}" data-fade-out="${m.fadeOut}"></audio>\n`;
+  if (creditsDb[m.file]) credits.push(creditsDb[m.file].credit);
+});
+writeFileSync(join(out, 'credits.txt'), credits.join('\n') + '\n');
+
 const index = `<!doctype html>
 <html>
   <head>
@@ -278,7 +295,7 @@ const index = `<!doctype html>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="${TOTAL}" data-width="1080" data-height="1920">
     <div id="frame" data-composition-id="frame" data-composition-src="compositions/frame.html" data-start="0" data-duration="${TOTAL}" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
-${hosts}${audio}    </div>
+${hosts}${audio}${music}    </div>
     <script>
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = gsap.timeline({ paused: true });

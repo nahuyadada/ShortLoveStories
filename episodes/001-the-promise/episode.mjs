@@ -8,6 +8,13 @@ export default {
   title: "What if the girl you promised to marry at age 7 transferred into your class… and acted like she'd never met you?",
   // Short on-screen hook (the full title is too long for the vertical frame).
   screenTitle: 'What if the girl you promised to marry pretended she never met you?',
+  // Background music (Kevin MacLeod, CC BY 4.0; credit goes in each post's description).
+  music: {
+    part1: [
+      { file: 'Easy_Lemon.mp3', from: 'promise', to: 'art', volume: 0.16, fadeIn: 0.6, fadeOut: 1.4 },
+      { file: 'Heartwarming.mp3', from: 'notebook', to: 'notebook', volume: 0.2, fadeIn: 1.2, fadeOut: 1.5, lead: 0.8 },
+    ],
+  },
   // Voices: VoxCPM2 clones of these Kokoro reference voices (tools/voices.py).
   voices: {
     narrator: { kokoro: 'am_liam' },
@@ -32,12 +39,12 @@ export default {
       id: 'promise', set: 'riverside', mood: 'sepia',
       actors: { kidleo: { x: -0.5, z: 0.6 }, kidmira: { x: 0.5, z: 0.65 } },
       beats: [
-        { hold: 1.2, shot: 'wide', face: { kidleo: 'neutral', kidmira: 'happy' }, label: '10 years ago' },
+        { hold: 0.7, shot: 'wide', face: { kidleo: 'neutral', kidmira: 'happy' }, label: '10 years ago' },
         { say: 'narrator', text: 'When I was seven, a girl named Mira put a bottle-cap ring on my finger.', shot: 'two' },
         { say: 'kidmira', text: 'When I turn seventeen, meet me here. Then we get married. Promise?', shot: 'closeR', face: { kidmira: 'hopeful' } },
         { say: 'kidleo', text: 'Promise!', shot: 'closeL', cut: true, face: { kidleo: 'grin' } },
         { say: 'narrator', text: 'A week later, her family moved away. No phone number. No address. Just a bottle cap… and a date.', shot: 'wide', face: { kidleo: 'neutral', kidmira: 'happy' } },
-        { hold: 2.0, shot: 'wide', counter: { label: 'DAYS UNTIL HER 17TH BIRTHDAY', from: 3650, to: 46, roll: 2.0 } },
+        { hold: 1.5, shot: 'wide', counter: { label: 'DAYS UNTIL HER 17TH BIRTHDAY', from: 3650, to: 46, roll: 1.2 } },
       ],
     },
     {
@@ -47,11 +54,11 @@ export default {
       beats: [
         { say: 'narrator', text: 'Ten years later, I still had the ring. I also had forty-five days left… and zero plans.', shot: 'close:leo', face: { leo: 'deadpan' } },
         { say: 'teacher', text: 'Everyone, please welcome our new transfer student.', shot: 'door', cut: true, move: { mira: { x: 1.1, z: 0.4, dur: 2.2 } } },
-        { hold: 0.9, shot: 'closeL', cut: true, face: { leo: 'shocked' } },
+        { hold: 0.55, shot: 'closeL', cut: true, face: { leo: 'shocked' } },
         { say: 'narrator', text: 'It was her. Same eyes. Same little hair clip.', shot: 'closeR', face: { mira: 'neutral' } },
         { say: 'leo', text: "Mira! Hi! It's me!", shot: 'two', face: { leo: 'excited' }, pose: { leo: 'wave' } },
         { say: 'mira', text: 'Sorry… have we met?', shot: 'closeR', cut: true, face: { mira: 'cold' } },
-        { hold: 0.8, shot: 'closeL', cut: true, face: { leo: 'crushed' }, pose: { leo: 'down' } },
+        { hold: 0.6, shot: 'closeL', cut: true, face: { leo: 'crushed' }, pose: { leo: 'down' } },
         { say: 'narrator', text: 'She looked right through me.', shot: 'two', face: { mira: 'lookaway' } },
       ],
     },
@@ -63,12 +70,12 @@ export default {
         { say: 'theo', text: 'Bro. Maybe she just forgot you. You were seven. You ate glue.', shot: 'two:leo,theo', face: { theo: 'smug', leo: 'crushed' } },
         { say: 'leo', text: 'I did not eat glue. …Much.', shot: 'close:leo', face: { leo: 'pouty' } },
         { say: 'narrator', text: 'So I made a plan. Operation: Remember Me.', shot: 'two:leo,theo', face: { leo: 'determined', theo: 'deadpan' }, title: 'OPERATION: REMEMBER ME' },
-        { hold: 1.6, shot: 'board', cut: true, face: { leo: 'proud' }, move: { leo: { x: 1.55, z: -3.0, dur: 0.01 } }, board: 'tree', label: 'Attempt 1' },
+        { hold: 1.15, shot: 'board', cut: true, face: { leo: 'proud' }, move: { leo: { x: 1.55, z: -3.0, dur: 0.01 } }, board: 'tree', label: 'Attempt 1' },
         { say: 'theo', text: "In math class? She thinks you're a lunatic.", shot: 'two:leo,theo', cut: true, move: { leo: { x: -1.0, z: 0.6, dur: 0.01 } }, face: { theo: 'deadpan', leo: 'nervous' } },
         { say: 'mira', text: 'Is that… a bottle cap?', shot: 'two', cut: true, face: { mira: 'squint', leo: 'excited' }, label: 'Attempt 2' },
         { say: 'leo', text: 'Yes! Does it remind you of anything?', shot: 'close:leo', face: { leo: 'sparkly' } },
         { say: 'mira', text: '…Soda?', shot: 'closeR', cut: true, face: { mira: 'deadpan' } },
-        { hold: 0.7, shot: 'closeL', cut: true, face: { leo: 'crushed' } },
+        { hold: 0.5, shot: 'closeL', cut: true, face: { leo: 'crushed' } },
         { say: 'teacher', text: 'Leo. Outside.', shot: 'two', cut: true, face: { leo: 'shocked', mira: 'neutral' }, label: 'Attempt 3', counter: { from: 44, to: 33, roll: 1.2 } },
         { say: 'narrator', text: 'Three plans. Three disasters.', shot: 'wide', face: { leo: 'crushed', theo: 'deadpan' } },
       ],
@@ -80,11 +87,11 @@ export default {
       beats: [
         { say: 'teacher', text: 'Art project partners: Leo and Mira. Theme: your hometown.', shot: 'two', face: { leo: 'shocked', mira: 'nervous' } },
         { say: 'narrator', text: 'Finally. Two hours a week, sitting right next to her.', shot: 'two', face: { leo: 'happy', mira: 'neutral' } },
-        { hold: 2.0, shot: 'two', overlay: 'sketchbook' },
+        { hold: 1.5, shot: 'two', overlay: 'sketchbook' },
         { say: 'leo', text: 'Wait. You said you never lived here. How do you know the river bends like that?', shot: 'closeL', cut: true, face: { leo: 'suspicious' } },
         { say: 'mira', text: 'I… saw it on a map.', shot: 'closeR', cut: true, face: { mira: 'nervous' } },
         { say: 'leo', text: 'There is a big tree right there. Kids used to make promises under it.', shot: 'two', face: { leo: 'neutral', mira: 'nervous' } },
-        { hold: 0.9, shot: 'closeR', cut: true, face: { mira: 'shocked' } },
+        { hold: 0.55, shot: 'closeR', cut: true, face: { mira: 'shocked' } },
         { say: 'mira', text: 'I have to go.', shot: 'closeR', face: { mira: 'sad' } },
         { say: 'narrator', text: 'Every time I got close… she ran.', shot: 'two', move: { mira: { x: 3.6, z: -0.4, dur: 1.6 } }, face: { leo: 'crushed' }, counter: { from: 33, to: 12, roll: 1.6 } },
       ],
@@ -96,12 +103,12 @@ export default {
       props: { bus: [{ t: 0, x: 2.4 }] },
       beats: [
         { say: 'leo', text: 'Mira, wait! You dropped…', shot: 'wide', face: { leo: 'excited', mira: 'sad' }, move: { mira: { x: 1.2, z: -0.35, dur: 1.2 }, leo: { x: -0.3, z: 0.8, dur: 1.4 } }, prop: 'notebookOnGround' },
-        { hold: 1.4, shot: 'closeL', face: { leo: 'neutral' }, hide: ['mira'] },
-        { hold: 2.6, shot: 'closeL', overlay: 'notebook' },
+        { hold: 0.8, shot: 'closeL', face: { leo: 'neutral' }, hide: ['mira'] },
+        { hold: 1.6, shot: 'closeL', overlay: 'notebook' },
         { say: 'narrator', text: 'It was my drawing. The one I gave her ten years ago.', shot: 'closeL', overlay: 'notebook' },
-        { hold: 0.6, shot: 'bus', cut: true, face: { mira: 'cry' }, onBus: 'mira' },
+        { hold: 0.5, shot: 'bus', cut: true, face: { mira: 'cry' }, onBus: 'mira' },
         { say: 'narrator', text: 'She remembered. All this time… she remembered.', shot: 'bus', busLeaves: true },
-        { hold: 2.6, shot: 'closeL', face: { leo: 'stunned' }, endCard: { line: 'So why is she pretending?', next: 'PART 2 →' } },
+        { hold: 2.4, shot: 'closeL', face: { leo: 'stunned' }, endCard: { line: 'So why is she pretending?', next: 'PART 2 →' } },
       ],
     },
   ],
