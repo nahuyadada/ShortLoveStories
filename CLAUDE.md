@@ -40,6 +40,11 @@ profile for the next part.
 - **Length:** every part is at least 65 s of real story (TikTok Creator Rewards only pays on
   videos over 1 minute). The builder pads short parts and warns; treat that warning as a bug.
 - **Pacing:** no dead air. Voice clips are auto-tightened (`tools/tighten.py`); keep holds short.
+- **Watermark (owner's rule):** every video carries `@ShortyRom` in four layers, all built in by
+  `tools/build-episode.mjs` (handle = `ep.handle` or `@ShortyRom`): a faint tiled pattern over the
+  scene panel, a semi-transparent handle that jumps between panel-edge spots every 3.2 s (hidden
+  on the end card), the handle printed on the counter ticket, and a clear pill under the panel
+  plus on the end card. Don't remove or weaken these.
 - **Music:** Kevin MacLeod tracks in `music/kevin-macleod/` (CC BY 4.0). Every post's
   description must carry the credit lines from `out/partN-credits.txt`.
 

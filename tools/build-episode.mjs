@@ -24,6 +24,7 @@ copyFileSync(join(ROOT, 'engine/fonts/PatrickHand.woff2'), join(out, 'assets/fon
 const PRE = 0.04, POST = 0.16, POST_NARRATOR = 0.24;
 const PANEL_TOP = 556, PANEL_H = 608;
 const PLUM = '#2A2433', PINK = '#E0566F';
+const HANDLE = ep.handle || '@ShortyRom';
 const SPEAKER_COLORS = { leo: '#2F5D50', mira: '#E0566F', theo: '#C98A12', teacher: '#5B6F8C', kidleo: '#2F5D50', kidmira: '#E0566F' };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const r3 = (v) => Math.round(v * 1000) / 1000;
@@ -171,7 +172,7 @@ function buildScene(s) {
     }
     if (b.endCard) {
       const id = `${sid}-end`;
-      html += `<div id="${id}" class="clip endcard" data-start="${r3(b.start + 0.5)}" data-duration="${r3(end - b.start - 0.5)}" data-track-index="2"><div class="end-in" id="${id}-in"><div class="end-line">${esc(b.endCard.line)}</div><div class="end-next">${esc(b.endCard.next)}</div></div></div>\n`;
+      html += `<div id="${id}" class="clip endcard" data-start="${r3(b.start + 0.5)}" data-duration="${r3(end - b.start - 0.5)}" data-track-index="2"><div class="end-in" id="${id}-in"><div class="end-line">${esc(b.endCard.line)}</div><div class="end-next">${esc(b.endCard.next)}</div><div class="end-handle">${esc(HANDLE)}</div></div></div>\n`;
       tweens += `tl.fromTo('#${id}-in', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, ${r3(b.start + 0.5)});\n`;
       tweens += `tl.fromTo('#${id}-in .end-next', { scale: 1 }, { scale: 1.08, duration: 0.35, yoyo: true, repeat: 1, ease: 'sine.inOut' }, ${r3(b.start + 1.3)});\n`;
     }
@@ -180,7 +181,7 @@ function buildScene(s) {
     const c = track.counter;
     const cls = c.show > 0 ? `clip` : '';
     const attrs = c.show > 0 ? ` data-start="${c.show}" data-duration="${r3(end - c.show)}" data-track-index="2"` : '';
-    html += `<div id="${sid}-ctr" class="ctr ${cls}"${attrs}><div class="ctr-in" id="${sid}-ctr-in"><div class="ctr-lbl">${esc(c.label)}</div><div class="ctr-num" id="${sid}-ctrn">${Number(c.base).toLocaleString('en-US')}</div></div></div>\n`;
+    html += `<div id="${sid}-ctr" class="ctr ${cls}"${attrs}><div class="ctr-in" id="${sid}-ctr-in"><div class="ctr-lbl">${esc(c.label)}</div><div class="ctr-num" id="${sid}-ctrn">${Number(c.base).toLocaleString('en-US')}</div><div class="ctr-tag" data-layout-ignore>${esc(HANDLE)}</div></div></div>\n`;
     if (c.show > 0) tweens += `tl.fromTo('#${sid}-ctr-in', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(2)' }, ${c.show});\n`;
     for (const r of c.rolls) tweens += `tl.fromTo('#${sid}-ctrn', { scale: 1 }, { scale: 1.18, duration: 0.18, yoyo: true, repeat: 1, ease: 'sine.inOut' }, ${r3(r.t + r.dur - 0.1)});\n`;
   }
@@ -201,6 +202,7 @@ function buildScene(s) {
   #${sid}-panel .ctr { position: absolute; left: 132px; top: 22px; }
   #${sid}-panel .ctr-in { background: #FFF6E8; border: 4px solid ${PLUM}; border-radius: 12px; padding: 10px 18px 6px; box-shadow: 4px 5px 0 ${PLUM}; text-align: center; width: 330px; }
   #${sid}-panel .ctr-lbl { font: 900 28px/1.05 Nunito, sans-serif; color: ${PLUM}; }
+  #${sid}-panel .ctr-tag { font: 800 17px/1 Nunito, sans-serif; color: ${PLUM}; opacity: .55; margin-top: 4px; letter-spacing: .04em; }
   #${sid}-panel .ctr-num { display: block; font: 900 62px/1 Nunito, sans-serif; color: ${PINK}; font-variant-numeric: tabular-nums; }
   #${sid}-panel .lab { position: absolute; left: 680px; top: 30px; }
   #${sid}-panel .lab-in { font: 900 30px/1 Nunito, sans-serif; color: #fff; background: ${PINK}; border: 4px solid ${PLUM}; border-radius: 12px; padding: 10px 18px; box-shadow: 4px 5px 0 ${PLUM}; }
@@ -212,6 +214,7 @@ function buildScene(s) {
   #${sid}-panel .endcard { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,36,51,0) 15%, rgba(42,36,51,.86) 70%); display: flex; align-items: flex-end; justify-content: center; }
   #${sid}-panel .end-in { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-bottom: 70px; width: 760px; text-align: center; }
   #${sid}-panel .end-line { font: 900 56px/1.08 Nunito, sans-serif; color: #fff; -webkit-text-stroke: 10px ${PLUM}; paint-order: stroke fill; text-wrap: balance; }
+  #${sid}-panel .end-handle { font: 900 34px/1 Nunito, sans-serif; color: #fff; -webkit-text-stroke: 7px ${PLUM}; paint-order: stroke fill; }
   #${sid}-panel .end-next { font: 900 34px/1 Nunito, sans-serif; color: #fff; background: ${PINK}; border: 4px solid #fff; border-radius: 99px; padding: 12px 28px; }
 </style>
 <div id="root" data-composition-id="${sid}" data-width="1080" data-height="1920">
@@ -259,6 +262,8 @@ const frame = `<template>
   #frame-title { position: absolute; top: 352px; left: 132px; width: 750px; text-align: center; font: 900 42px/1.1 Nunito, sans-serif; color: #fff; -webkit-text-stroke: 10px ${PLUM}; paint-order: stroke fill; text-transform: uppercase; text-wrap: balance; }
   #frame-bar1, #frame-bar2 { position: absolute; left: 0; width: 1080px; height: 7px; background: ${PLUM}; }
   #frame-bar1 { top: ${PANEL_TOP - 7}px; } #frame-bar2 { top: ${PANEL_TOP + PANEL_H}px; }
+  #frame-handle { position: absolute; top: ${PANEL_TOP + PANEL_H + 44}px; left: 0; width: 1080px; display: flex; justify-content: center; }
+  #frame-handle-in { font: 900 38px/1 Nunito, sans-serif; color: ${PLUM}; background: #FFF6E8; border: 4px solid ${PLUM}; border-radius: 99px; padding: 10px 26px 12px; box-shadow: 4px 5px 0 ${PLUM}; }
   #frame-shadow { position: absolute; left: 0; width: 1080px; top: ${PANEL_TOP + PANEL_H + 7}px; height: 12px; background: rgba(42,36,51,.14); }
 </style>
 <div id="root" data-composition-id="frame" data-width="1080" data-height="1920">
@@ -266,6 +271,7 @@ const frame = `<template>
   <div id="frame-part"><div id="frame-pill">PART ${partNo}</div></div>
   <div id="frame-title">${esc(ep.screenTitle || ep.title)}</div>
   <div id="frame-bar1"></div><div id="frame-bar2"></div><div id="frame-shadow"></div>
+  <div id="frame-handle"><div id="frame-handle-in">♡ ${esc(HANDLE)}</div></div>
 </div>
 <script>
   const tl = gsap.timeline({ paused: true });
@@ -275,6 +281,40 @@ const frame = `<template>
 </template>
 `;
 writeFileSync(join(out, 'compositions', 'frame.html'), frame);
+
+const tileSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="380" height="190"><text x="190" y="105" text-anchor="middle" transform="rotate(-18 190 95)" font-family="Nunito, sans-serif" font-weight="900" font-size="34" fill="#ffffff" fill-opacity=".10" stroke="${PLUM}" stroke-opacity=".08" stroke-width="2">${HANDLE}</text></svg>`;
+// edge slots only: clear of faces (centre), the counter (top-left), tags (top-right) and captions (bottom)
+const SLOTS = [[820, 132], [36, 262], [800, 336], [36, 410], [820, 244], [36, 336]];
+const SLOT = 3.2;
+let markEnd = TOTAL;
+for (const sc of scenes) for (const b of sc.beats) if (b.endCard) markEnd = Math.min(markEnd, r3(sc.at + b.start + 0.4));
+const nSlots = Math.ceil(markEnd / SLOT);
+let markTweens = '';
+for (let k = 0; k < nSlots; k++) {
+  const [x, y] = SLOTS[k % SLOTS.length], t = r3(k * SLOT), d = r3(Math.max(0.05, Math.min(SLOT, markEnd - t)));
+  const ir = k === 0 ? '' : ', immediateRender: false';
+  markTweens += `  tl.fromTo('#mark-float', { x: ${x}, y: ${PANEL_TOP + y} }, { x: ${x + 34}, y: ${PANEL_TOP + y - 12}, duration: ${d}, ease: 'none'${ir} }, ${t});\n`;
+  markTweens += `  tl.fromTo('#mark-float-in', { opacity: 0 }, { opacity: 0.62, duration: 0.3, ease: 'sine.out'${ir} }, ${t});\n`;
+}
+const mark = `<template>
+<style>
+  #root { position: absolute; inset: 0; pointer-events: none; }
+  #mark-tile { position: absolute; left: 0; top: ${PANEL_TOP}px; width: 1080px; height: ${PANEL_H}px; background-image: url("data:image/svg+xml;utf8,${encodeURIComponent(tileSvg)}"); background-repeat: repeat; }
+  #mark-float { position: absolute; left: 0; top: 0; }
+  #mark-float-in { font: 900 32px/1 Nunito, sans-serif; color: #fff; -webkit-text-stroke: 6px ${PLUM}; paint-order: stroke fill; white-space: nowrap; }
+</style>
+<div id="root" data-composition-id="mark" data-width="1080" data-height="1920">
+  <div id="mark-tile" data-layout-ignore></div>
+  <div id="mark-float" data-layout-ignore><div id="mark-float-in">♡ ${esc(HANDLE)}</div></div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+${markTweens}  tl.to('#mark-float-in', { opacity: 0, duration: 0.25 }, ${markEnd});
+  window.__timelines['mark'] = tl;
+</script>
+</template>
+`;
+writeFileSync(join(out, 'compositions', 'mark.html'), mark);
 for (const s of scenes) buildScene(s);
 
 // ---------- root ----------
@@ -314,6 +354,7 @@ const index = `<!doctype html>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="${TOTAL}" data-width="1080" data-height="1920">
     <div id="frame" data-composition-id="frame" data-composition-src="compositions/frame.html" data-start="0" data-duration="${TOTAL}" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+    <div id="mark" data-composition-id="mark" data-composition-src="compositions/mark.html" data-start="0" data-duration="${TOTAL}" data-track-index="5" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 3"></div>
 ${hosts}${audio}${music}    </div>
     <script>
       window.__timelines = window.__timelines || {};
