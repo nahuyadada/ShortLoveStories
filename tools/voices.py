@@ -7,7 +7,7 @@ Usage (from the repo root, with the VoxCPM2 venv python):
   node tools/dump-lines.mjs episodes/001-the-promise/episode.mjs part1 > /tmp/lines.json
   HF_HUB_DISABLE_XET=1 <venv>/bin/python -I tools/voices.py /tmp/lines.json <kokoro_dir> <out_dir>
 
-Kokoro must be importable by the system python3 (pip install kokoro-onnx soundfile).
+Kokoro must be importable by the same python (the voice venv has it).
 Writes <out_dir>/<line-id>.wav (48 kHz mono) and <out_dir>/manifest.json with each
 line's duration and a 15 fps loudness envelope (0..1) used for mouth movement.
 """
@@ -41,7 +41,7 @@ if missing:
         "    a, sr = k.create(sys.argv[3], voice=v, lang='en-us')\n"
         "    sf.write(sys.argv[2] + '/' + v + '.wav', a, sr)\n"
     )
-    subprocess.run(["python3", "-I", "-c", code, kokoro_dir, ref_dir, REF_TEXT, *missing], check=True)
+    subprocess.run([sys.executable, "-I", "-c", code, kokoro_dir, ref_dir, REF_TEXT, *missing], check=True)
 
 # 2. VoxCPM2
 import torch

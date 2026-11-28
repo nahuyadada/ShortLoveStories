@@ -6,7 +6,7 @@
 # Outputs: episodes/<id>/out/partN.mp4 and partN-credits.txt for every part
 #
 # Paths (the ShortLoveStories cloud environment's setup script installs these):
-#   VOX_PY      python of the VoxCPM2 venv        (default /opt/slsvx/bin/python)
+#   VOX_PY      python of the voice venv: VoxCPM2 + Kokoro + Whisper (default /opt/slsvx/bin/python)
 #   KOKORO_DIR  Kokoro model files                (default /opt/kokoro)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -22,6 +22,19 @@ echo "parts: $PARTS"
 mkdir -p "$VO" "$EP/out"
 log() { printf '\n== %s\n' "$*"; }
 
+log "preflight: voice tools"
+if ! "$VOX_PY" -c "import voxcpm, kokoro_onnx, faster_whisper, soundfile" 2>/dev/null; then
+  echo "voice tools missing, installing into $(dirname "$(dirname "$VOX_PY")")"
+  if [ ! -x "$VOX_PY" ]; then PYBASE=$(command -v /usr/local/bin/python3 || command -v python3); "$PYBASE" -m venv "$(dirname "$(dirname "$VOX_PY")")"; fi
+  "$VOX_PY" -m pip install -q --upgrade pip
+  "$VOX_PY" -m pip install -q voxcpm kokoro-onnx soundfile faster-whisper "setuptools<80"
+fi
+mkdir -p "$KOKORO_DIR"
+K=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+[ -s "$KOKORO_DIR/kokoro-v1.0.onnx" ] || curl -sSfL -o "$KOKORO_DIR/kokoro-v1.0.onnx" "$K/kokoro-v1.0.onnx"
+[ -s "$KOKORO_DIR/voices-v1.0.bin" ] || curl -sSfL -o "$KOKORO_DIR/voices-v1.0.bin" "$K/voices-v1.0.bin"
+"$VOX_PY" -c "import voxcpm, kokoro_onnx, faster_whisper, soundfile; print('voice tools ok')"
+
 log "voices"
 for part in $PARTS; do
   node tools/dump-lines.mjs "$SPEC" "$part" > "$EP/build/lines-$part.json"
@@ -30,7 +43,7 @@ done
 
 log "whisper check"
 for round in 1 2 3; do
-  out=$(python3 -I tools/verify_voices.py "$VO" 0.8 2>&1 | grep -vE "Warning|warn" || true)
+  out=$("$VOX_PY" -I tools/verify_voices.py "$VO" 0.8 2>&1 | grep -vE "Warning|warn" || true)
   echo "$out" | grep -E "BAD|NEEDS" || true
   bad=$(echo "$out" | sed -n 's/^NEEDS REDO: //p')
   if [ -z "$bad" ] || [ "$bad" = "none" ]; then echo "all lines match the script"; break; fi
