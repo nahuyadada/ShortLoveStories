@@ -1,0 +1,387 @@
+<title>Love Story Styles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column of intro, then a 2-up grid of numbered style cards; each card = scene, name, notes, palette */
+:root {
+  --bg: #F2F3F5;
+  --card: #FFFFFF;
+  --fg: #1B1D22;
+  --muted: #5E6470;
+  --line: #DFE2E7;
+  --accent: #B4234A;
+  --accent-soft: #FBE7EC;
+  --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141519; --card: #1E2026; --fg: #ECEDEF; --muted: #A2A7B2; --line: #2E3139;
+    --accent: #F27A98; --accent-soft: #3A1E27; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141519; --card: #1E2026; --fg: #ECEDEF; --muted: #A2A7B2; --line: #2E3139;
+  --accent: #F27A98; --accent-soft: #3A1E27; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 32px; }
+header { display: grid; gap: 10px; max-width: 64ch; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+header p { margin: 0; color: var(--muted); font-size: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.card.pick { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.scene { display: block; width: 100%; height: auto; aspect-ratio: 400 / 240; max-width: 100%; }
+.info { padding: 16px 18px 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.num { font-family: var(--display); font-weight: 800; font-size: 1.5rem; color: var(--accent); font-variant-numeric: tabular-nums; min-width: 1.6ch; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.25rem; margin: 0; }
+.badge { margin-left: auto; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 99px; }
+.desc { margin: 0; font-size: .95rem; }
+dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: .85rem; }
+dt { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; padding-top: 2px; }
+dd { margin: 0; min-width: 0; }
+.sw { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.sw i { width: 18px; height: 18px; border-radius: 4px; border: 1px solid var(--line); display: inline-block; }
+footer { color: var(--muted); font-size: .9rem; max-width: 64ch; }
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Pick a character style</h1>
+  <p>Ten simple 2D looks for the "what if" love stories. Each panel shows the same moment: the two leads meet and a heart shows up. Every style uses four colours or fewer and can be animated in HyperFrames. Reply with a number, or mix two (for example "2 with the shapes from 1").</p>
+</header>
+
+<div class="grid">
+
+<!-- 1 BEAN FOLK -->
+<article class="card">
+<svg class="scene" viewBox="0 0 400 240" role="img" aria-label="Bean Folk: two jellybean-shaped characters">
+  <defs>
+    <clipPath id="s1b"><rect x="122" y="68" width="56" height="137" rx="28"/></clipPath>
+    <clipPath id="s1g"><rect x="226" y="80" width="52" height="125" rx="26"/></clipPath>
+  </defs>
+  <rect width="400" height="240" fill="#F3EBDD"/>
+  <rect y="205" width="400" height="35" fill="#E2D3BC"/>
+  <rect x="137" y="195" width="8" height="18" rx="3" fill="#1F2840"/><rect x="155" y="195" width="8" height="18" rx="3" fill="#1F2840"/>
+  <g clip-path="url(#s1b)">
+    <rect x="122" y="68" width="56" height="137" fill="#F2C9A6"/>
+    <rect x="122" y="128" width="56" height="80" fill="#2E3A59"/>
+    <path d="M122 68 H178 V92 Q162 84 152 96 Q140 86 122 94 Z" fill="#2B2B2B"/>
+  </g>
+  <circle cx="141" cy="108" r="3.2" fill="#222"/><circle cx="159" cy="108" r="3.2" fill="#222"/>
+  <path d="M146 117 Q150 120 154 117" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <rect x="241" y="195" width="8" height="18" rx="3" fill="#7A3B2C"/><rect x="255" y="195" width="8" height="18" rx="3" fill="#7A3B2C"/>
+  <g clip-path="url(#s1g)">
+    <rect x="226" y="80" width="52" height="125" fill="#F2C9A6"/>
+    <rect x="226" y="134" width="52" height="75" fill="#E07A5F"/>
+    <path d="M226 80 H278 V150 H268 V102 Q252 92 236 102 V150 H226 Z" fill="#6B4226"/>
+  </g>
+  <circle cx="245" cy="117" r="3" fill="#222"/><circle cx="259" cy="117" r="3" fill="#222"/>
+  <path d="M248 125 Q252 129 256 125" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <g transform="translate(200 62) scale(1.6)"><path d="M0 2C0-2-6-2-6 2C-6 6 0 9 0 11C0 9 6 6 6 2C6-2 0-2 0 2Z" fill="#E07A5F"/></g>
+</svg>
+<div class="info">
+  <div class="top"><span class="num">1</span><h2>Bean Folk</h2></div>
+  <p class="desc">Head and body are one jellybean shape, and hair sits on top like a cap. Friendly and easy to recognise in a small thumbnail.</p>
+  <dl><dt>Emotion</dt><dd>Dot eyes change shape, plus small props like hearts and sweat drops</dd>
+  <dt>Effort</dt><dd>Low. One shape per character makes animation cheap</dd>
+  <dt>Palette</dt><dd class="sw"><i style="background:#F2C9A6"></i><i style="background:#2E3A59"></i><i style="background:#E07A5F"></i><i style="background:#6B4226"></i></dd></dl>
+</div>
+</article>
+
+<!-- 2 INK & ONE RED -->
+<article class="card pick">
+<svg class="scene" viewBox="0 0 400 240" role="img" aria-label="Ink and One Red: black line art with only red accents">
+  <rect width="400" height="240" fill="#FBFAF7"/>
+  <line x1="20" y1="214" x2="380" y2="214" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#FBFAF7">
+    <path d="M142 178 V212 M158 178 V212" fill="none"/>
+    <path d="M132 124 H168 L174 180 H126 Z"/>
+    <path d="M133 132 L123 168 M167 132 L177 168" fill="none"/>
+    <ellipse cx="150" cy="96" rx="22" ry="25"/>
+    <path d="M128 92 Q130 66 152 68 Q172 70 172 90 Q160 80 150 86 Q140 78 128 92Z" fill="#1A1A1A"/>
+    <path d="M142 100 v4 M158 100 v4" fill="none"/>
+    <path d="M146 112 Q150 114 154 112" fill="none"/>
+    <path d="M244 182 V212 M256 182 V212" fill="none"/>
+    <path d="M240 126 H260 L274 184 H226 Z"/>
+    <path d="M241 133 L232 166 M259 133 L268 166" fill="none"/>
+    <ellipse cx="250" cy="99" rx="20" ry="23"/>
+    <path d="M228 104 Q226 74 250 74 Q274 74 272 104 L268 114 Q267 90 250 88 Q233 90 232 114 Z" fill="#1A1A1A"/>
+    <path d="M243 103 v4 M257 103 v4" fill="none"/>
+    <path d="M246 113 Q250 116 254 113" fill="none"/>
+  </g>
+  <path d="M135 121 H165 V128 H135 Z M155 127 L162 148 L152 147 Z" fill="#D7263D"/>
+  <path d="M238 109 l5 -2 M257 109 l5 -2" stroke="#D7263D" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(200 60) scale(1.6)"><path d="M0 2C0-2-6-2-6 2C-6 6 0 9 0 11C0 9 6 6 6 2C6-2 0-2 0 2Z" fill="#D7263D"/></g>
+</svg>
+<div class="info">
+  <div class="top"><span class="num">2</span><h2>Ink &amp; One Red</h2><span class="badge">My pick</span></div>
+  <p class="desc">Black line art on off-white paper. Red only appears where love does, so the colour becomes part of the story.</p>
+  <dl><dt>Emotion</dt><dd>More red appears as the feelings grow (scarf, blush, hearts). A built-in hook across parts</dd>
+  <dt>Effort</dt><dd>Low. Lines and flat fills only</dd>
+  <dt>Palette</dt><dd class="sw"><i style="background:#1A1A1A"></i><i style="background:#FBFAF7"></i><i style="background:#D7263D"></i></dd></dl>
+</div>
+</article>
+
+<!-- 3 PAPER CUTOUT -->
+<article class="card">
+<svg class="scene" viewBox="0 0 400 240" role="img" aria-label="Paper Cutout: flat paper shapes with hard shadows">
+  <defs><filter id="s3sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="3" dy="4" stdDeviation="0" flood-color="#5B4B33" flood-opacity=".28"/></filter></defs>
+  <rect width="400" height="240" fill="#EDE6D6"/>
+  <path d="M0 202 Q50 194 100 200 T200 198 T300 201 T400 196 V240 H0Z" fill="#CFC4AE" filter="url(#s3sh)"/>
+  <g filter="url(#s3sh)">
+    <rect x="139" y="180" width="9" height="32" fill="#3B3A36"/><rect x="154" y="180" width="9" height="32" fill="#3B3A36"/>
+    <path d="M128 126 L172 124 L176 184 L125 186Z" fill="#7C9A7E"/>
+    <circle cx="150" cy="98" r="24" fill="#E8B996"/>
+    <path d="M126 94 Q128 70 152 71 Q175 72 175 95 L168 88 L160 94 L152 85 L143 93 L134 86Z" fill="#3B3A36"/>
+  </g>
+  <circle cx="142" cy="101" r="2.6" fill="#3B3A36"/><circle cx="158" cy="101" r="2.6" fill="#3B3A36"/>
+  <g filter="url(#s3sh)">
+    <path d="M226 100 Q224 72 250 72 Q276 72 274 100 L278 150 L222 150Z" fill="#B5523B"/>
+    <rect x="242" y="184" width="8" height="28" fill="#3B3A36"/><rect x="254" y="184" width="8" height="28" fill="#3B3A36"/>
+    <path d="M238 126 L262 125 L280 188 L222 189Z" fill="#D9A441"/>
+    <circle cx="250" cy="100" r="22" fill="#E8B996"/>
+    <path d="M229 96 Q232 78 250 78 Q268 78 271 96 Q252 86 229 96Z" fill="#B5523B"/>
+    <g transform="translate(200 60) scale(1.6)"><path d="M0 2C0-2-6-2-6 2C-6 6 0 9 0 11C0 9 6 6 6 2C6-2 0-2 0 2Z" fill="#B5523B"/></g>
+  </g>
+  <circle cx="243" cy="104" r="2.6" fill="#3B3A36"/><circle cx="257" cy="104" r="2.6" fill="#3B3A36"/>
+</svg>
+<div class="info">
+  <div class="top"><span class="num">3</span><h2>Paper Cutout</h2></div>
+  <p class="desc">No outlines. Flat shapes cast a hard little shadow, like a craft-paper diorama. Warm and handmade.</p>
+  <dl><dt>Emotion</dt><dd>Eyes and head tilt, with paper hearts that pop up</dd>
+  <dt>Effort</dt><dd>Medium. Shadows must follow every moving piece</dd>
+  <dt>Palette</dt><dd class="sw"><i style="background:#7C9A7E"></i><i style="background:#D9A441"></i><i style="background:#B5523B"></i><i style="background:#E8B996"></i></dd></dl>
+</div>
+</article>
+
+<!-- 4 BLOCK HEADS -->
+<article class="card">
+<svg class="scene" viewBox="0 0 400 240" role="img" aria-label="Block Heads: rounded-square characters">
+  <rect width="400" height="240" fill="#E6E9EC"/>
+  <rect y="208" width="400" height="32" fill="#CDD3D8"/>
+  <rect x="139" y="180" width="9" height="30" fill="#222"/><rect x="153" y="180" width="9" height="30" fill="#222"/>
+  <rect x="130" y="126" width="40" height="58" rx="6" fill="#5C7A8A"/>
+  <rect x="127" y="76" width="46" height="46" rx="12" fill="#F0D3B8"/>
+  <rect x="127" y="73" width="46" height="17" rx="8" fill="#2A2A2A"/><rect x="127" y="82" width="46" height="8" fill="#2A2A2A"/>
+  <rect x="140" y="97" width="3" height="9" rx="1.5" fill="#222"/><rect x="157" y="97" width="3" height="9" rx="1.5" fill="#222"/>
+  <path d="M146 113 H154" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+  <rect x="226" y="76" width="52" height="62" rx="14" fill="#3A2E2A"/>
+  <rect x="243" y="184" width="8" height="26" fill="#222"/><rect x="255" y="184" width="8" height="26" fill="#222"/>
+  <rect x="232" y="128" width="40" height="58" rx="6" fill="#C8553D"/>
+  <rect x="229" y="82" width="46" height="46" rx="12" fill="#F0D3B8"/>
+  <rect x="229" y="80" width="46" height="13" rx="6" fill="#3A2E2A"/>
+  <rect x="242" y="102" width="3" height="9" rx="1.5" fill="#222"/><rect x="259" y="102" width="3" height="9" rx="1.5" fill="#222"/>
+  <path d="M248 117 Q252 121 256 117" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <g fill="#C8553D"><rect x="192" y="58" width="6" height="6"/><rect x="204" y="58" width="6" height="6"/><rect x="186" y="64" width="30" height="6"/><rect x="192" y="70" width="18" height="6"/><rect x="198" y="76" width="6" height="6"/></g>
+</svg>
+<div class="info">
+  <div class="top"><span class="num">4</span><h2>Block Heads</h2></div>
+  <p class="desc">Rounded-square heads on simple block bodies. Calm, clean and a little Scandinavian. The heart is drawn from pixels.</p>
+  <dl><dt>Emotion</dt><dd>Eye height and the mouth line. Small moves read big</dd>
+  <dt>Effort</dt><dd>Low. Everything is a rectangle</dd>
+  <dt>Palette</dt><dd class="sw"><i style="background:#5C7A8A"></i><i style="background:#C8553D"></i><i style="background:#F0D3B8"></i><i style="background:#2A2A2A"></i></dd></dl>
+</div>
+</article>
+
+<!-- 5 SILHOUETTE HOUR -->
+<article class="card">
+<svg class="scene" viewBox="0 0 400 240" role="img" aria-label="Silhouette Hour: dark silhouettes against a soft sunset">
+  <defs><linearGradient id="s5g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B98BB6"/><stop offset="1" stop-color="#F9C5A7"/></linearGradient></defs>
+  <rect width="400" height="240" fill="url(#s5g)"/>
+  <circle cx="200" cy="160" r="50" fill="#FCE3C8" opacity=".85"/>
+  <path d="M0 205 Q200 186 400 205 V240 H0Z" fill="#2B1E36"/>
+  <g fill="#2B1E36">
+    <rect x="139" y="178" width="9" height="32"/><rect x="153" y="178" width="9" height="32"/>
+    <path d="M130 124 H170 L173 182 H127Z"/>
+    <rect x="145" y="114" width="10" height="14"/>
+    <circle cx="150" cy="98" r="22"/>
+    <path d="M128 96 L130 74 L140 82 L146 66 L154 80 L164 68 L166 82 L174 78 L172 98Z"/>
+    <path d="M131 130 L120 170 L126 171 L137 134Z M169 130 L180 170 L174 171 L163 134Z"/>
+    <rect x="243" y="182" width="7" height="28"/><rect x="254" y="182" width="7" height="28"/>
+    <path d="M241 126 H259 L274 186 H226Z"/>
+    <rect x="246" y="114" width="8" height="14"/>
+    <circle cx="250" cy="100" r="20"/>
+    <path d="M266 88 Q290 86 286 122 Q280 104 268 102Z"/>
+  </g>
+  <circle cx="142" cy="100" r="2.7" fill="#FFF"/><circle cx="158" cy="100" r="2.7" fill="#FFF"/>
+  <circle cx="241" cy="102" r="2.7" fill="#FFF"/><circle cx="255" cy="102" r="2.7" fill="#FFF"/>
+  <g transform="translate(200 64) scale(1.6)"><path d="M0 2C0-2-6-2-6 2C-6 6 0 9 0 11C0 9 6 6 6 2C6-2 0-2 0 2Z" fill="#FF8FAB"/></g>
+</svg>
+<div class="info">
+  <div class="top"><span class="num">5</span><h2>Silhouette Hour</h2></div>
+  <p class="desc">Characters are dark cutouts against a soft sky, and only their eyes and the hearts glow. Moody and cinematic.</p>
+  <dl><dt>Emotion</dt><dd>Eyes and body posture. Very readable, but faces stay hidden</dd>
+  <dt>Effort</dt><dd>Low. Best for evening and night scenes; daytime scenes are harder</dd>
+  <dt>Palette</dt><dd class="sw"><i style="background:#2B1E36"></i><i style="background:#B98BB6"></i><i style="background:#F9C5A7"></i><i style="background:#FF8FAB"></i></dd></dl>
+</div>
+</article>
+
+<!-- 6 HAIR ICONS -->
+<article class="card">
+<svg class="scene" viewBox="0 0 400 240" role="img" aria-label="Hair Icons: characters defined by bold hair shapes">
+  <rect width="400" height="240" fill="#F4F4F2"/>
+  <rect y="210" width="400" height="30" fill="#DADAD6"/>
+  <path d="M143 182 V210 M157 182 V210 M245 186 V210 M255 186 V210" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+  <path d="M134 124 H166 L176 184 H124Z" fill="#3A6EA5"/>
+  <circle cx="150" cy="100" r="22" fill="#F6E0CF"/>
+  <path d="M124 98 L128 70 L138 82 L144 60 L153 78 L162 60 L166 80 L176 70 L176 98 Q168 84 150 84 Q132 84 124 98Z" fill="#111"/>
+  <circle cx="143" cy="108" r="2.6" fill="#111"/><circle cx="157" cy="108" r="2.6" fill="#111"/>
+  <path d="M240 126 H260 L276 188 H224Z" fill="#F2C14E"/>
+  <circle cx="250" cy="64" r="13" fill="#111"/>
+  <circle cx="250" cy="102" r="21" fill="#F6E0CF"/>
+  <path d="M228 102 Q228 78 250 78 Q272 78 272 102 Q262 88 250 90 Q238 88 228 102Z" fill="#111"/>
+  <circle cx="244" cy="110" r="2.6" fill="#111"/><circle cx="256" cy="110" r="2.6" fill="#111"/>
+  <g transform="translate(200 62) scale(1.6)"><path d="M0 2C0-2-6-2-6 2C-6 6 0 9 0 11C0 9 6 6 6 2C6-2 0-2 0 2Z" fill="#111"/></g>
+</svg>
+<div class="info">
+  <div class="top"><span class="num">6</span><h2>Hair Icons</h2></div>
+  <p class="desc">No mouths. Each character is known by a bold hair shape and one outfit colour, so you can tell who is who at any size.</p>
+  <dl><dt>Emotion</dt><dd>Eye position, plus hair that reacts (spikes droop, bun bounces)</dd>
+  <dt>Effort</dt><dd>Low. Very consistent across episodes</dd>
+  <dt>Palette</dt><dd class="sw"><i style="background:#111"></i><i style="background:#3A6EA5"></i><i style="background:#F2C14E"></i><i style="background:#F6E0CF"></i></dd></dl>
+</div>
+</article>
+
+<!-- 7 NOTEBOOK DOODLE -->
+<article class="card">
+<svg class="scene" viewBox="0 0 400 240" role="img" aria-label="Notebook Doodle: blue ballpoint drawings on lined paper">
+  <defs>
+    <pattern id="s7l" width="400" height="18" patternUnits="userSpaceOnUse"><rect width="400" height="18" fill="#FDFCF7"/><line x1="0" y1="17.5" x2="400" y2="17.5" stroke="#CFE0F1" stroke-width="1"/></pattern>
+    <filter id="s7w"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter>
+  </defs>
+  <rect width="400" height="240" fill="url(#s7l)"/>
+  <line x1="34" y1="0" x2="34" y2="240" stroke="#EBAAAA" stroke-width="1.5"/>
+  <path d="M182 56 L222 52 L224 80 L184 84Z" fill="#FFE45C" opacity=".75"/>
+  <g stroke="#23419A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#s7w)">
+    <path d="M44 213 Q120 209 200 214 T372 211"/>
+    <circle cx="150" cy="96" r="22"/>
+    <path d="M130 88 Q138 70 152 72 Q168 72 172 90 M136 80 L141 89 M146 74 L149 86 M158 74 L160 86"/>
+    <path d="M128 182 Q126 140 136 124 H164 Q174 140 172 182 Z"/>
+    <path d="M140 160 H160"/>
+    <path d="M142 182 V211 M158 182 V211"/>
+    <path d="M144 108 Q150 111 156 108"/>
+    <circle cx="250" cy="98" r="20"/>
+    <path d="M230 96 Q232 74 250 74 Q268 74 270 96 L274 132 M230 96 L226 130 M236 82 Q250 92 266 82"/>
+    <path d="M240 122 H260 L272 180 H228 Z"/>
+    <path d="M244 180 V211 M256 180 V211"/>
+    <path d="M245 108 Q250 112 255 108"/>
+    <path d="M203 64 C203 58 194 58 194 64 C194 70 203 74 203 78 C203 74 212 70 212 64 C212 58 203 58 203 64Z"/>
+  </g>
+  <g fill="#23419A"><circle cx="143" cy="98" r="2.4"/><circle cx="157" cy="98" r="2.4"/><circle cx="244" cy="100" r="2.4"/><circle cx="256" cy="100" r="2.4"/></g>
+</svg>
+<div class="info">
+  <div class="top"><span class="num">7</span><h2>Notebook Doodle</h2></div>
+  <p class="desc">Blue ballpoint on lined school paper with a yellow highlighter. It looks like the story is drawn in a diary, which suits crush stories.</p>
+  <dl><dt>Emotion</dt><dd>Scribbled marks (blush hatching, sweat lines) and highlighter moments</dd>
+  <dt>Effort</dt><dd>Medium. The wobbly line has to "boil" frame to frame to feel alive</dd>
+  <dt>Palette</dt><dd class="sw"><i style="background:#23419A"></i><i style="background:#FDFCF7"></i><i style="background:#FFE45C"></i><i style="background:#EBAAAA"></i></dd></dl>
+</div>
+</article>
+
+<!-- 8 RISO PRINT -->
+<article class="card">
+<svg class="scene" viewBox="0 0 400 240" role="img" aria-label="Riso Print: two-ink print with halftone shading">
+  <defs><pattern id="s8h" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#F4EEE3"/><circle cx="3" cy="3" r="1.7" fill="#2B3A8C"/></pattern></defs>
+  <rect width="400" height="240" fill="#F4EEE3"/>
+  <g style="mix-blend-mode:multiply">
+    <rect y="208" width="400" height="32" fill="#FF6F91" opacity=".35"/>
+    <circle cx="150" cy="98" r="22" fill="#FFB8C7"/>
+    <circle cx="250" cy="100" r="20" fill="#FFB8C7"/>
+    <path d="M240 124 H260 L276 186 H224Z" fill="#FF6F91"/>
+    <g transform="translate(200 62) scale(1.6)"><path d="M0 2C0-2-6-2-6 2C-6 6 0 9 0 11C0 9 6 6 6 2C6-2 0-2 0 2Z" fill="#FF6F91"/></g>
+  </g>
+  <g transform="translate(2.5 1.5)" style="mix-blend-mode:multiply" stroke="#2B3A8C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M130 124 H170 L174 182 H126Z" fill="url(#s8h)"/>
+    <path d="M141 182 V210 M159 182 V210 M244 186 V210 M256 186 V210" fill="none"/>
+    <circle cx="150" cy="98" r="22" fill="none"/>
+    <path d="M128 94 Q130 70 152 71 Q174 72 172 94 Q160 82 146 88 Q136 82 128 94Z" fill="#2B3A8C"/>
+    <circle cx="250" cy="100" r="20" fill="none"/>
+    <path d="M230 102 Q228 76 250 76 Q272 76 270 102 L274 128 L262 128 L264 100 Q250 86 236 100 L238 128 L226 128Z" fill="#2B3A8C"/>
+    <path d="M240 124 H260 L276 186 H224Z" fill="none"/>
+    <path d="M143 100 v3 M157 100 v3 M244 103 v3 M256 103 v3 M147 110 Q150 112 153 110" fill="none"/>
+  </g>
+</svg>
+<div class="info">
+  <div class="top"><span class="num">8</span><h2>Riso Print</h2></div>
+  <p class="desc">Two inks only, blue and pink, printed a little off-register with dotted halftone shading. Looks like an indie zine.</p>
+  <dl><dt>Emotion</dt><dd>Pink floods in for love moments; blue takes over for sad ones</dd>
+  <dt>Effort</dt><dd>Medium. The halftone and overprint layers need care</dd>
+  <dt>Palette</dt><dd class="sw"><i style="background:#2B3A8C"></i><i style="background:#FF6F91"></i><i style="background:#F4EEE3"></i></dd></dl>
+</div>
+</article>
+
+<!-- 9 LONG & LANKY -->
+<article class="card">
+<svg class="scene" viewBox="0 0 400 240" role="img" aria-label="Long and Lanky: tall characters with tiny heads">
+  <rect width="400" height="240" fill="#E9EFE7"/>
+  <rect y="212" width="400" height="28" fill="#CBD6C6"/>
+  <rect x="143" y="150" width="5" height="62" fill="#1E2F3A"/><rect x="152" y="150" width="5" height="62" fill="#1E2F3A"/>
+  <path d="M139 78 L131 150 M161 78 L169 150" stroke="#2F4858" stroke-width="5" stroke-linecap="round"/>
+  <rect x="138" y="68" width="24" height="88" rx="8" fill="#2F4858"/>
+  <rect x="147" y="56" width="6" height="14" fill="#E7C3A4"/>
+  <circle cx="150" cy="48" r="12" fill="#E7C3A4"/>
+  <path d="M138 47 Q138 34 150 34 Q162 34 162 47 Q154 40 138 47Z" fill="#1E2F3A"/>
+  <circle cx="146" cy="50" r="1.7" fill="#1E2F3A"/><circle cx="154" cy="50" r="1.7" fill="#1E2F3A"/>
+  <path d="M238 54 Q236 40 250 40 Q264 40 262 54 L264 88 L258 88 L258 56 Q250 48 242 56 L242 88 L236 88Z" fill="#6B3B2A"/>
+  <rect x="244" y="156" width="4" height="56" fill="#1E2F3A"/><rect x="252" y="156" width="4" height="56" fill="#1E2F3A"/>
+  <path d="M242 80 L235 146 M258 80 L265 146" stroke="#E7C3A4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M241 74 H259 L270 160 H230Z" fill="#B5654A"/>
+  <rect x="247" y="60" width="6" height="16" fill="#E7C3A4"/>
+  <circle cx="250" cy="54" r="11" fill="#E7C3A4"/>
+  <path d="M239 52 Q240 42 250 42 Q260 42 261 52 Q250 46 239 52Z" fill="#6B3B2A"/>
+  <circle cx="246" cy="56" r="1.7" fill="#1E2F3A"/><circle cx="254" cy="56" r="1.7" fill="#1E2F3A"/>
+  <g transform="translate(200 34) scale(1.3)"><path d="M0 2C0-2-6-2-6 2C-6 6 0 9 0 11C0 9 6 6 6 2C6-2 0-2 0 2Z" fill="#B5654A"/></g>
+</svg>
+<div class="info">
+  <div class="top"><span class="num">9</span><h2>Long &amp; Lanky</h2></div>
+  <p class="desc">Tiny heads on tall, thin bodies, the opposite of the big-head look. Elegant and a little wistful, good for slow-burn stories.</p>
+  <dl><dt>Emotion</dt><dd>Mostly body language: slouching, leaning in, hands in pockets</dd>
+  <dt>Effort</dt><dd>Low. Faces are small, so emotion relies on posing</dd>
+  <dt>Palette</dt><dd class="sw"><i style="background:#2F4858"></i><i style="background:#B5654A"></i><i style="background:#E7C3A4"></i><i style="background:#E9EFE7"></i></dd></dl>
+</div>
+</article>
+
+<!-- 10 MOCHI -->
+<article class="card">
+<svg class="scene" viewBox="0 0 400 240" role="img" aria-label="Mochi: soft wide-headed characters on tiny bodies">
+  <rect width="400" height="240" fill="#FFF3EA"/>
+  <ellipse cx="200" cy="200" rx="170" ry="10" fill="#F6E1D3"/>
+  <rect x="134" y="150" width="32" height="40" rx="14" fill="#9CCFB6"/>
+  <ellipse cx="142" cy="192" rx="7" ry="4" fill="#6FA88E"/><ellipse cx="158" cy="192" rx="7" ry="4" fill="#6FA88E"/>
+  <ellipse cx="150" cy="124" rx="40" ry="30" fill="#FFFDF9" stroke="#EAD9CC" stroke-width="2"/>
+  <path d="M148 95 Q148 84 158 86" stroke="#6B5A4E" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="138" cy="124" r="3" fill="#3D3530"/><circle cx="162" cy="124" r="3" fill="#3D3530"/>
+  <ellipse cx="129" cy="133" rx="6" ry="3.5" fill="#F7B6C2"/><ellipse cx="171" cy="133" rx="6" ry="3.5" fill="#F7B6C2"/>
+  <path d="M147 132 Q150 135 153 132" stroke="#3D3530" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="223" cy="104" r="10" fill="#8A6A55"/><circle cx="279" cy="104" r="10" fill="#8A6A55"/>
+  <rect x="236" y="152" width="30" height="38" rx="14" fill="#F6B8C8"/>
+  <ellipse cx="243" cy="192" rx="7" ry="4" fill="#E58FA6"/><ellipse cx="259" cy="192" rx="7" ry="4" fill="#E58FA6"/>
+  <ellipse cx="251" cy="126" rx="38" ry="29" fill="#FFFDF9" stroke="#EAD9CC" stroke-width="2"/>
+  <path d="M235 126 Q240 121 245 126 M257 126 Q262 121 267 126" stroke="#3D3530" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="231" cy="135" rx="6" ry="3.5" fill="#F7B6C2"/><ellipse cx="271" cy="135" rx="6" ry="3.5" fill="#F7B6C2"/>
+  <path d="M248 134 Q251 137 254 134" stroke="#3D3530" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <g transform="translate(200 72) scale(1.6)"><path d="M0 2C0-2-6-2-6 2C-6 6 0 9 0 11C0 9 6 6 6 2C6-2 0-2 0 2Z" fill="#F49FB4"/></g>
+</svg>
+<div class="info">
+  <div class="top"><span class="num">10</span><h2>Mochi</h2></div>
+  <p class="desc">Soft, wide rice-cake heads on tiny bodies, in pastel colours. The cutest of the ten. Heads squish when characters react.</p>
+  <dl><dt>Emotion</dt><dd>Squash and stretch, happy arc eyes and big blush</dd>
+  <dt>Effort</dt><dd>Low. Squish is a simple scale animation</dd>
+  <dt>Palette</dt><dd class="sw"><i style="background:#FFFDF9"></i><i style="background:#9CCFB6"></i><i style="background:#F6B8C8"></i><i style="background:#8A6A55"></i></dd></dl>
+</div>
+</article>
+
+</div>
+
+<footer>Why 2 is my pick: the "red only for love" rule gives every episode a visual hook. Part 1 can end just as the first red appears, which is a natural cliffhanger. 1 and 7 are close behind.</footer>
+</div>
