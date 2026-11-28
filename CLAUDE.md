@@ -23,6 +23,14 @@ profile for the next part.
     blush levels, and marks (sweat, exclaim, hearts).
   - Reference implementation: `design/style-lab-25d.html` (preset `soft`, world `toon`).
 - **Video tooling:** HyperFrames (HTML to MP4). Skills are installed in `.claude/skills`.
+- **Voices (free, commercial-OK):** VoxCPM2 (`openbmb/VoxCPM2`, Apache-2.0) is the
+  main engine. It clones each character from a ~9 s reference clip made with Kokoro
+  (Apache-2.0), and Kokoro is also the fast fallback. Narrator/Leo reference voice:
+  Kokoro `am_liam`. Mira: Kokoro `af_heart`. VoxCPM2 runs about 3.5x slower than real
+  time on CPU, so one 4.5-minute story takes about 16 minutes. Load it with
+  `load_denoiser=False, optimize=False, device="cpu"`, set `HF_HUB_DISABLE_XET=1`,
+  and install `setuptools<80`. Never use XTTS-v2, F5-TTS or Fish Speech, which
+  have non-commercial licenses.
 - **Platforms:** YouTube and TikTok only.
 
 ## Credentials (never ask for secrets in chat)
