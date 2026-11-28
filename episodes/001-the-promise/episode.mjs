@@ -11,8 +11,8 @@ export default {
   // Background music (Kevin MacLeod, CC BY 4.0; credit goes in each post's description).
   music: {
     part1: [
-      { file: 'Easy_Lemon.mp3', from: 'promise', to: 'art', volume: 0.16, fadeIn: 0.6, fadeOut: 1.4 },
-      { file: 'Heartwarming.mp3', from: 'notebook', to: 'notebook', volume: 0.2, fadeIn: 1.2, fadeOut: 1.5, lead: 0.8 },
+      { file: 'Easy_Lemon.mp3', from: 'promise', to: 'art', volume: 0.26, fadeIn: 0.6, fadeOut: 1.4 },
+      { file: 'Heartwarming.mp3', from: 'notebook', to: 'notebook', volume: 0.32, fadeIn: 1.2, fadeOut: 1.5, lead: 0.8 },
     ],
   },
   // Voices: VoxCPM2 clones of these Kokoro reference voices (tools/voices.py).
