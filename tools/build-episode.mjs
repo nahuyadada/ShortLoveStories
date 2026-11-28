@@ -335,7 +335,7 @@ const creditsDb = JSON.parse(readFileSync(join(ROOT, 'music/kevin-macleod/CREDIT
   const endT = k === ((ep.music[part]).length - 1) ? TOTAL : r3(b.at + b.duration + 0.6);
   const dst = join(out, 'assets/music', m.file.replace(/\.mp3$/, '.m4a'));
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', join(ROOT, 'music/kevin-macleod', m.file), '-vn', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', dst]);
-  music += `    <audio id="bgm-${k}" class="clip" src="assets/music/${m.file.replace(/\.mp3$/, '.m4a')}" data-start="${start}" data-duration="${r3(Math.min(endT, TOTAL) - start)}" data-media-start="${m.mediaStart || 0}" data-track-index="4" data-volume="${m.volume}" data-fade-in="${m.fadeIn}" data-fade-out="${m.fadeOut}"></audio>\n`;
+  music += `    <audio id="bgm-${k}" class="clip" src="assets/music/${m.file.replace(/\.mp3$/, '.m4a')}" data-start="${start}" data-duration="${r3(Math.min(endT, TOTAL) - start)}" data-media-start="${m.mediaStart || 0}" data-track-index="${k % 2 ? 6 : 4}" data-volume="${m.volume}" data-fade-in="${m.fadeIn}" data-fade-out="${m.fadeOut}"></audio>\n`;
   if (creditsDb[m.file]) credits.push(creditsDb[m.file].credit);
 });
 writeFileSync(join(out, 'credits.txt'), credits.join('\n') + '\n');
