@@ -1,0 +1,202 @@
+/* Soft Chibi character rig (locked style). Draws a character as an SVG string.
+ *   Rig.svg(kit, face) -> '<svg ...>' (viewBox 0 0 200 280, feet at y = 274)
+ *   Rig.face(expressionName, { talk, blink, pose, look }) -> face params
+ *   Rig.EXPRESSIONS -> named expressions used in episode specs
+ * kit: { body: 'tall'|'kid', hair: 'messy'|'long'|'buzz', hairColor, outfit, tie, clip,
+ *        skirt, glasses, skin, pants }
+ * Works in the browser (window.Rig) and in Node (globalThis.Rig after import).
+ */
+(function (G) {
+  const LINE = '#2A2433', LW = 2.6;
+  const SKIN = '#FFEBDF', BLUSH = '#F7A1B0', MOUTH_IN = '#7A2E3A', TONGUE = '#F08A9B';
+  const HEART = 'M0 2C0-2-6-2-6 2C-6 6 0 9 0 11C0 9 6 6 6 2C6-2 0-2 0 2Z';
+  const f = (v) => +(+v).toFixed(2);
+  let uid = 0;
+
+  const BODIES = {
+    tall: { R: 38, tw: 0.8, th: 1.38, lh: 1.85, lg: 0.21, neck: 0.26 },
+    kid: { R: 40, tw: 0.84, th: 0.82, lh: 0.66, lg: 0.24, neck: 0.16 },
+  };
+
+  const EXPRESSIONS = {
+    neutral: { eyes: 'open', brows: 'neutral', mouth: 'smile' },
+    happy: { eyes: 'happy', brows: 'neutral', mouth: 'smile', blush: 1 },
+    hopeful: { eyes: 'sparkly', brows: 'up', mouth: 'smile', blush: 2 },
+    grin: { eyes: 'happy', brows: 'up', mouth: 'toothy', blush: 1, fx: ['sparkle'] },
+    excited: { eyes: 'happy', brows: 'up', mouth: 'open', blush: 1 },
+    deadpan: { eyes: 'flat', brows: 'neutral', mouth: 'flat' },
+    shocked: { eyes: 'wide', brows: 'up', mouth: 'o', fx: ['exclaim'] },
+    stunned: { eyes: 'wide', brows: 'up', mouth: 'flat' },
+    cold: { eyes: 'open', brows: 'neutral', mouth: 'flat', look: 0.22 },
+    lookaway: { eyes: 'open', brows: 'neutral', mouth: 'flat', look: 0.34 },
+    crushed: { eyes: 'down', brows: 'worried', mouth: 'wobble', fx: ['gloom', 'cloud'] },
+    smug: { eyes: 'flat', brows: 'up', mouth: 'smirk' },
+    pouty: { eyes: 'flat', brows: 'angry', mouth: 'pout', blush: 1 },
+    determined: { eyes: 'open', brows: 'angry', mouth: 'smile', fx: ['sparkle'] },
+    proud: { eyes: 'happy', brows: 'up', mouth: 'toothy', blush: 1, fx: ['sparkle'] },
+    nervous: { eyes: 'small', brows: 'worried', mouth: 'wobble', fx: ['sweat'] },
+    squint: { eyes: 'flat', brows: 'angry', mouth: 'o' },
+    sparkly: { eyes: 'sparkly', brows: 'up', mouth: 'open', blush: 1 },
+    suspicious: { eyes: 'flat', brows: 'angry', mouth: 'flat' },
+    sad: { eyes: 'down', brows: 'worried', mouth: 'frown' },
+    cry: { eyes: 'teary', brows: 'worried', mouth: 'frown', blush: 1, fx: ['tears'] },
+  };
+  const OPEN_MOUTHS = new Set(['toothy', 'open', 'o']);
+  const BLINKABLE = new Set(['open', 'small', 'down', 'sparkly', 'teary', 'wide', 'flat']);
+
+  function face(name, opts = {}) {
+    const base = EXPRESSIONS[name] || EXPRESSIONS.neutral;
+    const fc = { ...base, fx: [...(base.fx || [])] };
+    if (opts.look != null) fc.look = opts.look;
+    if (opts.talk && !OPEN_MOUTHS.has(fc.mouth)) fc.mouth = fc.mouth === 'frown' || fc.mouth === 'wobble' ? 'talkSmall' : 'talk';
+    if (opts.blink && BLINKABLE.has(fc.eyes)) fc.eyes = 'closed';
+    fc.pose = opts.pose || 'down';
+    return fc;
+  }
+
+  function headPath(cx, cy, r) {
+    return `M${f(cx - r)} ${cy}A${r} ${r} 0 1 0 ${f(cx + r)} ${cy}A${r} ${r} 0 1 0 ${f(cx - r)} ${cy}Z`;
+  }
+
+  function eye(state, x, y, r, s) {
+    const k = r / 34;
+    const st = `stroke="${LINE}" stroke-width="${f(LW * 1.05)}" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+    switch (state) {
+      case 'happy': return `<path d="M${f(x - 6 * k)} ${f(y + 2 * k)}Q${x} ${f(y - 6 * k)} ${f(x + 6 * k)} ${f(y + 2 * k)}" ${st}/>`;
+      case 'closed': return `<path d="M${f(x - 6 * k)} ${f(y - 1 * k)}Q${x} ${f(y + 4 * k)} ${f(x + 6 * k)} ${f(y - 1 * k)}" ${st}/>`;
+      case 'squeeze': return `<path d="M${f(x + s * 5 * k)} ${f(y - 5 * k)}L${f(x - s * 4 * k)} ${y}L${f(x + s * 5 * k)} ${f(y + 5 * k)}" ${st}/>`;
+      case 'heart': return `<g transform="translate(${x} ${f(y - 7 * k)}) scale(${f(1.35 * k)})"><path d="${HEART}" fill="#E0566F" stroke="${LINE}" stroke-width="${f(1.2 / k)}"/></g>`;
+      case 'wide': return `<circle cx="${x}" cy="${y}" r="${f(8 * k)}" fill="#fff" stroke="${LINE}" stroke-width="${f(LW * 0.9)}"/><circle cx="${x}" cy="${y}" r="${f(2.4 * k)}" fill="${LINE}"/>`;
+      case 'flat': return `<path d="M${f(x - 5 * k)} ${f(y - 1 * k)}Q${x} ${f(y + 6.5 * k)} ${f(x + 5 * k)} ${f(y - 1 * k)}Z" fill="${LINE}"/><path d="M${f(x - 6.5 * k)} ${f(y - 1.5 * k)}H${f(x + 6.5 * k)}" ${st}/>`;
+      case 'small': return `<ellipse cx="${x}" cy="${y}" rx="${f(3.2 * k)}" ry="${f(4.2 * k)}" fill="${LINE}"/><circle cx="${f(x + 1 * k)}" cy="${f(y - 1.5 * k)}" r="${f(1.1 * k)}" fill="#fff"/>`;
+      case 'down': return `<ellipse cx="${x}" cy="${f(y + 2.5 * k)}" rx="${f(4.2 * k)}" ry="${f(4.6 * k)}" fill="${LINE}"/><circle cx="${f(x + 1.3 * k)}" cy="${f(y + 1 * k)}" r="${f(1.4 * k)}" fill="#fff"/>`;
+      case 'teary': return `<ellipse cx="${x}" cy="${y}" rx="${f(5.6 * k)}" ry="${f(7.2 * k)}" fill="${LINE}"/><circle cx="${f(x + 2 * k)}" cy="${f(y - 2.8 * k)}" r="${f(2.3 * k)}" fill="#fff"/><circle cx="${f(x - 2 * k)}" cy="${f(y + 2.6 * k)}" r="${f(1.2 * k)}" fill="#fff"/><path d="M${f(x - 6 * k)} ${f(y + 4.5 * k)}Q${x} ${f(y + 9 * k)} ${f(x + 6 * k)} ${f(y + 4.5 * k)}" stroke="#8FD0F0" stroke-width="${f(2.2 * k)}" fill="none" stroke-linecap="round"/>`;
+      case 'sparkly': return `<ellipse cx="${x}" cy="${y}" rx="${f(5.4 * k)}" ry="${f(7 * k)}" fill="${LINE}"/><path d="M${f(x + 2 * k)} ${f(y - 6 * k)}Q${f(x + 2.6 * k)} ${f(y - 3.4 * k)} ${f(x + 5 * k)} ${f(y - 3 * k)}Q${f(x + 2.6 * k)} ${f(y - 2.4 * k)} ${f(x + 2 * k)} ${y}Q${f(x + 1.4 * k)} ${f(y - 2.4 * k)} ${f(x - 1 * k)} ${f(y - 3 * k)}Q${f(x + 1.4 * k)} ${f(y - 3.4 * k)} ${f(x + 2 * k)} ${f(y - 6 * k)}Z" fill="#fff"/><circle cx="${f(x - 2 * k)}" cy="${f(y + 3 * k)}" r="${f(1.2 * k)}" fill="#fff"/>`;
+      default: return `<ellipse cx="${x}" cy="${y}" rx="${f(4.4 * k)}" ry="${f(5.8 * k)}" fill="${LINE}"/><circle cx="${f(x + 1.5 * k)}" cy="${f(y - 2.2 * k)}" r="${f(1.7 * k)}" fill="#fff"/>`;
+    }
+  }
+
+  function brow(type, x, y, r, s, thick) {
+    const k = r / 34, by = y - 10 * k;
+    const inner = x - s * 5 * k, outer = x + s * 6 * k;
+    let a, b;
+    if (type === 'up') { a = by - 5 * k; b = by - 6 * k; }
+    else if (type === 'worried') { a = by; b = by - 5 * k; }
+    else if (type === 'angry') { a = by - 5 * k; b = by + 1 * k; }
+    else { a = by - 1 * k; b = by - 2 * k; }
+    return `<path d="M${f(outer)} ${f(a)}L${f(inner)} ${f(b)}" stroke="${LINE}" stroke-width="${f(LW * (thick ? 1.6 : 0.95))}" stroke-linecap="round"/>`;
+  }
+
+  function mouth(type, x, y, r) {
+    const k = r / 34;
+    const sw = `stroke="${LINE}" stroke-width="${f(LW * 0.95)}" stroke-linecap="round" stroke-linejoin="round"`;
+    switch (type) {
+      case 'toothy': {
+        const w = 11 * k, d = 10 * k;
+        return `<path d="M${f(x - w)} ${f(y - 3 * k)}Q${x} ${f(y + 1 * k)} ${f(x + w)} ${f(y - 3 * k)}Q${f(x + w * 0.85)} ${f(y + d)} ${x} ${f(y + d)}Q${f(x - w * 0.85)} ${f(y + d)} ${f(x - w)} ${f(y - 3 * k)}Z" fill="#fff" ${sw}/>` +
+          `<path d="M${f(x - w * 0.9)} ${f(y + 2.5 * k)}Q${x} ${f(y + 5 * k)} ${f(x + w * 0.9)} ${f(y + 2.5 * k)}M${f(x - 4 * k)} ${f(y - 1.5 * k)}V${f(y + d - 1 * k)}M${f(x + 4 * k)} ${f(y - 1.5 * k)}V${f(y + d - 1 * k)}" stroke="${LINE}" stroke-width="${f(LW * 0.55)}" stroke-linecap="round" fill="none"/>`;
+      }
+      case 'open': return `<path d="M${f(x - 7 * k)} ${f(y - 2 * k)}H${f(x + 7 * k)}Q${f(x + 6 * k)} ${f(y + 8 * k)} ${x} ${f(y + 8 * k)}Q${f(x - 6 * k)} ${f(y + 8 * k)} ${f(x - 7 * k)} ${f(y - 2 * k)}Z" fill="${MOUTH_IN}" ${sw}/><ellipse cx="${x}" cy="${f(y + 5 * k)}" rx="${f(3.6 * k)}" ry="${f(2 * k)}" fill="${TONGUE}"/>`;
+      case 'talk': return `<ellipse cx="${x}" cy="${f(y + 2 * k)}" rx="${f(4.6 * k)}" ry="${f(4 * k)}" fill="${MOUTH_IN}" ${sw}/><ellipse cx="${x}" cy="${f(y + 3.8 * k)}" rx="${f(2.6 * k)}" ry="${f(1.4 * k)}" fill="${TONGUE}"/>`;
+      case 'talkSmall': return `<ellipse cx="${x}" cy="${f(y + 2 * k)}" rx="${f(3.4 * k)}" ry="${f(2.8 * k)}" fill="${MOUTH_IN}" ${sw}/>`;
+      case 'o': return `<ellipse cx="${x}" cy="${f(y + 3 * k)}" rx="${f(4 * k)}" ry="${f(5.6 * k)}" fill="${MOUTH_IN}" ${sw}/>`;
+      case 'wobble': return `<path d="M${f(x - 7 * k)} ${f(y + 1 * k)}q${f(1.75 * k)} ${f(-3 * k)} ${f(3.5 * k)} 0t${f(3.5 * k)} 0t${f(3.5 * k)} 0t${f(3.5 * k)} 0" fill="none" ${sw}/>`;
+      case 'flat': return `<path d="M${f(x - 4 * k)} ${f(y + 1 * k)}H${f(x + 4 * k)}" fill="none" ${sw}/>`;
+      case 'pout': return `<path d="M${f(x - 4 * k)} ${f(y + 3 * k)}Q${x} ${f(y - 1 * k)} ${f(x + 4 * k)} ${f(y + 3 * k)}" fill="none" ${sw}/>`;
+      case 'frown': return `<path d="M${f(x - 5.5 * k)} ${f(y + 4 * k)}Q${x} ${f(y - 1.5 * k)} ${f(x + 5.5 * k)} ${f(y + 4 * k)}" fill="none" ${sw}/>`;
+      case 'smirk': return `<path d="M${f(x - 5 * k)} ${f(y + 1.5 * k)}Q${f(x + 1 * k)} ${f(y + 3 * k)} ${f(x + 6 * k)} ${f(y - 2 * k)}" fill="none" ${sw}/>`;
+      default: return `<path d="M${f(x - 5 * k)} ${y}Q${x} ${f(y + 5 * k)} ${f(x + 5 * k)} ${y}" fill="none" ${sw}/>`;
+    }
+  }
+
+  function fx(list, cx, cy, r) {
+    const k = r / 34; let s = '';
+    for (const e of list || []) {
+      if (e === 'sweat') s += `<path transform="translate(${f(cx + 1.05 * r)} ${f(cy - 0.5 * r)}) scale(${f(k)})" d="M0 -9Q8 4 0 7Q-8 4 0 -9Z" fill="#A9DBF5" stroke="${LINE}" stroke-width="1.6"/>`;
+      if (e === 'exclaim') s += `<g transform="translate(${f(cx + 1.12 * r)} ${f(cy - 1.4 * r)}) scale(${f(k)})"><path d="M-3.5 0H3.5L2 18H-2Z" fill="#E0566F" stroke="${LINE}" stroke-width="1.2"/><circle cx="0" cy="25" r="3.4" fill="#E0566F" stroke="${LINE}" stroke-width="1.2"/></g>`;
+      if (e === 'hearts') s += [[1.12, -1.05, 1], [-1.15, -0.95, 0.75]].map(([a, b, z]) => `<g transform="translate(${f(cx + a * r)} ${f(cy + b * r)}) scale(${f(1.3 * z * k)})"><path d="${HEART}" fill="#E0566F" stroke="${LINE}" stroke-width="1"/></g>`).join('');
+      if (e === 'sparkle') s += [[-1.2, -0.95, 1], [1.18, -1.1, 0.8]].map(([a, b, z]) => `<path transform="translate(${f(cx + a * r)} ${f(cy + b * r)}) scale(${f(z * k)})" d="M0 -9Q1.2 -1.2 9 0Q1.2 1.2 0 9Q-1.2 1.2 -9 0Q-1.2 -1.2 0 -9Z" fill="#FFC94A" stroke="${LINE}" stroke-width="1.3"/>`).join('');
+      if (e === 'cloud') s += `<g transform="translate(${f(cx - 0.75 * r)} ${f(cy - 1.55 * r)}) scale(${f(k)})"><g fill="#C9CDE0" stroke="${LINE}" stroke-width="1.4"><circle cx="0" cy="0" r="8"/><circle cx="11" cy="-5" r="10"/><circle cx="22" cy="1" r="7.5"/><rect x="-6" y="0" width="34" height="8" rx="4" stroke="none"/></g><path d="M3 13l-2 6M13 12l-2 6M23 13l-2 6" stroke="#5FA8D3" stroke-width="2" stroke-linecap="round"/></g>`;
+    }
+    return s;
+  }
+
+  function hair(kit, cx, cy, r, X, Y, sw) {
+    const c = kit.hairColor || '#3B2A22';
+    if (kit.hair === 'long') return `<path d="M${X(-1.4)} ${Y(0.42)}L${X(-0.86)} ${Y(0.3)}Q${X(-0.82)} ${Y(-0.2)} ${X(-0.52)} ${Y(-0.3)}Q${X(-0.26)} ${Y(-0.1)} ${X(0)} ${Y(-0.36)}Q${X(0.26)} ${Y(-0.1)} ${X(0.52)} ${Y(-0.3)}Q${X(0.82)} ${Y(-0.2)} ${X(0.86)} ${Y(0.3)}L${X(1.4)} ${Y(0.42)}V${Y(-1.7)}H${X(-1.4)}Z" fill="${c}" ${sw}/>`;
+    if (kit.hair === 'buzz') return `<path d="M${X(-1.4)} ${Y(-0.3)}Q${X(-0.5)} ${Y(-0.62)} ${X(0)} ${Y(-0.6)}Q${X(0.5)} ${Y(-0.62)} ${X(1.4)} ${Y(-0.3)}V${Y(-1.7)}H${X(-1.4)}Z" fill="${c}" ${sw}/>`;
+    return `<path d="M${X(-1.4)} ${Y(-0.02)}Q${X(-0.62)} ${Y(-0.5)} ${X(-0.22)} ${Y(-0.18)}Q${X(0.18)} ${Y(-0.62)} ${X(0.52)} ${Y(-0.24)}Q${X(0.92)} ${Y(-0.5)} ${X(1.4)} ${Y(0.05)}V${Y(-1.7)}H${X(-1.4)}Z" fill="${c}" ${sw}/>`;
+  }
+
+  function svg(kit, fc) {
+    const B = BODIES[kit.body] || BODIES.tall, R = B.R, x = 100, gy = 274;
+    const skin = kit.skin || SKIN;
+    const sw = `stroke="${LINE}" stroke-width="${LW}" stroke-linejoin="round"`;
+    const legTop = gy - B.lh * R, top = legTop - B.th * R;
+    const cy = f(top - (0.84 + B.neck) * R);
+    const X = (v) => f(x + v * R), Y = (v) => f(cy + v * R);
+    const hp = headPath(x, cy, R);
+    const id = 'r' + (uid++);
+    const out = kit.outfit || '#2F5D50';
+    const hw = (B.tw / 2) * R;
+    let s = '';
+    // back hair (behind the body)
+    if (kit.hair === 'long') s += `<path d="M${X(-1.04)} ${Y(-0.2)}Q${X(-1.26)} ${Y(1.05)} ${X(-0.98)} ${Y(1.62)}Q${X(-0.66)} ${Y(1.74)} ${X(-0.5)} ${Y(1.4)}H${X(0.5)}Q${X(0.66)} ${Y(1.74)} ${X(0.98)} ${Y(1.62)}Q${X(1.26)} ${Y(1.05)} ${X(1.04)} ${Y(-0.2)}Z" fill="${kit.hairColor}" ${sw}/>`;
+    // legs + shoes
+    const legFill = kit.skirt ? skin : (kit.pants || '#3A3F46');
+    for (const d of [-1, 1]) {
+      s += `<rect x="${f(x + d * 0.17 * R - (B.lg * R) / 2)}" y="${f(legTop - 4)}" width="${f(B.lg * R)}" height="${f(B.lh * R + 2)}" rx="${f((B.lg * R) / 3)}" fill="${legFill}" ${sw}/>`;
+      s += `<ellipse cx="${f(x + d * 0.2 * R)}" cy="${f(gy - 1)}" rx="${f(0.2 * R)}" ry="${f(0.1 * R)}" fill="#2B2B2B" ${sw}/>`;
+    }
+    // arms
+    const pose = fc.pose || 'down';
+    const armLen = Math.min(B.th, 1.25) * R * 0.85;
+    const arm = (d, ang) => {
+      const px = x + d * (hw + 0.04 * R), py = top + 4;
+      const rad = (ang * Math.PI) / 180, ex = px - armLen * Math.sin(rad), ey = py + armLen * Math.cos(rad);
+      return `<rect transform="rotate(${ang} ${f(px)} ${f(py)})" x="${f(px - 0.09 * R)}" y="${f(py - 2)}" width="${f(0.18 * R)}" height="${f(armLen)}" rx="${f(0.09 * R)}" fill="${out}" ${sw}/><circle cx="${f(ex)}" cy="${f(ey)}" r="${f(0.1 * R)}" fill="${skin}" ${sw}/>`;
+    };
+    const angles = { down: [12, -12], wave: [12, -135], up: [140, -140], hold: [-38, 38] }[pose] || [12, -12];
+    const front = pose === 'hold' ? [true, true] : pose === 'wave' ? [false, true] : pose === 'up' ? [true, true] : [false, false];
+    const armsBack = [-1, 1].map((d, i) => (front[i] ? '' : arm(d, angles[i]))).join('');
+    const armsFront = [-1, 1].map((d, i) => (front[i] ? arm(d, angles[i]) : '')).join('');
+    s += armsBack;
+    // neck
+    s += `<rect x="${f(x - 0.13 * R)}" y="${f(top - (B.neck + 0.08) * R)}" width="${f(0.26 * R)}" height="${f((B.neck + 0.14) * R)}" fill="${skin}" ${sw}/>`;
+    // torso
+    if (kit.skirt) s += `<path d="M${f(x - hw * 0.9)} ${f(top)}H${f(x + hw * 0.9)}L${f(x + hw * 1.35)} ${f(legTop + 0.06 * R)}H${f(x - hw * 1.35)}Z" fill="${out}" ${sw}/>`;
+    else s += `<rect x="${f(x - hw)}" y="${f(top)}" width="${f(hw * 2)}" height="${f(B.th * R + 2)}" rx="${f(0.22 * R)}" fill="${out}" ${sw}/>`;
+    s += `<rect x="${f(x + hw * 0.2)}" y="${f(top + 3)}" width="${f(hw * 0.7)}" height="${f(B.th * R - 4)}" rx="${f(0.15 * R)}" fill="#000" opacity=".13"/>`;
+    if (kit.tie) {
+      s += `<path d="M${f(x - 0.17 * R)} ${f(top + 0.5)}H${f(x + 0.17 * R)}L${x} ${f(top + 0.42 * R)}Z" fill="#FFFFFF" stroke="${LINE}" stroke-width="${f(LW * 0.7)}" stroke-linejoin="round"/>`;
+      if (kit.skirt) s += `<path d="M${f(x - 0.15 * R)} ${f(top + 0.08 * R)}L${x} ${f(top + 0.2 * R)}L${f(x + 0.15 * R)} ${f(top + 0.08 * R)}L${f(x + 0.15 * R)} ${f(top + 0.32 * R)}L${x} ${f(top + 0.2 * R)}L${f(x - 0.15 * R)} ${f(top + 0.32 * R)}Z" fill="${kit.tie}" stroke="${LINE}" stroke-width="${f(LW * 0.6)}"/>`;
+      else s += `<path d="M${f(x - 0.08 * R)} ${f(top + 2)}H${f(x + 0.08 * R)}L${f(x + 0.06 * R)} ${f(top + 0.62 * R)}L${x} ${f(top + 0.72 * R)}L${f(x - 0.06 * R)} ${f(top + 0.62 * R)}Z" fill="${kit.tie}" stroke="${LINE}" stroke-width="${f(LW * 0.6)}"/>`;
+    } else {
+      s += `<path d="M${f(x - 0.2 * R)} ${f(top + 0.5)}Q${x} ${f(top + 0.22 * R)} ${f(x + 0.2 * R)} ${f(top + 0.5)}" fill="none" stroke="${LINE}" stroke-width="${f(LW * 0.7)}"/>`;
+    }
+    s += armsFront;
+    // head
+    s += `<path d="${hp}" fill="${skin}"/><path d="${hp}" fill="url(#g${id})"/>`;
+    s += `<g clip-path="url(#c${id})">${hair(kit, x, cy, R, X, Y, sw)}`;
+    s += `<path d="M${X(-0.62)} ${Y(-0.8)}Q${X(-0.1)} ${Y(-1.02)} ${X(0.42)} ${Y(-0.88)}" stroke="#fff" stroke-opacity=".35" stroke-width="${f(R * 0.12)}" fill="none" stroke-linecap="round"/>`;
+    if ((fc.fx || []).includes('gloom')) s += `<g stroke="#8C93B8" stroke-width="2.4" stroke-linecap="round" opacity=".85"><path d="M${X(-0.55)} ${Y(-0.55)}V${Y(-0.1)}M${X(-0.3)} ${Y(-0.62)}V${Y(-0.22)}M${X(-0.05)} ${Y(-0.65)}V${Y(-0.3)}"/></g>`;
+    s += `</g><path d="${hp}" fill="none" ${sw}/>`;
+    if (kit.hair === 'messy') s += `<path d="M${X(0.02)} ${Y(-0.97)}Q${X(-0.02)} ${Y(-1.32)} ${X(0.3)} ${Y(-1.3)}" stroke="${LINE}" stroke-width="${f(R * 0.13)}" fill="none" stroke-linecap="round"/><path d="M${X(0.02)} ${Y(-0.97)}Q${X(-0.02)} ${Y(-1.32)} ${X(0.3)} ${Y(-1.3)}" stroke="${kit.hairColor}" stroke-width="${f(R * 0.07)}" fill="none" stroke-linecap="round"/>`;
+    if (kit.clip) s += `<rect transform="rotate(-24 ${X(0.62)} ${Y(-0.62)})" x="${X(0.44)}" y="${Y(-0.7)}" width="${f(0.4 * R)}" height="${f(0.16 * R)}" rx="${f(0.08 * R)}" fill="${kit.clip}" stroke="${LINE}" stroke-width="${f(LW * 0.7)}"/>`;
+    // face
+    const look = (fc.look || 0) * R;
+    const eyY = cy + 0.06 * R, ex1 = f(x - 0.36 * R + look), ex2 = f(x + 0.36 * R + look);
+    const bl = fc.blush || 0;
+    if (bl) for (const bx of [x - 0.62 * R, x + 0.62 * R]) s += `<ellipse cx="${f(bx + look * 0.7)}" cy="${f(eyY + 0.3 * R)}" rx="${f(0.22 * R)}" ry="${f(0.12 * R)}" fill="${BLUSH}" opacity="${bl >= 2 ? 0.95 : 0.65}"/>`;
+    s += eye(fc.eyes, ex1, eyY, R, -1) + eye(fc.eyes, ex2, eyY, R, 1);
+    s += brow(fc.brows, ex1, eyY, R, -1, kit.hair === 'buzz') + brow(fc.brows, ex2, eyY, R, 1, kit.hair === 'buzz');
+    if (kit.glasses) s += `<g fill="#fff" fill-opacity=".18" stroke="${LINE}" stroke-width="${f(LW * 0.85)}"><circle cx="${ex1}" cy="${f(eyY)}" r="${f(0.25 * R)}"/><circle cx="${ex2}" cy="${f(eyY)}" r="${f(0.25 * R)}"/></g><path d="M${f(ex1 + 0.25 * R)} ${f(eyY)}H${f(ex2 - 0.25 * R)}" stroke="${LINE}" stroke-width="${f(LW * 0.85)}"/>`;
+    s += mouth(fc.mouth, f(x + look), f(cy + 0.4 * R), R);
+    if ((fc.fx || []).includes('tears')) s += [ex1, ex2].map((ex, i) => `<path d="M${f(ex + (i ? 3 : -3))} ${f(eyY + 7)}Q${f(ex + (i ? 6 : -6))} ${f(eyY + 16)} ${f(ex + (i ? 3 : -3))} ${f(eyY + 25)}" stroke="#8FD0F0" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".9"/>`).join('');
+    s += fx((fc.fx || []).filter((e) => e !== 'gloom' && e !== 'tears'), x, cy, R);
+    const defs = `<defs><clipPath id="c${id}"><path d="${hp}"/></clipPath><radialGradient id="g${id}" cx=".42" cy=".38" r=".7"><stop offset=".55" stop-color="#E9A6A6" stop-opacity="0"/><stop offset="1" stop-color="#D98C8C" stop-opacity=".38"/></radialGradient></defs>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" width="400" height="560">${defs}${s}</svg>`;
+  }
+
+  G.Rig = { svg, face, EXPRESSIONS, BODIES, LINE };
+})(typeof window !== 'undefined' ? window : globalThis);
