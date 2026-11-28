@@ -2,7 +2,7 @@
 
 **Trope:** childhood promise + second-chance romance
 **Title card (both parts):** *What if the girl you promised to marry at age 7 transferred into your class… and acted like she'd never met you?*
-**Length:** about 4:50 in total. Part 1 is about 2:25 and Part 2 about 2:25 (including a 10-second recap).
+**Length:** about 4:40 in total. Part 1 is about 2:25 and Part 2 about 2:15. Part 2 has no recap.
 
 ## Cast
 
@@ -129,12 +129,7 @@
 
 # PART 2
 
-### 6 · Recap · 0:00–0:10
-*[A quick montage: the bottle-cap ring, "have we met?", the notebook page, Mira crying at the bus window]*
-
-**N:** The girl I promised to marry pretended she'd never met me. Then I found her notebook.
-
-### 7 · The truth · 0:10–0:55
+### 6 · The truth · 0:00–0:45
 *[Riverside tree · day · COUNTER: **11** · Leo waits holding the notebook, and Mira walks up slowly]*
 
 **LEO:** Why did you pretend?
@@ -153,7 +148,7 @@
 
 *[She walks away. Leo stands alone · gloom lines · wind]*
 
-### 8 · Theo's pep talk · 0:55–1:15
+### 7 · Theo's pep talk · 0:45–1:05
 *[Classroom · after school]*
 
 **THEO:** So that's it? You're giving up?
@@ -164,7 +159,7 @@
 
 **N:** He was right. Annoyingly right.
 
-### 9 · Her birthday · 1:15–1:45
+### 8 · Her birthday · 1:05–1:35
 *[Riverside tree · COUNTER: **0 · HER 17TH BIRTHDAY**]*
 
 **N:** Her birthday. I got to the tree at four.
@@ -177,7 +172,7 @@
 
 **N:** She wasn't coming.
 
-### 10 · The run · 1:45–2:15
+### 9 · The run · 1:35–2:05
 *[Footsteps running · Mira bursts in, out of breath · flustered, sweat, hair a mess]*
 
 **MIRA:** I skipped… my own… farewell dinner.
@@ -196,7 +191,7 @@
 
 *[Hearts rise · camera pulls back to the tree under the stars]*
 
-### 11 · New date · 2:15–2:25
+### 10 · New date · 2:05–2:15
 *[The COUNTER flips: **DAYS UNTIL SHE COMES BACK · 365**]*
 
 **N:** Some promises don't end. They just… get a new date.
