@@ -1,7 +1,7 @@
 """Upload a video to YouTube (Shorts are just vertical videos under 3 minutes).
 
 Usage: python3 -I tools/youtube_upload.py <video.mp4> <post.json>
-post.json: {"title": "...", "description": "...", "tags": [...], "privacy": "public",
+post.json: {"title": "...", "description": "...", "tags": [...], "privacy": "public", "publishAt": "<optional UTC time>",
             "categoryId": "1", "madeForKids": false}
 
 Auth: the OAuth client ID/secret are injected by the cloud environment's proxy for
@@ -40,6 +40,9 @@ meta = {
     "status": {"privacyStatus": post.get("privacy", "public"),
                "selfDeclaredMadeForKids": bool(post.get("madeForKids", False))},
 }
+if post.get("publishAt"):  # scheduled: upload private, YouTube makes it public at publishAt (RFC 3339, UTC)
+    meta["status"]["privacyStatus"] = "private"
+    meta["status"]["publishAt"] = post["publishAt"]
 size = os.path.getsize(video)
 status, headers, body = call(
     "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
@@ -61,4 +64,4 @@ status, _, body = call(f"https://www.googleapis.com/youtube/v3/videos?part=statu
 info = json.loads(body)["items"][0] if status == 200 and json.loads(body).get("items") else {}
 st = info.get("status", {})
 print(json.dumps({"id": vid, "url": f"https://youtube.com/shorts/{vid}", "privacyStatus": st.get("privacyStatus"),
-                  "uploadStatus": st.get("uploadStatus"), "title": info.get("snippet", {}).get("title")}, indent=1))
+                  "uploadStatus": st.get("uploadStatus"), "publishAt": st.get("publishAt"), "title": info.get("snippet", {}).get("title")}, indent=1))
