@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Builds a whole episode (both parts) from its spec, unattended.
+#   bash scripts/make-episode.sh episodes/<id>
+# Steps: voices (VoxCPM2) -> Whisper check (redo bad lines with new seeds, twice)
+#        -> build each part (>= 65 s) -> render each part -> loudness check -> credits.
+# Outputs: episodes/<id>/out/part1.mp4, part2.mp4, part1-credits.txt, part2-credits.txt
+#
+# Paths (the ShortLoveStories cloud environment's setup script installs these):
+#   VOX_PY      python of the VoxCPM2 venv        (default /opt/slsvx/bin/python)
+#   KOKORO_DIR  Kokoro model files                (default /opt/kokoro)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+EP="${1:?usage: scripts/make-episode.sh episodes/<id>}"
+SPEC="$EP/episode.mjs"
+VOX_PY="${VOX_PY:-/opt/slsvx/bin/python}"
+KOKORO_DIR="${KOKORO_DIR:-/opt/kokoro}"
+HF="node .claude/skills/hyperframes/scripts/plugin-cli.mjs"
+export HF_HUB_DISABLE_XET=1
+VO="$EP/build/vo"
+mkdir -p "$VO" "$EP/out"
+log() { printf '\n== %s\n' "$*"; }
+
+log "voices"
+for part in part1 part2; do
+  node tools/dump-lines.mjs "$SPEC" "$part" > "$EP/build/lines-$part.json"
+  "$VOX_PY" -I tools/voices.py "$EP/build/lines-$part.json" "$KOKORO_DIR" "$VO" 2>&1 | grep -E "try|done|Error|error" | grep -v "it/s" || true
+done
+
+log "whisper check"
+for round in 1 2 3; do
+  out=$(python3 -I tools/verify_voices.py "$VO" 0.8 2>&1 | grep -vE "Warning|warn" || true)
+  echo "$out" | grep -E "BAD|NEEDS" || true
+  bad=$(echo "$out" | sed -n 's/^NEEDS REDO: //p')
+  if [ -z "$bad" ] || [ "$bad" = "none" ]; then echo "all lines match the script"; break; fi
+  if [ "$round" = 3 ]; then echo "STILL BAD after retries: $bad (rewrite those lines more simply)"; exit 2; fi
+  for part in part1 part2; do
+    VOICE_SEED_BASE=$((round * 100)) "$VOX_PY" -I tools/voices.py "$EP/build/lines-$part.json" "$KOKORO_DIR" "$VO" "$bad" 2>&1 | grep -E "try|Error" | grep -v "it/s" || true
+  done
+done
+
+for part in part1 part2; do
+  log "build $part"
+  node tools/build-episode.mjs "$SPEC" "$part"
+  log "render $part"
+  ( cd "$EP/build/$part" && $HF render -w 4 -o "$(pwd)/../../out/$part.mp4" 2>&1 | tr '\r' '\n' | grep -E "Render complete|rror" | grep -v beginFrame | tail -3 )
+  cp "$EP/build/$part/credits.txt" "$EP/out/$part-credits.txt"
+  ( cd "$EP/build/$part" && $HF audio "$(pwd)/../../out/$part.mp4" --json 2>/dev/null | python3 -I -c "import json,sys; l=json.load(sys.stdin)['items'][0]['loudness']; d=json.load(open('timing.json')); print('duration %.1fs  loudness %s LUFS  true peak %s dBTP  clipping %s' % (sum(s['duration'] for s in d), l['lufsIntegrated'], l['truePeakDb'], l['clipping']['count']))" )
+done
+log "done: $EP/out"
+ls -la "$EP/out"

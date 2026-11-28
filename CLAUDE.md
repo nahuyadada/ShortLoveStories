@@ -32,6 +32,20 @@ profile for the next part.
   and install `setuptools<80`. Never use XTTS-v2, F5-TTS or Fish Speech, which
   have non-commercial licenses.
 - **Platforms:** YouTube and TikTok only.
+- **Length:** every part is at least 65 s of real story (TikTok Creator Rewards only pays on
+  videos over 1 minute). The builder pads short parts and warns; treat that warning as a bug.
+- **Pacing:** no dead air. Voice clips are auto-tightened (`tools/tighten.py`); keep holds short.
+- **Music:** Kevin MacLeod tracks in `music/kevin-macleod/` (CC BY 4.0). Every post's
+  description must carry the credit lines from `out/partN-credits.txt`.
+
+## Daily workflow
+- A nightly scheduled session follows `docs/nightly-episode.md`: next premise from
+  `stories/backlog.md` -> script + spec -> `bash scripts/make-episode.sh episodes/<id>` ->
+  review -> post files -> send the MP4s and TikTok text to the owner -> wait.
+- TikTok is posted by the owner by hand (descriptions in `out/tiktok.txt`).
+- **"post"** from the owner means: upload the newest episode that has no `out/part1-youtube.json`
+  to YouTube with `tools/youtube_upload.py`. Part 1 goes up now, and Part 2 is scheduled with
+  `publishAt` (default +3 h).
 
 ## Credentials (never ask for secrets in chat)
 
@@ -39,7 +53,7 @@ Cloud environment **ShortLoveStories**:
 - `oauth2.googleapis.com` network secret: YouTube OAuth client ID and secret,
   injected by the proxy as Basic auth.
 - `YT_REFRESH_TOKEN` environment variable for the love-story channel.
-- Verify with `bash scripts/check-youtube.sh`.
+- Verify with `bash scripts/check-youtube.sh`. Channel: **ShortyRom**.
 - TikTok: app registration in progress (Login Kit plus Content Posting API with
   Direct Post). Until TikTok's audit passes, posts can only be private or sent
   to the inbox as drafts.

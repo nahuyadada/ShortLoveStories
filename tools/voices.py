@@ -86,7 +86,8 @@ for line in data["lines"]:
     ref = f"{ref_dir}/{voice['kokoro']}.wav"
     expected = max(0.8, words(text) / 2.6)  # seconds at ~156 wpm
     best = None
-    for attempt, seed in enumerate((11, 23, 37)):
+    base = int(os.environ.get("VOICE_SEED_BASE", "0"))
+    for attempt, seed in enumerate((11 + base, 23 + base, 37 + base)):
         torch.manual_seed(seed)
         t = time.time()
         wav = np.asarray(model.generate(text=text, reference_wav_path=ref, cfg_value=2.0, inference_timesteps=10), dtype=np.float32)

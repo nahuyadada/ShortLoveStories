@@ -1,0 +1,76 @@
+# Nightly episode runbook
+
+The scheduled nightly session follows this, start to finish, without asking questions.
+Goal: by morning, one new two-part story is rendered, checked and sent to the owner, who
+posts it to TikTok by hand and says **"post"** to publish it on YouTube.
+
+## 1. Pick the story
+- Work on the repo's main branch: `git pull`.
+- Take the first unchecked item in `stories/backlog.md`. The next episode id is the next
+  free number: `episodes/NNN-<slug>/`.
+- If the backlog has fewer than 5 unchecked items, add 10 new original premises in the same
+  format (popular trope, new story, a counter, a Part 1 cliffhanger). Only premises that fit
+  the existing sets.
+
+## 2. Write it (creative, original)
+- `episodes/NNN-<slug>/script.md`: same format as `episodes/001-the-promise/script.md`.
+  Narrator is the lead speaking as "I". A side character for comedy. Plain, natural
+  lines that TTS says well: short sentences, no stage directions inside quotes.
+- `episodes/NNN-<slug>/episode.mjs`: same shape as 001's spec.
+  - Sets: `classroom`, `riverside`, `busstop`. Moods: `day`, `sunset`, `night`, `sepia`
+    (flashbacks).
+  - Cast kits (engine/rig.js): body `tall`/`kid`; hair `messy`/`long`/`buzz`;
+    `hairColor`, `outfit`, `tie`, `clip`, `skirt`, `glasses`, `skin`, `pants`. Give the new
+    couple different hair colours and accessories from recent episodes.
+  - Expressions: neutral happy hopeful grin excited deadpan shocked stunned cold lookaway
+    crushed smug pouty determined proud nervous squint sparkly suspicious sad cry smitten
+    tearyhappy. Poses: down wave up hold.
+  - Shots: `wide`, `two`, `closeL`, `closeR`, `close:<actor>`, `two:<a>,<b>`, plus set
+    shots (classroom `door`, `board`; busstop `bus`).
+  - Voices: pick Kokoro bases (male: am_liam, am_adam, am_michael, am_puck, am_eric;
+    female: af_heart, af_bella, af_nicole, af_sarah). Kid voices add `pitch`.
+  - Music: two tracks from `music/kevin-macleod/` (playful bed, then an emotional track
+    for the cliffhanger/ending). Don't reuse yesterday's exact pair.
+  - `screenTitle`: the hook, 15 words or fewer.
+- **Length:** each part must be at least 65 s of real story (aim 70-95 s). If the
+  builder warns it padded a part, add story beats and rebuild. Don't hand over padding.
+- **Pacing:** no long silent holds. Holds are 0.5-1.6 s except reveals (≤ 2 s) and the
+  end card (≤ 3 s).
+- Part 1 ends on the cliffhanger with an endCard `{ line: '<the question>', next: 'PART 2 →' }`.
+  Part 2 ends with `{ line: 'Follow for more "What if" stories', next: 'FOLLOW ♡' }`.
+
+## 3. Make it
+```
+bash scripts/make-episode.sh episodes/NNN-<slug>
+```
+It records voices, checks every line with Whisper (redoing bad ones), builds both parts and
+renders them. If a line keeps failing, rewrite it more simply in the spec and rerun.
+
+## 4. Review
+For each part, snapshot every beat and look at them:
+`node .claude/skills/hyperframes/scripts/plugin-cli.mjs snapshot --at <times> --no-end -o <dir>`
+from the part's build folder, using beat times from `build/<part>/timing.json`. Fix anything
+cut off, covered, off-model or framed badly, then re-render that part.
+
+## 5. Package
+In `episodes/NNN-<slug>/out/`:
+- `part1-post.json`, `part2-post.json`: YouTube title `<screenTitle> (Part N)`, description
+  with the hook, `#shorts` and the hashtags, and the music credit from `partN-credits.txt`
+  (required by CC BY). `privacy: public`, `categoryId: "1"`, `madeForKids: false`.
+- `tiktok.txt`: both parts' TikTok descriptions (hook, "Part 2 on my page", hashtags with
+  `#fyp`, no links, music credit), plus reminders: AI-generated content on, no added sound.
+- Tick the backlog item with the episode id. Commit and push everything except `build/`.
+
+## 6. Deliver
+- `SendUserFile` with `status: "proactive"`: `out/part1.mp4`, `out/part2.mp4` and
+  `out/tiktok.txt`.
+- `PushNotification`: "Story NNN is ready: <screenTitle>. Reply 'post' to publish on YouTube."
+- Then stop and wait.
+
+## 7. When the owner says "post"
+- `bash scripts/check-youtube.sh`, then
+  `python3 -I tools/youtube_upload.py out/part1.mp4 out/part1-post.json`.
+- Part 2: set `publishAt` in `part2-post.json` to the owner's chosen delay (default +3 h)
+  and upload it the same way (YouTube publishes it on schedule).
+- Add the Part 1 link to Part 2's description before uploading.
+- Save `partN-youtube.json` records, commit, push, and reply with both links.
