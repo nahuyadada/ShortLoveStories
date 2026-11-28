@@ -162,7 +162,7 @@ function buildScene(s) {
     const attrs = c.show > 0 ? ` data-start="${c.show}" data-duration="${r3(end - c.show)}" data-track-index="2"` : '';
     html += `<div id="${sid}-ctr" class="ctr ${cls}"${attrs}><div class="ctr-in" id="${sid}-ctr-in"><div class="ctr-lbl">${esc(c.label)}</div><div class="ctr-num" id="${sid}-ctrn">${Number(c.base).toLocaleString('en-US')}</div></div></div>\n`;
     if (c.show > 0) tweens += `tl.fromTo('#${sid}-ctr-in', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(2)' }, ${c.show});\n`;
-    for (const r of c.rolls) tweens += `tl.fromTo('#${sid}-ctr-in', { scale: 1 }, { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1, ease: 'sine.inOut' }, ${r3(r.t + r.dur - 0.1)});\n`;
+    for (const r of c.rolls) tweens += `tl.fromTo('#${sid}-ctrn', { scale: 1 }, { scale: 1.18, duration: 0.18, yoyo: true, repeat: 1, ease: 'sine.inOut' }, ${r3(r.t + r.dur - 0.1)});\n`;
   }
   const sepia = s.mood === 'sepia' ? `<div id="${sid}-sepia" class="sepia"></div>` : '';
 
@@ -177,11 +177,11 @@ function buildScene(s) {
   #${sid}-panel .cap-in { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
   #${sid}-panel .cap .txt { font: 900 40px/1.12 Nunito, sans-serif; color: #fff; -webkit-text-stroke: 9px ${PLUM}; paint-order: stroke fill; text-wrap: balance; }
   #${sid}-panel .cap.narr .txt { font-style: italic; color: #FFF3D6; }
-  #${sid}-panel .pill { font: 800 22px/1 Nunito, sans-serif; color: #fff; padding: 6px 14px 7px; border-radius: 99px; border: 3px solid ${PLUM}; letter-spacing: .04em; text-transform: uppercase; }
+  #${sid}-panel .pill { font: 900 28px/1 Nunito, sans-serif; color: #fff; padding: 6px 14px 7px; border-radius: 99px; border: 3px solid ${PLUM}; letter-spacing: .04em; text-transform: uppercase; }
   #${sid}-panel .ctr { position: absolute; left: 132px; top: 22px; }
-  #${sid}-panel .ctr-in { background: #FFF6E8; border: 4px solid ${PLUM}; border-radius: 12px; padding: 10px 18px 6px; box-shadow: 4px 5px 0 ${PLUM}; text-align: center; width: 250px; }
-  #${sid}-panel .ctr-lbl { font: 900 19px/1.1 Nunito, sans-serif; color: ${PLUM}; letter-spacing: .03em; }
-  #${sid}-panel .ctr-num { font: 900 62px/1 Nunito, sans-serif; color: ${PINK}; font-variant-numeric: tabular-nums; }
+  #${sid}-panel .ctr-in { background: #FFF6E8; border: 4px solid ${PLUM}; border-radius: 12px; padding: 10px 18px 6px; box-shadow: 4px 5px 0 ${PLUM}; text-align: center; width: 330px; }
+  #${sid}-panel .ctr-lbl { font: 900 28px/1.05 Nunito, sans-serif; color: ${PLUM}; }
+  #${sid}-panel .ctr-num { display: block; font: 900 62px/1 Nunito, sans-serif; color: ${PINK}; font-variant-numeric: tabular-nums; }
   #${sid}-panel .lab { position: absolute; left: 680px; top: 30px; }
   #${sid}-panel .lab-in { font: 900 30px/1 Nunito, sans-serif; color: #fff; background: ${PINK}; border: 4px solid ${PLUM}; border-radius: 12px; padding: 10px 18px; box-shadow: 4px 5px 0 ${PLUM}; }
   #${sid}-panel .stamp { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
@@ -236,7 +236,7 @@ const frame = `<template>
   #frame-margin { position: absolute; top: 0; bottom: 0; left: 84px; width: 3px; background: #EE98AC; }
   #frame-part { position: absolute; top: 282px; left: 0; width: 1080px; display: flex; justify-content: center; }
   #frame-pill { font: 900 34px/1 Nunito, sans-serif; color: #fff; background: ${PINK}; border: 5px solid ${PLUM}; border-radius: 99px; padding: 10px 30px 12px; box-shadow: 4px 5px 0 ${PLUM}; letter-spacing: .06em; }
-  #frame-title { position: absolute; top: 352px; left: 110px; width: 860px; text-align: center; font: 900 44px/1.1 Nunito, sans-serif; color: #fff; -webkit-text-stroke: 10px ${PLUM}; paint-order: stroke fill; text-transform: uppercase; text-wrap: balance; }
+  #frame-title { position: absolute; top: 352px; left: 132px; width: 750px; text-align: center; font: 900 42px/1.1 Nunito, sans-serif; color: #fff; -webkit-text-stroke: 10px ${PLUM}; paint-order: stroke fill; text-transform: uppercase; text-wrap: balance; }
   #frame-bar1, #frame-bar2 { position: absolute; left: 0; width: 1080px; height: 7px; background: ${PLUM}; }
   #frame-bar1 { top: ${PANEL_TOP - 7}px; } #frame-bar2 { top: ${PANEL_TOP + PANEL_H}px; }
   #frame-shadow { position: absolute; left: 0; width: 1080px; top: ${PANEL_TOP + PANEL_H + 7}px; height: 12px; background: rgba(42,36,51,.14); }
