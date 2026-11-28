@@ -45,7 +45,8 @@ profile for the next part.
 - **The owner uploads both platforms themselves for now.** Never upload or post unless the
   owner explicitly asks in that session. Upload tooling exists (`tools/youtube_upload.py`,
   `publishAt` scheduling) for when they do.
-- Schedule: the nightly run starts 3:43 AM Asia/Manila, so videos are ready by 6:00 AM.
+- Schedule: the nightly run starts 3:43 AM Asia/Manila (scheduled task "Nightly love story",
+  `trig_0185hB16mEjzJkvh8BcCRzNP`, fresh session each night), so videos are ready by 6:00 AM.
 
 ## Credentials (never ask for secrets in chat)
 
