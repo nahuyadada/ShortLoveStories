@@ -152,7 +152,7 @@ function mouth(st, type, x, y, r) {
   const sw = `stroke="${L}" stroke-width="${f(st.lw*0.95)}" stroke-linecap="round" stroke-linejoin="round"`;
   if (type === 'toothy') {
     const w = 13 * k, d = 12 * k;
-    return `<path d="M${f(x-w)} ${f(y-3*k)}Q${x} ${f(y+1*k)} ${f(x+w)} ${f(y-3*k)}Q${f(x+w*0.85)} ${f(y+d)} ${x} ${f(y+d)}Q${f(x-w*0.85)} ${f(y+d)} ${f(x-w)} ${f(y-3*k)}Z" fill="#fff" ${sw}/><path d="M${f(x-w*0.9)} ${f(y+3*k)}Q${x} ${f(y+5.5*k)} ${f(x+w*0.9)} ${f(y+3*k)}M${f(x-5*k)} ${f(y-1.5*k)}V${f(y+d-1*k)}M${x} ${f(y-1*k)}V${f(y+d)}M${f(x+5*k)} ${f(y-1.5*k)}V${f(y+d-1*k)}" ${sw} stroke-width="${f(st.lw*0.6)}" fill="none"/>`;
+    return `<path d="M${f(x-w)} ${f(y-3*k)}Q${x} ${f(y+1*k)} ${f(x+w)} ${f(y-3*k)}Q${f(x+w*0.85)} ${f(y+d)} ${x} ${f(y+d)}Q${f(x-w*0.85)} ${f(y+d)} ${f(x-w)} ${f(y-3*k)}Z" fill="#fff" ${sw}/><path d="M${f(x-w*0.9)} ${f(y+3*k)}Q${x} ${f(y+5.5*k)} ${f(x+w*0.9)} ${f(y+3*k)}M${f(x-5*k)} ${f(y-1.5*k)}V${f(y+d-1*k)}M${x} ${f(y-1*k)}V${f(y+d)}M${f(x+5*k)} ${f(y-1.5*k)}V${f(y+d-1*k)}" stroke="${L}" stroke-width="${f(st.lw*0.6)}" stroke-linecap="round" fill="none"/>`;
   }
   if (type === 'o')      return `<ellipse cx="${x}" cy="${f(y+3*k)}" rx="${f(4.5*k)}" ry="${f(6.5*k)}" fill="${inside}" ${sw}/>`;
   if (type === 'wobble') return `<path d="M${f(x-8*k)} ${f(y+1*k)}q${f(2*k)} ${f(-3*k)} ${f(4*k)} 0t${f(4*k)} 0t${f(4*k)} 0t${f(4*k)} 0" fill="none" ${sw}/>`;
