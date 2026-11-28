@@ -23,6 +23,9 @@ unless the owner explicitly asks in that session.**
 - `episodes/NNN-<slug>/episode.mjs`: same shape as 001's spec.
   - Sets: `classroom`, `riverside`, `busstop`. Moods: `day`, `sunset`, `night`, `sepia`
     (flashbacks).
+  - **Consistency:** define the cast and their voices once, at the top of the spec. Part 1
+    and Part 2 must use the same characters with the same names, looks and voices. No
+    per-part restyling. Kid flashback versions keep the adult's hair and colours.
   - Cast kits (engine/rig.js): body `tall`/`kid`; hair `messy`/`long`/`buzz`;
     `hairColor`, `outfit`, `tie`, `clip`, `skirt`, `glasses`, `skin`, `pants`. Give the new
     couple different hair colours and accessories from recent episodes.

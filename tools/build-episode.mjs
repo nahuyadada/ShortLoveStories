@@ -29,6 +29,15 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const r3 = (v) => Math.round(v * 1000) / 1000;
 const partNo = part.replace(/\D/g, '') || '1';
 
+// ---------- consistency: one cast per story, shared by every part ----------
+for (const scene of ep[part]) {
+  for (const key of Object.keys(scene.actors || {})) {
+    if (!ep.cast[key]) throw new Error(`scene ${scene.id}: "${key}" is not in this story's cast. Add them to ep.cast once; never define characters per part.`);
+    if (scene.actors[key].kit) throw new Error(`scene ${scene.id}: "${key}" overrides its look. Characters keep the same look in every part.`);
+  }
+  for (const b of scene.beats) if (b.say && !ep.voices[b.say]) throw new Error(`scene ${scene.id}: speaker "${b.say}" has no voice in ep.voices.`);
+}
+
 // ---------- timing ----------
 const scenes = ep[part].map((scene) => {
   let t = 0;

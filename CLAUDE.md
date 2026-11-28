@@ -12,6 +12,11 @@ profile for the next part.
   characters or dialogue.
 - **Cast:** every story has a new couple. Build characters from a shared
   mix-and-match kit; the style stays fixed.
+- **Consistency within a story (owner's rule):** every part of a story uses the exact same
+  characters: same names, same look (hair, colours, outfit, accessories) and same voice.
+  Define the cast and voices once in the story's `episode.mjs`; both parts read from it.
+  Never redefine or restyle a character per part. Only a flashback may use the kid versions,
+  and they keep the same hair and colours. The builder refuses specs that break this.
 - **Look (locked):** "Soft Chibi, tall" 2D characters in an outlined toon 3D world.
   - Characters: about 2.7 heads tall, round head, visible neck, dark plum outline
     (#2A2433), soft radial shading on the face, hair shine, oval eyes with a
