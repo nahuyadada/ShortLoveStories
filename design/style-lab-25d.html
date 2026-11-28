@@ -149,13 +149,13 @@ function head(st, who, o, cx, cy, r, ids) {
   const hp = headPath(st.head, cx, cy, r);
   const X = v => f(cx + v * r * hw), Y = v => f(cy + v * r);
   let s = '';
-  if (who === 'her') s += `<path d="M${X(-1.06)} ${Y(-0.2)}Q${X(-1.2)} ${Y(1.25)} ${X(-0.72)} ${Y(1.38)}H${X(0.72)}Q${X(1.2)} ${Y(1.25)} ${X(1.06)} ${Y(-0.2)}Z" fill="${hair}" ${sw}/>`;
+  if (who === 'her' && !st.neck) s += backHair(st, who, cx, cy, r);
   if (who === 'him' && st.spikes) s += `<path d="M${X(-0.75)} ${Y(-0.7)}L${X(-0.62)} ${Y(-1.42)}L${X(-0.3)} ${Y(-1.0)}L${X(-0.05)} ${Y(-1.55)}L${X(0.2)} ${Y(-1.02)}L${X(0.55)} ${Y(-1.45)}L${X(0.72)} ${Y(-0.7)}Z" fill="${hair}" ${sw}/>`;
   s += `<path d="${hp}" fill="${st.skin}"/>`;
   if (st.soft) s += `<path d="${hp}" fill="url(#${ids.grad})"/>`;
   s += `<g clip-path="url(#${ids.clip})">`;
   if (who === 'him') s += `<path d="M${X(-1.4)} ${Y(-0.02)}Q${X(-0.62)} ${Y(-0.5)} ${X(-0.22)} ${Y(-0.18)}Q${X(0.18)} ${Y(-0.62)} ${X(0.52)} ${Y(-0.24)}Q${X(0.92)} ${Y(-0.5)} ${X(1.4)} ${Y(0.05)}V${Y(-1.7)}H${X(-1.4)}Z" fill="${hair}" ${sw}/>`;
-  else s += `<path d="M${X(-1.4)} ${Y(0.7)}L${X(-0.86)} ${Y(0.56)}Q${X(-0.82)} ${Y(-0.2)} ${X(-0.52)} ${Y(-0.3)}Q${X(-0.26)} ${Y(-0.1)} ${X(0)} ${Y(-0.36)}Q${X(0.26)} ${Y(-0.1)} ${X(0.52)} ${Y(-0.3)}Q${X(0.82)} ${Y(-0.2)} ${X(0.86)} ${Y(0.56)}L${X(1.4)} ${Y(0.7)}V${Y(-1.7)}H${X(-1.4)}Z" fill="${hair}" ${sw}/>`;
+  else s += `<path d="M${X(-1.4)} ${Y(st.neck ? 0.42 : 0.7)}L${X(-0.86)} ${Y(st.neck ? 0.3 : 0.56)}Q${X(-0.82)} ${Y(-0.2)} ${X(-0.52)} ${Y(-0.3)}Q${X(-0.26)} ${Y(-0.1)} ${X(0)} ${Y(-0.36)}Q${X(0.26)} ${Y(-0.1)} ${X(0.52)} ${Y(-0.3)}Q${X(0.82)} ${Y(-0.2)} ${X(0.86)} ${Y(st.neck ? 0.3 : 0.56)}L${X(1.4)} ${Y(st.neck ? 0.42 : 0.7)}V${Y(-1.7)}H${X(-1.4)}Z" fill="${hair}" ${sw}/>`;
   if (st.soft) s += `<path d="M${X(-0.62)} ${Y(-0.78)}Q${X(-0.1)} ${Y(-1.02)} ${X(0.42)} ${Y(-0.86)}" stroke="#fff" stroke-opacity=".38" stroke-width="${f(r*0.13)}" fill="none" stroke-linecap="round"/>`;
   s += `</g><path d="${hp}" fill="none" ${sw}/>`;
   if (who === 'her') s += `<rect transform="rotate(-24 ${X(0.62)} ${Y(-0.62)})" x="${X(0.44)}" y="${Y(-0.7)}" width="${f(0.4*r)}" height="${f(0.16*r)}" rx="${f(0.08*r)}" fill="${st.accent}" stroke="${L}" stroke-width="${f(lw*0.7)}"/>`;
@@ -171,9 +171,15 @@ function head(st, who, o, cx, cy, r, ids) {
   s += fx(st, o.fx, cx, cy, r);
   return s;
 }
+function backHair(st, who, cx, cy, r) {
+  const hw = st.head === 'wide' ? 1.22 : 1, X = v => f(cx + v * r * hw), Y = v => f(cy + v * r);
+  const sw = `stroke="${st.line}" stroke-width="${st.lw}" stroke-linejoin="round"`;
+  if (st.neck) return `<path d="M${X(-1.04)} ${Y(-0.2)}Q${X(-1.26)} ${Y(1.05)} ${X(-0.98)} ${Y(1.62)}Q${X(-0.66)} ${Y(1.74)} ${X(-0.5)} ${Y(1.4)}H${X(0.5)}Q${X(0.66)} ${Y(1.74)} ${X(0.98)} ${Y(1.62)}Q${X(1.26)} ${Y(1.05)} ${X(1.04)} ${Y(-0.2)}Z" fill="${st.hairHer}" ${sw}/>`;
+  return `<path d="M${X(-1.06)} ${Y(-0.2)}Q${X(-1.2)} ${Y(1.25)} ${X(-0.72)} ${Y(1.38)}H${X(0.72)}Q${X(1.2)} ${Y(1.25)} ${X(1.06)} ${Y(-0.2)}Z" fill="${st.hairHer}" ${sw}/>`;
+}
 function body(st, who, x, gy, r) {
   const L = st.line, lw = st.lw, sw = `stroke="${L}" stroke-width="${lw}" stroke-linejoin="round"`;
-  const T = { stick: { tw: .74, th: .95, lh: .9, lg: .2 }, mini: { tw: 1.0, th: .8, lh: .42, lg: .26 } }[st.body];
+  const T = { stick: { tw: .74, th: .95, lh: .9, lg: .2 }, mini: { tw: 1.0, th: .8, lh: .42, lg: .26 }, tall: { tw: .8, th: 1.38, lh: 1.85, lg: .21 } }[st.body];
   const legTop = gy - T.lh * r, top = legTop - T.th * r;
   const out = who === 'him' ? st.outHim : st.outHer;
   const legFill = who === 'him' ? st.pants : st.skin;
@@ -187,6 +193,7 @@ function body(st, who, x, gy, r) {
     s += `<rect transform="rotate(${d * 12} ${f(ax)} ${f(top + 4)})" x="${f(ax - 0.09 * r)}" y="${f(top + 2)}" width="${f(0.18 * r)}" height="${f(T.th * r * 0.85)}" rx="${f(0.09 * r)}" fill="${out}" ${sw}/>`;
   }
   const hw = T.tw / 2 * r;
+  if (st.neck) s += `<rect x="${f(x - 0.13 * r)}" y="${f(top - 0.34 * r)}" width="${f(0.26 * r)}" height="${f(0.4 * r)}" fill="${st.skin}" stroke="${L}" stroke-width="${lw}"/>`;
   if (who === 'her') s += `<path d="M${f(x - hw * 0.9)} ${f(top)}H${f(x + hw * 0.9)}L${f(x + hw * 1.35)} ${f(legTop + 0.06 * r)}H${f(x - hw * 1.35)}Z" fill="${out}" ${sw}/>`;
   else s += `<rect x="${f(x - hw)}" y="${f(top)}" width="${f(hw * 2)}" height="${f(T.th * r + 2)}" rx="${f(0.22 * r)}" fill="${out}" ${sw}/>`;
   if (st.soft) s += `<rect x="${f(x + hw * 0.2)}" y="${f(top + 3)}" width="${f(hw * 0.7)}" height="${f(T.th * r - 4)}" rx="${f(0.15 * r)}" fill="#000" opacity=".13"/>`;
@@ -198,21 +205,21 @@ function body(st, who, x, gy, r) {
 }
 function characterSVG(st, who, o) {
   const u = uid++, ids = { clip: 'c' + u, grad: 'g' + u, stk: 'k' + u };
-  const R = st.body === 'mini' ? 50 : 44, x = 100, gy = 234;
+  const R = st.body === 'tall' ? 38 : st.body === 'mini' ? 50 : 44, x = 100, gy = 274;
   const b = body(st, who, x, gy, R);
-  const lift = st.head === 'jaw' ? 1.0 : st.head === 'wide' ? 0.74 : 0.84;
+  const lift = (st.head === 'jaw' ? 1.0 : st.head === 'wide' ? 0.74 : 0.84) + (st.neck ? 0.26 : 0);
   const cy = f(b.neck - lift * R), hp = headPath(st.head, x, cy, R);
   let d = `<defs><clipPath id="${ids.clip}"><path d="${hp}"/></clipPath>`;
   if (st.soft) d += `<radialGradient id="${ids.grad}" cx=".42" cy=".38" r=".7"><stop offset=".55" stop-color="#E9A6A6" stop-opacity="0"/><stop offset="1" stop-color="#D98C8C" stop-opacity=".38"/></radialGradient>`;
   if (st.sticker) d += `<filter id="${ids.stk}" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
   d += '</defs>';
-  const inner = b.s + head(st, who, o, x, cy, R, ids);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="400" height="480">${d}${st.sticker ? `<g filter="url(#${ids.stk})">${inner}</g>` : inner}</svg>`;
+  const inner = (who === 'her' && st.neck ? backHair(st, who, x, cy, R) : '') + b.s + head(st, who, o, x, cy, R, ids);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" width="400" height="560">${d}${st.sticker ? `<g filter="url(#${ids.stk})">${inner}</g>` : inner}</svg>`;
 }
 
 /* ---------------- presets ---------------- */
 const CHARS = {
-  soft:   { label: 'Soft Chibi', line: '#2A2433', lw: 2.6, head: 'circle', body: 'stick', eyes: 'shine', brows: 'thin', blush: 'oval', soft: true,
+  soft:   { label: 'Soft Chibi', line: '#2A2433', lw: 2.6, head: 'circle', body: 'tall', neck: true, eyes: 'shine', brows: 'thin', blush: 'oval', soft: true,
             skin: '#FFEBDF', hairHim: '#2C2230', hairHer: '#9A5B3C', outHim: '#2F5D50', outHer: '#2F5D50', pants: '#3A3F46', accent: '#E0566F', tie: '#F2C14E' },
   gag:    { label: 'Gag Grin', line: '#111', lw: 3.6, head: 'jaw', body: 'mini', eyes: 'gag', brows: 'thick', blush: 'hatch', mono: true, spikes: true,
             skin: '#FFFFFF', hairHim: '#FFFFFF', hairHer: '#FFFFFF', outHim: '#FFFFFF', outHer: '#FFFFFF', pants: '#FFFFFF', accent: '#E63946' },
@@ -240,10 +247,10 @@ const BEATS = {
 };
 const SHOTS = {
   auto:  { label: 'Auto' },
-  wide:  { label: 'Wide',     pos: [0, 2.7, 7.6],   at: [0, 1.15, -0.6] },
-  two:   { label: 'Two-shot', pos: [0.2, 1.55, 3.6], at: [0, 1.0, 0.3] },
-  close: { label: 'Close-up', pos: [1.25, 1.4, 2.75], at: [0.58, 1.12, 0.5] },
-  low:   { label: 'Low angle', pos: [-2.0, 0.55, 2.9], at: [0, 1.25, 0.1] },
+  wide:  { label: 'Wide',     pos: [0, 2.8, 7.8],   at: [0, 1.2, -0.6] },
+  two:   { label: 'Two-shot', pos: [0.2, 1.75, 4.1], at: [0, 1.15, 0.3] },
+  close: { label: 'Close-up', pos: [1.2, 1.6, 2.6],  at: [0.6, 1.38, 0.5] },
+  low:   { label: 'Low angle', pos: [-2.0, 0.6, 3.2], at: [0, 1.4, 0.1] },
 };
 const AUTO_ORDER = ['wide', 'two', 'close', 'low'];
 const state = { char: 'soft', world: 'toon', mood: 'day', beat: 'smitten', shot: 'auto' };
@@ -361,11 +368,11 @@ function buildWorld() {
 /* ---------------- 2D characters as camera-facing cards ---------------- */
 function makeChar(who, x, z) {
   const group = new THREE.Group();
-  const cv = document.createElement('canvas'); cv.width = 400; cv.height = 480;
+  const cv = document.createElement('canvas'); cv.width = 400; cv.height = 560;
   const tex = new THREE.CanvasTexture(cv);
   if (renderer) tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const card = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 1.5), new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.05 }));
-  card.position.y = 0.75;
+  const card = new THREE.Mesh(new THREE.PlaneGeometry(1.57, 2.2), new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.05 }));
+  card.position.y = 1.1;
   const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.34, 32), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.2, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.012; shadow.scale.set(1, 0.55, 1);
   group.add(card, shadow); group.position.set(x, 0, z);
@@ -379,7 +386,7 @@ function drawChar(c) {
   const img = new Image();
   img.onload = () => {
     if (ver !== c.ver) return;
-    const x = c.cv.getContext('2d'); x.clearRect(0, 0, 400, 480); x.drawImage(img, 0, 0, 400, 480); c.tex.needsUpdate = true;
+    const x = c.cv.getContext('2d'); x.clearRect(0, 0, 400, 560); x.drawImage(img, 0, 0, 400, 560); c.tex.needsUpdate = true;
   };
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
@@ -410,7 +417,7 @@ function frame(now) {
   for (const key in chars) {
     const g = chars[key].group, c = chars[key].card;
     c.rotation.y = Math.atan2(camera.position.x - g.position.x, camera.position.z - g.position.z);
-    c.position.y = 0.75 + (reduce ? 0 : Math.max(0, Math.sin(now / 420 + (key === 'her' ? 1.3 : 0))) * 0.018);
+    c.position.y = 1.1 + (reduce ? 0 : Math.max(0, Math.sin(now / 420 + (key === 'her' ? 1.3 : 0))) * 0.018);
   }
   if (renderer) renderer.render(scene, camera);
   requestAnimationFrame(frame);
