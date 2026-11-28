@@ -1,0 +1,51 @@
+name: Check YouTube connection
+
+# Run by hand from the Actions tab. Confirms the YouTube secrets work and shows
+# which channel they post to. Never prints the secrets or the access token.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refresh token and read channel
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          set -euo pipefail
+          for v in YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN; do
+            if [ -z "${!v}" ]; then echo "::error::Missing repository secret $v"; exit 1; fi
+          done
+
+          resp=$(curl -sS https://oauth2.googleapis.com/token \
+            --data-urlencode "client_id=$YT_CLIENT_ID" \
+            --data-urlencode "client_secret=$YT_CLIENT_SECRET" \
+            --data-urlencode "refresh_token=$YT_REFRESH_TOKEN" \
+            --data-urlencode "grant_type=refresh_token")
+          token=$(echo "$resp" | jq -r '.access_token // empty')
+          if [ -z "$token" ]; then
+            echo "::error::Google refused the refresh token: $(echo "$resp" | jq -c '{error, error_description}')"
+            exit 1
+          fi
+          echo "::add-mask::$token"
+          echo "Granted scopes: $(echo "$resp" | jq -r '.scope')"
+
+          if ! echo "$resp" | jq -r '.scope' | grep -q 'youtube.upload'; then
+            echo "::error::The token is missing the youtube.upload scope, so it cannot post videos."
+            exit 1
+          fi
+
+          ch=$(curl -sS -H "Authorization: Bearer $token" \
+            "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true")
+          name=$(echo "$ch" | jq -r '.items[0].snippet.title // empty')
+          if [ -n "$name" ]; then
+            echo "::notice::Connected. Videos will post to the channel: $name"
+          else
+            echo "::notice::Connected and allowed to upload. To also show the channel name here, add the youtube.readonly scope when creating the refresh token."
+          fi
