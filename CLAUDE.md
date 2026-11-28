@@ -47,9 +47,10 @@ profile for the next part.
 - A nightly scheduled session follows `docs/nightly-episode.md`: next premise from
   `stories/backlog.md` -> script + spec -> `bash scripts/make-episode.sh episodes/<id>` ->
   review -> post files -> send the MP4s and TikTok text to the owner -> wait.
-- **The owner uploads both platforms themselves for now.** Never upload or post unless the
-  owner explicitly asks in that session. Upload tooling exists (`tools/youtube_upload.py`,
-  `publishAt` scheduling) for when they do.
+- **YouTube is uploaded automatically** by the nightly run (owner's instruction): Part 1 public
+  right away, Part 2 scheduled +3 h with a link to Part 1 (`tools/youtube_upload.py`).
+- **TikTok is posted by the owner by hand.** Never post to TikTok. The nightly run sends
+  `out/post-kit.md` with TikTok descriptions and the YouTube titles, descriptions and links.
 - Schedule: the nightly run starts 3:43 AM Asia/Manila (scheduled task "Nightly love story",
   `trig_0185hB16mEjzJkvh8BcCRzNP`, fresh session each night), so videos are ready by 6:00 AM.
 

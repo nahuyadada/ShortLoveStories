@@ -1,9 +1,10 @@
 # Nightly episode runbook
 
 The scheduled nightly session follows this, start to finish, without asking questions.
-Goal: by 6:00 AM Manila time, one new two-part story is rendered, checked and sent to the
-owner. **The owner uploads to TikTok and YouTube themselves. Never upload or post anything
-unless the owner explicitly asks in that session.**
+Goal: by 6:00 AM Manila time, one new two-part story is rendered, checked, **uploaded to
+YouTube** (Part 1 public right away, Part 2 scheduled 3 hours later) and sent to the owner
+with every title and description ready. **The owner posts to TikTok by hand. Never post to
+TikTok.**
 
 ## 1. Pick the story
 - Nightly sessions push to their own branches, so first collect every episode that exists on
@@ -68,16 +69,22 @@ In `episodes/NNN-<slug>/out/`:
   `#fyp`, no links, music credit), plus reminders: AI-generated content on, no added sound.
 - Tick the backlog item with the episode id. Commit and push everything except `build/`.
 
-## 6. Deliver
-- `SendUserFile` with `status: "proactive"`: `out/part1.mp4`, `out/part2.mp4` and
-  `out/tiktok.txt`.
-- `PushNotification`: "Story NNN is ready: <screenTitle>. Part 1 + Part 2 and captions are in the session."
-- Then stop. Do not upload.
+## 6. Upload to YouTube (automatic, owner-approved)
+- `bash scripts/check-youtube.sh` (must say channel **ShortyRom**).
+- Part 1: `python3 -I tools/youtube_upload.py episodes/NNN-<slug>/out/part1.mp4 episodes/NNN-<slug>/out/part1-post.json`
+  (public now). Save the result as `out/part1-youtube.json`.
+- Part 2: add `Missed Part 1? <part 1 link>` to its description, set `publishAt` to 3 hours
+  after now (UTC, RFC 3339), upload the same way, and save `out/part2-youtube.json`.
+- If an upload fails, don't retry more than twice. Say so in the post kit and notification.
 
-## 7. Only if the owner asks for a YouTube upload
-- `bash scripts/check-youtube.sh`, then
-  `python3 -I tools/youtube_upload.py out/part1.mp4 out/part1-post.json`.
-- Part 2: set `publishAt` in `part2-post.json` to the owner's chosen delay (default +3 h)
-  and upload it the same way (YouTube publishes it on schedule).
-- Add the Part 1 link to Part 2's description before uploading.
-- Save `partN-youtube.json` records, commit, push, and reply with both links.
+## 7. Post kit + deliver
+- Write `out/post-kit.md`, the owner's morning checklist:
+  - **TikTok:** Part 1 and Part 2 descriptions (copy-ready blocks), with reminders: AI-generated
+    content on, no added sound, keep the music credit.
+  - **YouTube:** title, description and live or scheduled link for each part, plus Part 2's
+    publish time in Manila time.
+- Commit and push everything except `build/`.
+- `SendUserFile` with `status: "proactive"`: `out/part1.mp4`, `out/part2.mp4`, `out/post-kit.md`.
+- `PushNotification`: "Story NNN is ready: <screenTitle>. YouTube Part 1 is live; Part 2 at
+  <time>. TikTok captions are in the post kit."
+- Then stop. Never post to TikTok.
