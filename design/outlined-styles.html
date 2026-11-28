@@ -1,0 +1,290 @@
+<title>Outlined Chibi Styles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: intro, then a 2-up grid of numbered style cards; each card = couple scene, 4 expression close-ups, notes */
+:root {
+  --bg: #F2F3F5;
+  --card: #FFFFFF;
+  --fg: #1B1D22;
+  --muted: #5E6470;
+  --line: #DFE2E7;
+  --accent: #B4234A;
+  --accent-soft: #FBE7EC;
+  --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141519; --card: #1E2026; --fg: #ECEDEF; --muted: #A2A7B2; --line: #2E3139;
+    --accent: #F27A98; --accent-soft: #3A1E27; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141519; --card: #1E2026; --fg: #ECEDEF; --muted: #A2A7B2; --line: #2E3139;
+  --accent: #F27A98; --accent-soft: #3A1E27; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 32px; }
+header { display: grid; gap: 10px; max-width: 66ch; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+header p { margin: 0; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: grid; grid-template-rows: auto auto 1fr; min-width: 0; }
+.card.pick { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.scene { display: block; width: 100%; height: auto; aspect-ratio: 400 / 240; max-width: 100%; }
+.faces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.faces figure { margin: 0; display: grid; border-right: 1px solid var(--line); min-width: 0; }
+.faces figure:last-child { border-right: 0; }
+.faces svg { width: 100%; height: auto; display: block; }
+.faces figcaption { font-size: .72rem; color: var(--muted); text-align: center; padding: 2px 0 6px; text-transform: uppercase; letter-spacing: .05em; }
+.info { padding: 14px 18px 18px; display: grid; gap: 8px; align-content: start; min-width: 0; border-top: 1px solid var(--line); }
+.top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.num { font-family: var(--display); font-weight: 800; font-size: 1.5rem; color: var(--accent); font-variant-numeric: tabular-nums; min-width: 1.8ch; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.25rem; margin: 0; }
+.badge { margin-left: auto; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 99px; }
+.desc { margin: 0; font-size: .95rem; }
+.note { margin: 0; font-size: .85rem; color: var(--muted); }
+footer { color: var(--muted); font-size: .92rem; max-width: 66ch; }
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Closer to the videos you sent</h1>
+  <p>Ten more styles from the same family as your references and the grinning doodle you shared: dark outlines, flat colours, big heads and faces that can go over the top. Under each couple are four close-ups (grin, flustered, shocked, smitten) so you can see how far each face can stretch. Pick a number, or mix two.</p>
+</header>
+<div class="grid" id="grid"></div>
+<footer>Number 11 is the closest to the us.locked videos. If you pick it, I'd still change one signature thing (eye shape, palette or line colour) so your channel reads as its own and not a copy.</footer>
+</div>
+
+<script>
+const STYLES = [
+  { n:11, name:'Clean Chibi', desc:'The closest to your references: thin black outline, round head, slim uniform body, shiny eyes and blush.',
+    note:'Safe and proven. Needs one twist of our own so it isn\'t a lookalike.',
+    line:'#1C1C1C', lw:2.4, bg:'#F2EBDD', ground:'#E3D6C1', head:'circle', r:34, body:'stick', eyes:'shine', brows:'thin', blush:'oval',
+    skin:'#FFE9DC', hairHim:'#3B2A22', hairHer:'#F2D27A', outHim:'#2D3A5C', outHer:'#2D3A5C', pants:'#3A3F4E', accent:'#D33A3A', tie:true },
+  { n:12, name:'Gag Grin', desc:'Built from the doodle you sent: bold black ink, a big jaw, tiny eyes, thick brows and huge toothy grins. Black and white with one red.',
+    note:'The most expressive and the funniest. It suits comedy-heavy stories.', pick:true,
+    line:'#111', lw:3.6, bg:'#F7F6F2', ground:'#E6E3DA', head:'jaw', r:34, body:'mini', eyes:'gag', brows:'thick', blush:'hatch',
+    skin:'#FFFFFF', hairHim:'#FFFFFF', hairHer:'#FFFFFF', outHim:'#FFFFFF', outHer:'#FFFFFF', pants:'#FFFFFF', accent:'#E63946', spikes:true, mono:true },
+  { n:13, name:'Egg Heads', desc:'Egg-shaped heads that are wide on top with a small chin, on slim bodies. Muted teal and mustard.',
+    note:'A familiar feel with a different silhouette.',
+    line:'#2A2A2A', lw:2.6, bg:'#EEF1EC', ground:'#D9DFD5', head:'egg', r:34, body:'stick', eyes:'dot', brows:'thin', blush:'oval',
+    skin:'#FBE3D0', hairHim:'#2E2E2E', hairHer:'#A0522D', outHim:'#3C7A89', outHer:'#E8B04B', pants:'#2E3A40', accent:'#D9534F' },
+  { n:14, name:'Sticker Pop', desc:'Thick outlines with a white sticker border, and bright, punchy colours. Pops off the screen in a busy feed.',
+    note:'High energy. The white border also makes characters easy to place on any background.',
+    line:'#1A1A1A', lw:4.2, bg:'#CDEBFF', ground:'#A9D6F5', head:'circle', r:36, body:'mini', eyes:'shine', brows:'thin', blush:'oval',
+    skin:'#FFE3D3', hairHim:'#222', hairHer:'#FFB703', outHim:'#3A86FF', outHer:'#FF5D8F', pants:'#22334D', accent:'#FF5D8F', sticker:true },
+  { n:15, name:'Cozy Brown Line', desc:'Soft brown outlines instead of black, with wide heads and pastel colours. Gentle, like a cozy webtoon.',
+    note:'Warmest of the set. Pairs well with slow, sweet stories.',
+    line:'#6B4A3A', lw:2.4, bg:'#FFF7EE', ground:'#F1E2D0', head:'wide', r:32, body:'mini', eyes:'shine', brows:'thin', blush:'oval',
+    skin:'#FFF1E6', hairHim:'#7A5236', hairHer:'#C97B63', outHim:'#A8C5A0', outHer:'#F4B6A6', pants:'#8C6B58', accent:'#E07A8A' },
+  { n:16, name:'Cel-Shaded', desc:'Clean chibi with one flat shadow on the head and clothes, which gives more depth with almost no extra work.',
+    note:'Looks more "produced". Shadows must stay on the same side in every scene.',
+    line:'#1E1E1E', lw:2.4, bg:'#ECE9F2', ground:'#D6D0E2', head:'circle', r:34, body:'stick', eyes:'shine', brows:'thin', blush:'oval',
+    skin:'#FFE4D2', hairHim:'#2B2B33', hairHer:'#5B3A6B', outHim:'#4B5D8A', outHer:'#8A4B6B', pants:'#2E3345', accent:'#E05A7A', shade:true },
+  { n:17, name:'Mochi Outline', desc:'The Mochi heads you liked, now with a black outline and slim bodies like your references. A bridge between the two.',
+    note:'Keeps what you liked about 10 and adds the reference look.',
+    line:'#1F1A17', lw:2.6, bg:'#FFF3EA', ground:'#F6E1D3', head:'wide', r:32, body:'stick', eyes:'shine', brows:'thin', blush:'oval',
+    skin:'#FFFDF9', hairHim:'#5A4638', hairHer:'#8A6A55', outHim:'#9CCFB6', outHer:'#F6B8C8', pants:'#4E5C55', accent:'#E85A7A' },
+  { n:18, name:'Manga Tone', desc:'Black and white, like a manga page, with grey dot screentone for hair and clothes.',
+    note:'Very distinctive in a colourful feed. Emotions read from line work alone.',
+    line:'#111', lw:2.4, bg:'#FFFFFF', ground:'#EDEDED', head:'circle', r:34, body:'stick', eyes:'anime', brows:'thin', blush:'hatch',
+    skin:'#FFFFFF', hairHim:'#111', hairHer:'TONE', outHim:'TONE', outHer:'TONE', pants:'#FFFFFF', accent:'#111', mono:true, tone:true, iris:'#111' },
+  { n:19, name:'Comic Square', desc:'Rounded-square heads, thick brows and dot eyes, in a bold Western comic look with rust and teal colours.',
+    note:'Strong silhouettes. The brows do the acting.',
+    line:'#1D1D1D', lw:3, bg:'#EEF2F3', ground:'#D5DEE0', head:'square', r:30, body:'coat', eyes:'dot', brows:'thick', blush:'oval',
+    skin:'#F4C9A6', hairHim:'#1D1D1D', hairHer:'#E9C46A', outHim:'#C1440E', outHer:'#2A9D8F', pants:'#2B2D42', accent:'#E63946' },
+  { n:20, name:'Anime Chibi', desc:'Bigger anime eyes with coloured irises and highlights, still on simple flat bodies.',
+    note:'The most romantic-looking eyes. Slightly more detail to keep consistent.',
+    line:'#2B2230', lw:2.2, bg:'#FDF0F4', ground:'#F2DCE4', head:'circle', r:35, body:'stick', eyes:'anime', brows:'thin', blush:'oval',
+    skin:'#FFEDE3', hairHim:'#4A3B55', hairHer:'#F3B99B', outHim:'#2E4057', outHer:'#F28482', pants:'#2E3345', accent:'#E85A7A', irisHim:'#4A6FA5', irisHer:'#B5651D' },
+];
+
+const HEART = 'M0 2C0-2-6-2-6 2C-6 6 0 9 0 11C0 9 6 6 6 2C6-2 0-2 0 2Z';
+let uid = 0;
+const f = v => +v.toFixed(2);
+
+function headPath(shape, cx, cy, r) {
+  if (shape === 'wide') { const a = 1.22 * r, b = 0.9 * r; return `M${f(cx-a)} ${cy}A${f(a)} ${f(b)} 0 1 0 ${f(cx+a)} ${cy}A${f(a)} ${f(b)} 0 1 0 ${f(cx-a)} ${cy}Z`; }
+  if (shape === 'egg') return `M${cx} ${f(cy-1.08*r)}C${f(cx+1.12*r)} ${f(cy-1.08*r)} ${f(cx+0.98*r)} ${f(cy+0.62*r)} ${cx} ${f(cy+0.98*r)}C${f(cx-0.98*r)} ${f(cy+0.62*r)} ${f(cx-1.12*r)} ${f(cy-1.08*r)} ${cx} ${f(cy-1.08*r)}Z`;
+  if (shape === 'square') { const x = cx - r, y = cy - r, s = 2 * r, k = 0.42 * r; return `M${f(x+k)} ${f(y)}H${f(x+s-k)}Q${f(x+s)} ${f(y)} ${f(x+s)} ${f(y+k)}V${f(y+s-k)}Q${f(x+s)} ${f(y+s)} ${f(x+s-k)} ${f(y+s)}H${f(x+k)}Q${f(x)} ${f(y+s)} ${f(x)} ${f(y+s-k)}V${f(y+k)}Q${f(x)} ${f(y)} ${f(x+k)} ${f(y)}Z`; }
+  if (shape === 'jaw') return `M${f(cx-0.88*r)} ${f(cy-0.98*r)}Q${cx} ${f(cy-1.18*r)} ${f(cx+0.88*r)} ${f(cy-0.98*r)}Q${f(cx+1.12*r)} ${f(cy+0.1*r)} ${f(cx+1.06*r)} ${f(cy+0.66*r)}Q${cx} ${f(cy+1.26*r)} ${f(cx-1.06*r)} ${f(cy+0.66*r)}Q${f(cx-1.12*r)} ${f(cy+0.1*r)} ${f(cx-0.88*r)} ${f(cy-0.98*r)}Z`;
+  return `M${f(cx-r)} ${cy}A${r} ${r} 0 1 0 ${f(cx+r)} ${cy}A${r} ${r} 0 1 0 ${f(cx-r)} ${cy}Z`;
+}
+function fillOf(st, c, ids) { return c === 'TONE' ? `url(#${ids.tone})` : c; }
+
+function eye(st, who, state, x, y, r, s) {
+  const k = r / 34, L = st.line;
+  const st2 = `stroke="${L}" stroke-width="${f(st.lw*1.05)}" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+  if (state === 'happy')   return `<path d="M${f(x-6*k)} ${f(y+2*k)}Q${x} ${f(y-6*k)} ${f(x+6*k)} ${f(y+2*k)}" ${st2}/>`;
+  if (state === 'squeeze') return `<path d="M${f(x+s*5*k)} ${f(y-5*k)}L${f(x-s*4*k)} ${y}L${f(x+s*5*k)} ${f(y+5*k)}" ${st2}/>`;
+  if (state === 'heart')   return `<g transform="translate(${x} ${f(y-7*k)}) scale(${f(1.35*k)})"><path d="${HEART}" fill="${st.mono && st.accent === '#111' ? '#111' : st.accent}" stroke="${L}" stroke-width="${f(1.2/k)}"/></g>`;
+  if (state === 'wide')    return `<circle cx="${x}" cy="${y}" r="${f(8*k)}" fill="#fff" stroke="${L}" stroke-width="${f(st.lw*0.9)}"/><circle cx="${x}" cy="${y}" r="${f(2.4*k)}" fill="${L}"/>`;
+  if (st.eyes === 'gag')   return `<circle cx="${x}" cy="${y}" r="${f(2.6*k)}" fill="${L}"/>`;
+  if (st.eyes === 'dot')   return `<ellipse cx="${x}" cy="${y}" rx="${f(3*k)}" ry="${f(4*k)}" fill="${L}"/>`;
+  if (st.eyes === 'anime') {
+    const iris = who === 'him' ? (st.irisHim || st.iris) : (st.irisHer || st.iris);
+    return `<ellipse cx="${x}" cy="${f(y+1*k)}" rx="${f(6*k)}" ry="${f(8*k)}" fill="${iris}" stroke="${L}" stroke-width="${f(st.lw*0.8)}"/><ellipse cx="${x}" cy="${f(y+2*k)}" rx="${f(3*k)}" ry="${f(4.2*k)}" fill="${L}"/><circle cx="${f(x+2*k)}" cy="${f(y-2.6*k)}" r="${f(2.3*k)}" fill="#fff"/><circle cx="${f(x-2*k)}" cy="${f(y+4.4*k)}" r="${f(1.1*k)}" fill="#fff"/><path d="M${f(x-7*k)} ${f(y-6*k)}Q${x} ${f(y-10*k)} ${f(x+7*k)} ${f(y-6*k)}" stroke="${L}" stroke-width="${f(st.lw*1.3)}" fill="none" stroke-linecap="round"/>`;
+  }
+  return `<ellipse cx="${x}" cy="${y}" rx="${f(4.4*k)}" ry="${f(5.8*k)}" fill="${L}"/><circle cx="${f(x+1.5*k)}" cy="${f(y-2.2*k)}" r="${f(1.7*k)}" fill="#fff"/>`;
+}
+function brow(st, type, x, y, r, s) {
+  const k = r / 34, w = st.brows === 'thick' ? st.lw * 1.9 : st.lw * 0.95;
+  const by = y - (st.eyes === 'anime' ? 13 : 10) * k;
+  const inner = x - s * 5 * k, outer = x + s * 6 * k;
+  let a, b;
+  if (type === 'up')           { a = by - 5*k; b = by - 6*k; }
+  else if (type === 'worried') { a = by;       b = by - 5*k; }
+  else if (type === 'angry')   { a = by - 5*k; b = by + 1*k; }
+  else                         { a = by - 1*k; b = by - 2*k; }
+  return `<path d="M${f(outer)} ${f(a)}L${f(inner)} ${f(b)}" stroke="${st.line}" stroke-width="${f(w)}" stroke-linecap="round"/>`;
+}
+function mouth(st, type, x, y, r) {
+  const k = r / 34, L = st.line, inside = st.mono ? '#111' : '#7A2E3A';
+  const sw = `stroke="${L}" stroke-width="${f(st.lw*0.95)}" stroke-linecap="round" stroke-linejoin="round"`;
+  if (type === 'toothy') {
+    const w = 13 * k, d = 12 * k;
+    return `<path d="M${f(x-w)} ${f(y-3*k)}Q${x} ${f(y+1*k)} ${f(x+w)} ${f(y-3*k)}Q${f(x+w*0.85)} ${f(y+d)} ${x} ${f(y+d)}Q${f(x-w*0.85)} ${f(y+d)} ${f(x-w)} ${f(y-3*k)}Z" fill="#fff" ${sw}/><path d="M${f(x-w*0.9)} ${f(y+3*k)}Q${x} ${f(y+5.5*k)} ${f(x+w*0.9)} ${f(y+3*k)}M${f(x-5*k)} ${f(y-1.5*k)}V${f(y+d-1*k)}M${x} ${f(y-1*k)}V${f(y+d)}M${f(x+5*k)} ${f(y-1.5*k)}V${f(y+d-1*k)}" ${sw} stroke-width="${f(st.lw*0.6)}" fill="none"/>`;
+  }
+  if (type === 'o')      return `<ellipse cx="${x}" cy="${f(y+3*k)}" rx="${f(4.5*k)}" ry="${f(6.5*k)}" fill="${inside}" ${sw}/>`;
+  if (type === 'wobble') return `<path d="M${f(x-8*k)} ${f(y+1*k)}q${f(2*k)} ${f(-3*k)} ${f(4*k)} 0t${f(4*k)} 0t${f(4*k)} 0t${f(4*k)} 0" fill="none" ${sw}/>`;
+  if (type === 'cat')    return `<path d="M${f(x-6*k)} ${f(y-1*k)}Q${f(x-3*k)} ${f(y+4*k)} ${x} ${f(y-1*k)}Q${f(x+3*k)} ${f(y+4*k)} ${f(x+6*k)} ${f(y-1*k)}" fill="none" ${sw}/>`;
+  return `<path d="M${f(x-5*k)} ${y}Q${x} ${f(y+5*k)} ${f(x+5*k)} ${y}" fill="none" ${sw}/>`;
+}
+function blush(st, level, x, y, r) {
+  if (!level) return '';
+  const k = r / 34;
+  if (st.blush === 'hatch') {
+    const c = st.mono ? (st.accent === '#111' ? '#111' : st.accent) : '#E0607E';
+    const n = level >= 2 ? 4 : 3;
+    let p = ''; for (let i = 0; i < n; i++) p += `M${f(x-6*k+i*4*k)} ${f(y+3*k)}l${f(3*k)} ${f(-6*k)}`;
+    return `<path d="${p}" stroke="${c}" stroke-width="${f(st.lw*0.6)}" stroke-linecap="round"/>`;
+  }
+  return `<ellipse cx="${x}" cy="${y}" rx="${f(7.5*k)}" ry="${f(4*k)}" fill="#F7A1B0" opacity="${level >= 2 ? .95 : .65}"/>`;
+}
+function fx(st, list, cx, cy, r) {
+  const k = r / 34; let s = '';
+  for (const e of list || []) {
+    if (e === 'sparkle') s += [[-1.25, -0.9, 1], [1.2, -1.05, .8]].map(([a, b, z]) => `<path transform="translate(${f(cx+a*r)} ${f(cy+b*r)}) scale(${f(z*k)})" d="M0 -9Q1.2 -1.2 9 0Q1.2 1.2 0 9Q-1.2 1.2 -9 0Q-1.2 -1.2 0 -9Z" fill="${st.mono ? '#fff' : '#FFC94A'}" stroke="${st.line}" stroke-width="1.4"/>`).join('');
+    if (e === 'sweat') s += `<path transform="translate(${f(cx+1.05*r)} ${f(cy-0.55*r)}) scale(${f(k)})" d="M0 -9Q8 4 0 7Q-8 4 0 -9Z" fill="${st.mono ? '#fff' : '#A9DBF5'}" stroke="${st.line}" stroke-width="1.6"/>`;
+    if (e === 'exclaim') s += `<g transform="translate(${f(cx+1.15*r)} ${f(cy-1.25*r)}) scale(${f(k)})"><path d="M-3.5 0H3.5L2 18H-2Z" fill="${st.mono ? '#111' : st.accent}"/><circle cx="0" cy="25" r="3.2" fill="${st.mono ? '#111' : st.accent}"/></g><path d="M${f(cx-1.15*r)} ${f(cy-0.85*r)}l${f(-8*k)} ${f(-7*k)}M${f(cx-1.25*r)} ${f(cy-0.3*r)}l${f(-10*k)} 0" stroke="${st.line}" stroke-width="${f(st.lw*0.9)}" stroke-linecap="round"/>`;
+    if (e === 'hearts') s += [[1.15, -1.0, 1], [-1.2, -0.95, .75]].map(([a, b, z]) => `<g transform="translate(${f(cx+a*r)} ${f(cy+b*r)}) scale(${f(1.3*z*k)})"><path d="${HEART}" fill="${st.mono && st.accent === '#111' ? '#111' : st.accent}" stroke="${st.line}" stroke-width="1"/></g>`).join('');
+  }
+  return s;
+}
+
+// Draws hair + head + face. o: {eyes, brows, mouth, blush, fx, look}
+function head(st, who, o, cx, cy, r, ids) {
+  const L = st.line, lw = st.lw, hw = st.head === 'wide' ? 1.22 : 1;
+  const hair = fillOf(st, who === 'him' ? st.hairHim : st.hairHer, ids);
+  const sw = `stroke="${L}" stroke-width="${lw}" stroke-linejoin="round"`;
+  const hp = headPath(st.head, cx, cy, r);
+  const X = v => f(cx + v * r * hw), Y = v => f(cy + v * r);
+  let s = '';
+  if (who === 'her') s += `<path d="M${X(-1.06)} ${Y(-0.2)}Q${X(-1.2)} ${Y(1.25)} ${X(-0.72)} ${Y(1.38)}H${X(0.72)}Q${X(1.2)} ${Y(1.25)} ${X(1.06)} ${Y(-0.2)}Z" fill="${hair}" ${sw}/>`;
+  if (who === 'him' && st.spikes) s += `<path d="M${X(-0.75)} ${Y(-0.7)}L${X(-0.62)} ${Y(-1.42)}L${X(-0.3)} ${Y(-1.0)}L${X(-0.05)} ${Y(-1.55)}L${X(0.2)} ${Y(-1.02)}L${X(0.55)} ${Y(-1.45)}L${X(0.72)} ${Y(-0.7)}Z" fill="${hair}" ${sw}/>`;
+  s += `<path d="${hp}" fill="${st.skin}"/>`;
+  s += `<g clip-path="url(#${ids.clip})">`;
+  if (st.shade) s += `<ellipse cx="${f(cx+1.3*r*hw)}" cy="${cy}" rx="${f(0.75*r)}" ry="${f(1.4*r)}" fill="#3A2030" opacity=".1"/>`;
+  if (who === 'him') s += `<path d="M${X(-1.4)} ${Y(-0.02)}Q${X(-0.62)} ${Y(-0.5)} ${X(-0.22)} ${Y(-0.18)}Q${X(0.18)} ${Y(-0.62)} ${X(0.52)} ${Y(-0.24)}Q${X(0.92)} ${Y(-0.5)} ${X(1.4)} ${Y(0.05)}V${Y(-1.7)}H${X(-1.4)}Z" fill="${hair}" ${sw}/>`;
+  else s += `<path d="M${X(-1.4)} ${Y(0.7)}L${X(-0.86)} ${Y(0.56)}Q${X(-0.82)} ${Y(-0.2)} ${X(-0.52)} ${Y(-0.3)}Q${X(-0.26)} ${Y(-0.1)} ${X(0)} ${Y(-0.36)}Q${X(0.26)} ${Y(-0.1)} ${X(0.52)} ${Y(-0.3)}Q${X(0.82)} ${Y(-0.2)} ${X(0.86)} ${Y(0.56)}L${X(1.4)} ${Y(0.7)}V${Y(-1.7)}H${X(-1.4)}Z" fill="${hair}" ${sw}/>`;
+  if (st.shade) s += `<path d="M${X(0.35)} ${Y(-1.6)}Q${X(1.1)} ${Y(-0.9)} ${X(1.3)} ${Y(0.3)}V${Y(-1.7)}Z" fill="#000" opacity=".18"/>`;
+  s += `</g><path d="${hp}" fill="none" ${sw}/>`;
+  if (who === 'her') s += `<rect transform="rotate(-24 ${X(0.62)} ${Y(-0.62)})" x="${X(0.44)}" y="${Y(-0.7)}" width="${f(0.4*r)}" height="${f(0.16*r)}" rx="${f(0.08*r)}" fill="${st.accent === '#111' ? '#fff' : st.accent}" stroke="${L}" stroke-width="${f(lw*0.7)}"/>`;
+  // face
+  const look = (o.look || 0) * r;
+  const es = st.head === 'wide' ? 0.44 : st.head === 'jaw' ? 0.32 : 0.36;
+  const eyY = cy + (st.head === 'jaw' ? 0.08 : st.head === 'egg' ? -0.04 : 0.06) * r;
+  const ex1 = f(cx - es * r * hw + look), ex2 = f(cx + es * r * hw + look);
+  const mY = f(cy + (st.head === 'jaw' ? 0.52 : st.head === 'egg' ? 0.38 : 0.4) * r);
+  s += blush(st, o.blush, f(cx - 0.62 * r * hw + look * .7), f(eyY + 0.3 * r), r) + blush(st, o.blush, f(cx + 0.62 * r * hw + look * .7), f(eyY + 0.3 * r), r);
+  s += eye(st, who, o.eyes, ex1, eyY, r, -1) + eye(st, who, o.eyes, ex2, eyY, r, 1);
+  s += brow(st, o.brows, ex1, eyY, r, -1) + brow(st, o.brows, ex2, eyY, r, 1);
+  s += mouth(st, o.mouth, f(cx + look), mY, r);
+  s += fx(st, o.fx, cx, cy, r);
+  return s;
+}
+
+function body(st, who, x, gy, r, ids) {
+  const L = st.line, lw = st.lw, sw = `stroke="${L}" stroke-width="${lw}" stroke-linejoin="round"`;
+  const T = { stick: { tw: .74, th: .95, lh: .9, lg: .2 }, mini: { tw: 1.0, th: .8, lh: .42, lg: .26 }, coat: { tw: .86, th: 1.0, lh: .62, lg: .22 } }[st.body];
+  const legTop = gy - T.lh * r, top = legTop - T.th * r;
+  const out = fillOf(st, who === 'him' ? st.outHim : st.outHer, ids);
+  const legFill = who === 'him' ? st.pants : st.skin;
+  let s = '';
+  for (const d of [-1, 1]) {
+    s += `<rect x="${f(x + d * 0.17 * r - T.lg * r / 2)}" y="${f(legTop - 4)}" width="${f(T.lg * r)}" height="${f(T.lh * r + 2)}" rx="${f(T.lg * r / 3)}" fill="${legFill}" ${sw}/>`;
+    s += `<ellipse cx="${f(x + d * 0.2 * r)}" cy="${f(gy - 1)}" rx="${f(0.19 * r)}" ry="${f(0.1 * r)}" fill="${st.mono ? '#111' : '#2B2B2B'}" ${sw}/>`;
+  }
+  for (const d of [-1, 1]) {
+    const ax = x + d * (T.tw / 2 * r + 0.04 * r);
+    s += `<rect transform="rotate(${d * 12} ${f(ax)} ${f(top + 4)})" x="${f(ax - 0.09 * r)}" y="${f(top + 2)}" width="${f(0.18 * r)}" height="${f(T.th * r * 0.85)}" rx="${f(0.09 * r)}" fill="${out}" ${sw}/>`;
+  }
+  const hw = T.tw / 2 * r;
+  if (who === 'her') s += `<path d="M${f(x - hw * 0.9)} ${f(top)}H${f(x + hw * 0.9)}L${f(x + hw * 1.35)} ${f(legTop + 0.06 * r)}H${f(x - hw * 1.35)}Z" fill="${out}" ${sw}/>`;
+  else if (st.body === 'coat') s += `<path d="M${f(x - hw)} ${f(top)}H${f(x + hw)}L${f(x + hw * 1.12)} ${f(legTop + 2)}H${f(x - hw * 1.12)}Z" fill="${out}" ${sw}/>`;
+  else s += `<rect x="${f(x - hw)}" y="${f(top)}" width="${f(hw * 2)}" height="${f(T.th * r + 2)}" rx="${f(0.22 * r)}" fill="${out}" ${sw}/>`;
+  if (st.shade) s += `<rect x="${f(x + hw * 0.25)}" y="${f(top + 2)}" width="${f(hw * 0.65)}" height="${f(T.th * r - 2)}" fill="#000" opacity=".16"/>`;
+  if (st.tie && who === 'him') s += `<path d="M${f(x - 0.1 * r)} ${f(top + 1)}H${f(x + 0.1 * r)}L${f(x + 0.06 * r)} ${f(top + 0.6 * r)}L${x} ${f(top + 0.7 * r)}L${f(x - 0.06 * r)} ${f(top + 0.6 * r)}Z" fill="${st.accent}" stroke="${L}" stroke-width="${f(lw * 0.6)}"/>`;
+  if (st.tie && who === 'her') s += `<path d="M${f(x - 0.14 * r)} ${f(top + 0.06 * r)}L${x} ${f(top + 0.18 * r)}L${f(x + 0.14 * r)} ${f(top + 0.06 * r)}L${f(x + 0.14 * r)} ${f(top + 0.3 * r)}L${x} ${f(top + 0.18 * r)}L${f(x - 0.14 * r)} ${f(top + 0.3 * r)}Z" fill="${st.accent}" stroke="${L}" stroke-width="${f(lw * 0.6)}"/>`;
+  return { s, neck: top };
+}
+
+function defs(st, ids, clipD) {
+  let d = `<defs><clipPath id="${ids.clip}"><path d="${clipD}"/></clipPath>`;
+  if (st.tone) d += `<pattern id="${ids.tone}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#fff"/><circle cx="2" cy="2" r=".95" fill="#555"/></pattern>`;
+  if (st.sticker) d += `<filter id="${ids.stk}" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feDropShadow in="w" dx="0" dy="3" stdDeviation="0" flood-color="#000" flood-opacity=".15" result="ws"/><feMerge><feMergeNode in="ws"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+  return d + '</defs>';
+}
+function newIds() { const u = uid++; return { clip: 'c' + u, tone: 't' + u, stk: 'k' + u }; }
+
+function character(st, who, x, gy, r, o) {
+  const ids = newIds();
+  const b = body(st, who, x, gy, r, ids);
+  const lift = st.head === 'jaw' ? 1.0 : st.head === 'egg' ? 0.88 : st.head === 'wide' ? 0.74 : 0.84;
+  const cy = f(b.neck - lift * r), hp = headPath(st.head, x, cy, r);
+  const inner = b.s + head(st, who, o, x, cy, r, ids);
+  return defs(st, ids, hp) + (st.sticker ? `<g filter="url(#${ids.stk})">${inner}</g>` : inner);
+}
+function scene(st) {
+  const R = st.r * (st.body === 'mini' ? 1.18 : 1.0);
+  let s = `<rect width="400" height="240" fill="${st.bg}"/><rect y="212" width="400" height="28" fill="${st.ground}"/>`;
+  if (!st.sticker) s += `<line x1="0" y1="212" x2="400" y2="212" stroke="${st.line}" stroke-width="${f(st.lw*0.7)}" opacity=".5"/>`;
+  s += character(st, 'him', 140, 214, R, { eyes: 'open', brows: 'neutral', mouth: 'smile', blush: 1, look: 0.1 });
+  s += character(st, 'her', 262, 214, R, { eyes: 'open', brows: 'neutral', mouth: 'smile', blush: 2, look: -0.1 });
+  const hc = st.mono && st.accent === '#111' ? '#111' : st.accent;
+  s += `<g transform="translate(201 52) scale(1.8)"><path d="${HEART}" fill="${hc}" stroke="${st.line}" stroke-width="${f(st.lw/2.4)}"/></g>`;
+  return s;
+}
+const FACES = [
+  ['Grin', 'him', { eyes: 'happy', brows: 'up', mouth: 'toothy', blush: 1, fx: ['sparkle'] }],
+  ['Flustered', 'her', { eyes: 'squeeze', brows: 'worried', mouth: 'wobble', blush: 2, fx: ['sweat'] }],
+  ['Shocked', 'him', { eyes: 'wide', brows: 'up', mouth: 'o', fx: ['exclaim'] }],
+  ['Smitten', 'her', { eyes: 'heart', brows: 'up', mouth: 'cat', blush: 2, fx: ['hearts'] }],
+];
+function face(st, who, o) {
+  const ids = newIds(), r = 30, cx = 60, cy = st.head === 'jaw' ? 60 : 64;
+  const hp = headPath(st.head, cx, cy, r);
+  const inner = head(st, who, o, cx, cy, r, ids);
+  return `<rect width="120" height="120" fill="${st.bg}"/>` + defs(st, ids, hp) + (st.sticker ? `<g filter="url(#${ids.stk})">${inner}</g>` : inner);
+}
+
+document.getElementById('grid').innerHTML = STYLES.map(st => `
+<article class="card${st.pick ? ' pick' : ''}">
+  <svg class="scene" viewBox="0 0 400 240" role="img" aria-label="${st.name}: the two leads meeting">${scene(st)}</svg>
+  <div class="faces">${FACES.map(([n, who, o]) => `<figure><svg viewBox="0 0 120 120" role="img" aria-label="${n}">${face(st, who, o)}</svg><figcaption>${n}</figcaption></figure>`).join('')}</div>
+  <div class="info">
+    <div class="top"><span class="num">${st.n}</span><h2>${st.name}</h2>${st.pick ? '<span class="badge">My pick</span>' : ''}</div>
+    <p class="desc">${st.desc}</p>
+    <p class="note">${st.note}</p>
+  </div>
+</article>`).join('');
+</script>

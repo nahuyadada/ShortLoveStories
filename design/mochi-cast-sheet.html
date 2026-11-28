@@ -1,0 +1,279 @@
+<title>Mochi Cast Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: hero stage with both leads acting, then "what changed" notes, turnaround row, and a 5-up expression grid per lead */
+:root {
+  --bg: #F4F1EE;
+  --card: #FFFFFF;
+  --fg: #2A2320;
+  --muted: #6E625B;
+  --line: #E4DDD7;
+  --accent: #C2456A;
+  --accent-soft: #FBE6EC;
+  --stage: #FFF3EA;
+  --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17151A; --card: #211E24; --fg: #EEEAE7; --muted: #ABA29C; --line: #332E36;
+    --accent: #F28AA6; --accent-soft: #3B2129; --stage: #FFF3EA; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17151A; --card: #211E24; --fg: #EEEAE7; --muted: #ABA29C; --line: #332E36;
+  --accent: #F28AA6; --accent-soft: #3B2129; --stage: #FFF3EA; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 36px 64px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 36px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.4rem; margin: 0; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 64ch; }
+header { display: grid; gap: 10px; }
+
+.stage { background: var(--stage); border-radius: 18px; border: 1px solid var(--line); display: grid; gap: 0; overflow: hidden; }
+.stage-row { display: grid; grid-template-columns: 1fr 1fr; align-items: end; padding: 16px 8% 0; }
+.stage svg { width: 100%; height: auto; display: block; transform-origin: 50% 92%; }
+.stage-bar { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 12px 18px; background: #FBE9DD; color: #5B4A40; font-size: .9rem; }
+.stage-bar b { color: #2A2320; }
+.stage-bar button { font: inherit; font-weight: 600; border: 1px solid #E2C9B9; background: #FFF8F2; color: #2A2320; padding: 6px 14px; border-radius: 99px; cursor: pointer; }
+.stage-bar button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pop { animation: pop .42s cubic-bezier(.3,1.6,.5,1); }
+@keyframes pop { 0% { transform: scale(1.06, .9); } 55% { transform: scale(.97, 1.04); } 100% { transform: scale(1, 1); } }
+@media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
+
+.changes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+.chg { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 4px; min-width: 0; }
+.chg b { font-family: var(--display); font-weight: 600; font-size: 1.02rem; }
+.chg span { color: var(--muted); font-size: .9rem; }
+
+section { display: grid; gap: 14px; }
+.sec-head { display: grid; gap: 4px; }
+.sec-head p { margin: 0; color: var(--muted); font-size: .95rem; max-width: 64ch; }
+.grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 640px; }
+@media (max-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; min-width: 0; }
+.tile svg { display: block; width: 100%; height: auto; background: var(--stage); }
+.tile figcaption { padding: 8px 10px 10px; display: grid; gap: 1px; }
+.tile .n { font-weight: 600; font-size: .92rem; }
+.tile .u { color: var(--muted); font-size: .78rem; line-height: 1.35; }
+figure { margin: 0; }
+footer { color: var(--muted); font-size: .92rem; max-width: 64ch; }
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Mochi, now expressive</h1>
+  <p class="lede">Style 10 kept its soft, wide heads and pastel colours, and gained the parts faces need to act. Below are the two leads, how they turn, and ten expressions each. Everything is drawn by one reusable rig, so every episode stays on-model.</p>
+</header>
+
+<div class="stage" aria-label="Both leads acting out a short scene">
+  <div class="stage-row">
+    <svg id="heroHim" viewBox="0 0 200 200" role="img" aria-label="Him"></svg>
+    <svg id="heroHer" viewBox="0 0 200 200" role="img" aria-label="Her"></svg>
+  </div>
+  <div class="stage-bar"><span id="beat"><b>Beat 1</b> · They notice each other</span><button id="playBtn" type="button">Pause</button></div>
+</div>
+
+<section>
+  <div class="sec-head"><h2>What changed from style 10</h2></div>
+  <div class="changes">
+    <div class="chg"><b>Shiny eyes</b><span>Bigger eyes with a highlight. They can turn into arcs, hearts, ✕ squeezes, tears or half-lids.</span></div>
+    <div class="chg"><b>Eyebrows</b><span>Short soft brows that tilt for worried, angry or surprised. They do most of the acting.</span></div>
+    <div class="chg"><b>Real mouths</b><span>Open laughs with a tongue, "O" gasps, wobbly flustered lines, pouts and nervous teeth.</span></div>
+    <div class="chg"><b>Nub arms</b><span>Little arms for waving, cheering, hands on cheeks and fists, without breaking the simple shape.</span></div>
+    <div class="chg"><b>Squash and stretch</b><span>Heads squish when shy and stretch tall in surprise. The signature move of the style.</span></div>
+    <div class="chg"><b>Reaction marks</b><span>Sweat drops, steam, anger veins, gloom lines, sparkles and hearts, used like manga.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Turnaround</h2><p>Turning is a face slide: the eyes, mouth and hair shift across the head. It's cheap to animate and reads clearly at phone size.</p></div>
+  <div class="grid three" id="turnHim"></div>
+  <div class="grid three" id="turnHer"></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Him · 10 expressions</h2><p>Dark-haired with a single sprout on top, and a mint body.</p></div>
+  <div class="grid" id="exprHim"></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Her · 10 expressions</h2><p>Twin buns, scalloped bangs and a pink clip, with a pink body.</p></div>
+  <div class="grid" id="exprHer"></div>
+</section>
+
+<footer>The two leads have working names only for now. Character names, outfits for different settings (school, hot spring, winter) and the side cast come next.</footer>
+</div>
+
+<script>
+const C = { skin:'#FFFDF9', edge:'#D9C3B3', ink:'#2E2622', mouth:'#7A2E3A', tongue:'#F08A9B', blush:'#F59AAE',
+  heart:'#E85A7A', sweat:'#A9DBF5', sweatEdge:'#5FA8D3', tear:'#8FD0F0', gloom:'#8C93B8', spark:'#FFC94A', anger:'#E0485F', steam:'#FFFFFF' };
+const CAST = {
+  him: { body:'#9CCFB6', dark:'#6FA88E', hair:'#5A4638' },
+  her: { body:'#F6B8C8', dark:'#E58FA6', hair:'#8A6A55' }
+};
+const HEART = 'M0 2C0-2-6-2-6 2C-6 6 0 9 0 11C0 9 6 6 6 2C6-2 0-2 0 2Z';
+let uid = 0;
+
+function eye(type, x, y, s) {
+  const st = `stroke="${C.ink}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+  switch (type) {
+    case 'happy':   return `<path d="M${x-6} ${y+2}Q${x} ${y-6} ${x+6} ${y+2}" ${st}/>`;
+    case 'closed':  return `<path d="M${x-6} ${y-1}Q${x} ${y+5} ${x+6} ${y-1}" ${st}/>`;
+    case 'squeeze': return `<path d="M${x+s*5} ${y-5}L${x-s*4} ${y}L${x+s*5} ${y+5}" ${st}/>`;
+    case 'heart':   return `<g transform="translate(${x} ${y-7}) scale(1.35)"><path d="${HEART}" fill="${C.heart}"/></g>`;
+    case 'wide':    return `<circle cx="${x}" cy="${y}" r="7.5" fill="#fff" stroke="${C.ink}" stroke-width="2.2"/><circle cx="${x}" cy="${y}" r="2.6" fill="${C.ink}"/>`;
+    case 'flat':    return `<path d="M${x-5.5} ${y-1}Q${x} ${y+7} ${x+5.5} ${y-1}Z" fill="${C.ink}"/><path d="M${x-7} ${y-1.5}H${x+7}" ${st}/>`;
+    case 'small':   return `<ellipse cx="${x}" cy="${y}" rx="3.4" ry="4.4" fill="${C.ink}"/><circle cx="${x+1}" cy="${y-1.6}" r="1.1" fill="#fff"/>`;
+    case 'down':    return `<ellipse cx="${x}" cy="${y+3}" rx="4.6" ry="5" fill="${C.ink}"/><circle cx="${x+1.4}" cy="${y+1.2}" r="1.5" fill="#fff"/>`;
+    case 'teary':   return `<ellipse cx="${x}" cy="${y}" rx="6" ry="7.5" fill="${C.ink}"/><circle cx="${x+2}" cy="${y-3}" r="2.4" fill="#fff"/><circle cx="${x-2}" cy="${y+2.6}" r="1.2" fill="#fff"/><path d="M${x-6.5} ${y+4.5}Q${x} ${y+9} ${x+6.5} ${y+4.5}" stroke="${C.tear}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+    case 'sparkly': return `<ellipse cx="${x}" cy="${y}" rx="6" ry="7.5" fill="${C.ink}"/><path d="M${x+2} ${y-6}Q${x+2.6} ${y-3.4} ${x+5} ${y-3}Q${x+2.6} ${y-2.4} ${x+2} ${y}Q${x+1.4} ${y-2.4} ${x-1} ${y-3}Q${x+1.4} ${y-3.4} ${x+2} ${y-6}Z" fill="#fff"/><circle cx="${x-2}" cy="${y+3}" r="1.2" fill="#fff"/>`;
+    default:        return `<ellipse cx="${x}" cy="${y}" rx="5" ry="6.5" fill="${C.ink}"/><circle cx="${x+1.6}" cy="${y-2.4}" r="1.9" fill="#fff"/>`;
+  }
+}
+function brow(type, x, y, s) {
+  if (!type || type === 'none') return '';
+  const inner = x - s * 5, outer = x + s * 6;
+  let a, b;
+  if (type === 'up')           { a = [outer, y-17]; b = [inner, y-18]; }
+  else if (type === 'worried') { a = [outer, y-12]; b = [inner, y-16]; }
+  else if (type === 'angry')   { a = [outer, y-16]; b = [inner, y-11]; }
+  else                         { a = [outer, y-13]; b = [inner, y-14]; }
+  return `<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="${C.ink}" stroke-width="2.8" stroke-linecap="round"/>`;
+}
+function mouth(type, x, y) {
+  const st = `stroke="${C.ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+  switch (type) {
+    case 'grin':    return `<path d="M${x-8} ${y-3}H${x+8}Q${x+7} ${y+8} ${x} ${y+8}Q${x-7} ${y+8} ${x-8} ${y-3}Z" fill="${C.mouth}"/><ellipse cx="${x}" cy="${y+5}" rx="4" ry="2.2" fill="${C.tongue}"/>`;
+    case 'o':       return `<ellipse cx="${x}" cy="${y+2}" rx="4.5" ry="6" fill="${C.mouth}"/>`;
+    case 'wobble':  return `<path d="M${x-8} ${y+1}q2 -3 4 0t4 0t4 0t4 0" ${st}/>`;
+    case 'pout':    return `<path d="M${x-4} ${y+3}Q${x} ${y-1} ${x+4} ${y+3}" ${st}/>`;
+    case 'frown':   return `<path d="M${x-6} ${y+4}Q${x} ${y-2} ${x+6} ${y+4}" ${st}/>`;
+    case 'cat':     return `<path d="M${x-6} ${y-1}Q${x-3} ${y+4} ${x} ${y-1}Q${x+3} ${y+4} ${x+6} ${y-1}" ${st}/>`;
+    case 'flat':    return `<path d="M${x-4} ${y+1}H${x+4}" ${st}/>`;
+    case 'grimace': return `<rect x="${x-8}" y="${y-3}" width="16" height="8" rx="3.5" fill="#fff" stroke="${C.ink}" stroke-width="2"/><path d="M${x-8} ${y+1}H${x+8}M${x-2.5} ${y-3}V${y+5}M${x+2.5} ${y-3}V${y+5}" stroke="${C.ink}" stroke-width="1.3"/>`;
+    default:        return `<path d="M${x-5} ${y}Q${x} ${y+5} ${x+5} ${y}" ${st}/>`;
+  }
+}
+function fx(list, dx) {
+  let s = '';
+  for (const f of list || []) {
+    if (f === 'sweat') s += `<path d="M${150+dx*.4} 64Q${158+dx*.4} 78 ${150+dx*.4} 82Q${142+dx*.4} 78 ${150+dx*.4} 64Z" fill="${C.sweat}" stroke="${C.sweatEdge}" stroke-width="1.8"/>`;
+    if (f === 'hearts') s += [[150,38,1.2],[56,40,.9],[168,66,.75]].map(([x,y,k]) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="${HEART}" transform="scale(1.4)" fill="${C.heart}"/></g>`).join('');
+    if (f === 'sparkle') s += [[40,62,1],[162,42,.8],[166,104,.6]].map(([x,y,k]) => `<path transform="translate(${x} ${y}) scale(${k})" d="M0 -9Q1.2 -1.2 9 0Q1.2 1.2 0 9Q-1.2 1.2 -9 0Q-1.2 -1.2 0 -9Z" fill="${C.spark}"/>`).join('');
+    if (f === 'exclaim') s += `<g transform="translate(160 30)"><path d="M-3 0H3L2 18H-2Z" fill="${C.anger}"/><circle cx="0" cy="25" r="3" fill="${C.anger}"/></g><path d="M44 54L34 46M156 70L168 68M100 40V30" stroke="${C.ink}" stroke-width="2.4" stroke-linecap="round"/>`;
+    if (f === 'anger') s += `<g transform="translate(146 60)" stroke="${C.anger}" stroke-width="3" fill="none" stroke-linecap="round"><path d="M-9 -3Q-3 -3 -3 -9M3 -9Q3 -3 9 -3M9 3Q3 3 3 9M-3 9Q-3 3 -9 3"/></g>`;
+    if (f === 'steam') s += [[50,44],[150,40]].map(([x,y]) => `<g fill="${C.steam}" stroke="#D8CCC2" stroke-width="1.6"><circle cx="${x}" cy="${y}" r="7"/><circle cx="${x+8}" cy="${y-6}" r="8"/><circle cx="${x+15}" cy="${y+1}" r="6"/></g>`).join('');
+    if (f === 'cloud') s += `<g fill="#C9CDE0"><circle cx="52" cy="34" r="9"/><circle cx="63" cy="29" r="11"/><circle cx="74" cy="35" r="8"/><rect x="46" y="34" width="32" height="8" rx="4"/></g><path d="M54 48l-2 6M64 46l-2 6M74 48l-2 6" stroke="${C.sweatEdge}" stroke-width="2" stroke-linecap="round"/>`;
+  }
+  return s;
+}
+
+function mochi(o) {
+  const id = 'mo' + (uid++);
+  const c = CAST[o.who];
+  const dx = o.turn || 0;
+  const [sx, sy] = o.squash || [1, 1];
+  const arms = o.arms || 'down';
+  const ey = 94, ex = [82 + dx, 118 + dx];
+  const hx = dx * 0.45;
+  const armSt = `fill="${c.body}" stroke="${c.dark}" stroke-width="2"`;
+  const arm = (x, y, r) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="13" transform="rotate(${r} ${x} ${y})" ${armSt}/>`;
+  const hand = (x, y, r = 9) => `<circle cx="${x}" cy="${y}" r="${r}" ${armSt}/>`;
+  let s = `<defs><clipPath id="${id}"><ellipse cx="100" cy="92" rx="52" ry="40"/></clipPath></defs>`;
+  s += `<ellipse cx="100" cy="183" rx="${48 * sx}" ry="6" fill="#3A2A20" opacity=".08"/>`;
+  s += `<ellipse cx="88" cy="176" rx="11" ry="6.5" fill="${c.dark}"/><ellipse cx="112" cy="176" rx="11" ry="6.5" fill="${c.dark}"/>`;
+  if (arms === 'down') s += arm(76, 150, 22) + arm(124, 150, -22);
+  if (arms === 'wave') s += arm(76, 150, 22) + arm(134, 116, 28);
+  if (arms === 'up') s += arm(66, 118, -38) + arm(134, 118, 38);
+  s += `<rect x="78" y="122" width="44" height="54" rx="19" fill="${c.body}"/>`;
+  if (arms === 'fists') s += hand(74, 144) + hand(126, 144);
+  // head group, squashed from the neck
+  s += `<g transform="translate(100 130) scale(${sx} ${sy}) translate(-100 -130)">`;
+  if (o.who === 'her') s += `<circle cx="${56 + hx}" cy="62" r="15" fill="${c.hair}"/><circle cx="${144 + hx}" cy="62" r="15" fill="${c.hair}"/>`;
+  s += `<ellipse cx="100" cy="92" rx="52" ry="40" fill="${C.skin}" stroke="${C.edge}" stroke-width="2.5"/>`;
+  s += `<g clip-path="url(#${id})">`;
+  if (o.blush === 3) s += `<ellipse cx="${100 + dx}" cy="104" rx="46" ry="22" fill="${C.blush}" opacity=".38"/>`;
+  if (o.who === 'him') {
+    s += `<path transform="translate(${hx} 0)" d="M44 92Q46 46 100 48Q154 46 156 92Q144 74 126 78Q116 64 102 76Q88 64 76 80Q58 76 44 92Z" fill="${c.hair}"/>`;
+  } else {
+    s += `<path transform="translate(${hx} 0)" d="M44 96Q46 48 100 48Q154 48 156 96Q150 76 136 80Q128 70 116 80Q106 68 96 80Q84 70 74 80Q60 76 44 96Z" fill="${c.hair}"/>`;
+    s += `<path transform="translate(${hx} 0)" d="M48 88Q44 108 54 122Q54 104 60 94ZM152 88Q156 108 146 122Q146 104 140 94Z" fill="${c.hair}"/>`;
+  }
+  if (o.fx && o.fx.includes('gloom')) s += `<g stroke="${C.gloom}" stroke-width="2.6" stroke-linecap="round" opacity=".9"><path d="M62 62V80M72 56V74M82 53V68M92 52V64"/></g>`;
+  s += `</g>`;
+  s += `<ellipse cx="100" cy="92" rx="52" ry="40" fill="none" stroke="${C.edge}" stroke-width="2.5"/>`;
+  if (o.who === 'him') s += `<path transform="translate(${hx} 0)" d="M100 50Q94 34 110 32" stroke="${c.hair}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  else s += `<rect transform="translate(${hx} 0) rotate(-24 132 64)" x="124" y="60" width="17" height="7" rx="3.5" fill="${c.body}" stroke="${c.dark}" stroke-width="1.6"/>`;
+  // face
+  const bl = o.blush || 0;
+  if (bl >= 1) s += [70, 130].map(x => `<ellipse cx="${x + dx * .8}" cy="107" rx="9" ry="5" fill="${C.blush}" opacity="${bl >= 2 ? .95 : .6}"/>`).join('');
+  if (bl >= 2) s += [70, 130].map(x => `<path d="M${x + dx * .8 - 5} 110l3 -6M${x + dx * .8} 110l3 -6M${x + dx * .8 + 5} 110l3 -6" stroke="#E0708A" stroke-width="1.6" stroke-linecap="round"/>`).join('');
+  s += eye(o.eyes, ex[0], ey, -1) + eye(o.eyes, ex[1], ey, 1);
+  s += brow(o.brows, ex[0], ey, -1) + brow(o.brows, ex[1], ey, 1);
+  s += mouth(o.mouth, 100 + dx, 110);
+  if (o.fx && o.fx.includes('tears')) s += [ex[0], ex[1]].map((x, i) => `<path d="M${x + (i ? 3 : -3)} ${ey + 7}Q${x + (i ? 6 : -6)} ${ey + 16} ${x + (i ? 3 : -3)} ${ey + 26}" stroke="${C.tear}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>`).join('');
+  s += `</g>`;
+  if (arms === 'cheeks') s += hand(62, 110, 10) + hand(138, 110, 10);
+  if (arms === 'cover') s += hand(78, 100, 11) + hand(122, 100, 11);
+  s += fx((o.fx || []).filter(f => f !== 'gloom' && f !== 'tears'), dx);
+  return s;
+}
+
+const EXPR = [
+  { name:'Neutral',   use:'Listening, default',          eyes:'open',    brows:'neutral', mouth:'smile' },
+  { name:'Happy',     use:'Good news, greeting',         eyes:'happy',   brows:'neutral', mouth:'grin',    blush:1, arms:'wave' },
+  { name:'Laughing',  use:'Big funny beat',              eyes:'squeeze', brows:'up',      mouth:'grin',    blush:1, arms:'up', squash:[1.07,.93], fx:['sparkle'] },
+  { name:'Shy',       use:'Caught looking',              eyes:'down',    brows:'worried', mouth:'wobble',  blush:2, arms:'none', squash:[1.05,.95] },
+  { name:'Smitten',   use:'Falling for them',            eyes:'heart',   brows:'up',      mouth:'cat',     blush:2, arms:'cheeks', fx:['hearts'] },
+  { name:'Surprised', use:'Plot twist, cliffhanger',     eyes:'wide',    brows:'up',      mouth:'o',       arms:'up', squash:[.93,1.08], fx:['exclaim'] },
+  { name:'Flustered', use:'Too close, overheating',      eyes:'squeeze', brows:'worried', mouth:'wobble',  blush:3, arms:'up', fx:['steam','sweat'] },
+  { name:'Nervous',   use:'Before a confession',         eyes:'small',   brows:'worried', mouth:'grimace', arms:'fists', fx:['sweat'] },
+  { name:'Sad',       use:'Rejection, goodbye',          eyes:'teary',   brows:'worried', mouth:'frown',   fx:['tears','gloom','cloud'] },
+  { name:'Pouty',     use:'Jealous, annoyed',            eyes:'flat',    brows:'angry',   mouth:'pout',    blush:1, arms:'fists', squash:[1.05,.97], fx:['anger'] },
+];
+
+function tile(o, name, use) {
+  return `<figure class="tile"><svg viewBox="0 0 200 200" role="img" aria-label="${name}">${mochi(o)}</svg><figcaption><span class="n">${name}</span>${use ? `<span class="u">${use}</span>` : ''}</figcaption></figure>`;
+}
+for (const who of ['him', 'her']) {
+  const label = who === 'him' ? 'Him' : 'Her';
+  document.getElementById('turn' + label).innerHTML =
+    [[-11, 'Turned left'], [0, 'Front'], [11, 'Turned right']].map(([t, n]) => tile({ who, turn: t, eyes:'open', brows:'neutral', mouth:'smile' }, `${label} · ${n}`)).join('');
+  document.getElementById('expr' + label).innerHTML = EXPR.map(e => tile({ ...e, who }, e.name, e.use)).join('');
+}
+
+// Hero: a tiny meet-cute loop
+const E = Object.fromEntries(EXPR.map(e => [e.name, e]));
+const BEATS = [
+  ['They notice each other', { ...E.Neutral, turn: 10 },                { ...E.Neutral, turn: -10 }],
+  ['He waves',               { ...E.Happy, turn: 10 },                  { ...E.Surprised, turn: -10 }],
+  ['She looks away',         { ...E.Nervous, turn: 10 },                { ...E.Shy, turn: -4 }],
+  ['She smiles back',        { ...E.Smitten, turn: 10 },                { ...E.Happy, turn: -10, arms:'down' }],
+  ['Too much',               { ...E.Flustered, turn: 6 },               { ...E.Laughing, turn: -8 }],
+];
+const hH = document.getElementById('heroHim'), hR = document.getElementById('heroHer'), beat = document.getElementById('beat'), btn = document.getElementById('playBtn');
+let bi = 0, timer = null;
+function show(i) {
+  const [txt, a, b] = BEATS[i];
+  hH.innerHTML = mochi({ ...a, who:'him' });
+  hR.innerHTML = mochi({ ...b, who:'her' });
+  beat.innerHTML = `<b>Beat ${i + 1}</b> · ${txt}`;
+  for (const el of [hH, hR]) { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); }
+}
+function play() { timer = setInterval(() => { bi = (bi + 1) % BEATS.length; show(bi); }, 1600); btn.textContent = 'Pause'; }
+function stop() { clearInterval(timer); timer = null; btn.textContent = 'Play'; }
+btn.addEventListener('click', () => timer ? stop() : play());
+show(0);
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) play(); else btn.textContent = 'Play';
+</script>
