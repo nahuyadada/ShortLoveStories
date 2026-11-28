@@ -59,7 +59,7 @@ const scenes = ep[part].map((scene) => {
   return { ...scene, beats, duration: r3(t) };
 });
 // Every part must run at least MIN_PART seconds (TikTok Creator Rewards only pays on videos over 1 minute).
-const MIN_PART = 65;
+const MIN_PART = 65, MAX_PART = 120; // every part 1:00-2:00 (owner's rule; 65 s keeps it safely over TikTok's 1-minute line)
 {
   const total = scenes.reduce((n, s) => n + s.duration, 0);
   if (total < MIN_PART) {
@@ -67,6 +67,7 @@ const MIN_PART = 65;
     last.beats[last.beats.length - 1].dur += extra; last.duration = r3(last.duration + extra);
     console.warn(`WARNING: ${part} ran ${total.toFixed(2)}s; held the final shot ${extra}s longer to reach ${MIN_PART}s. Add story beats instead of padding.`);
   }
+  if (total > MAX_PART) console.warn(`WARNING: ${part} runs ${total.toFixed(1)}s, over ${MAX_PART}s. Split it into another part.`);
 }
 let clock = 0;
 for (const s of scenes) { s.at = r3(clock); clock += s.duration; }

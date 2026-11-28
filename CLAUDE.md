@@ -44,8 +44,12 @@ profile for the next part.
   and install `setuptools<80`. Never use XTTS-v2, F5-TTS or Fish Speech, which
   have non-commercial licenses.
 - **Platforms:** YouTube and TikTok only.
-- **Length:** every part is at least 65 s of real story (TikTok Creator Rewards only pays on
-  videos over 1 minute). The builder pads short parts and warns; treat that warning as a bug.
+- **Length and parts (owner's rule):** every part runs **1:00-2:00** (builder enforces 65 s min,
+  warns over 120 s). A story has **as many parts as it needs** (usually 2-4) to play out
+  properly; spec keys `part1`…`partN`. Short-part padding and over-length warnings are bugs.
+- **Storytelling (owner's style):** "you" narration (the viewer is the hero), deadpan short
+  sentences, tiny relatable moments, slow burn (no big confession until the end), and at least
+  two running gags that the final part calls back. Details in `docs/nightly-episode.md`.
 - **Pacing:** no dead air. Voice clips are auto-tightened (`tools/tighten.py`); keep holds short.
 - **Watermark (owner's rule):** every video carries `@ShortyRom` in four layers, all built in by
   `tools/build-episode.mjs` (handle = `ep.handle` or `@ShortyRom`): a faint tiled pattern over the
@@ -60,7 +64,7 @@ profile for the next part.
   `stories/backlog.md` -> script + spec -> `bash scripts/make-episode.sh episodes/<id>` ->
   review -> post files -> upload to YouTube -> send the MP4s and the post kit to the owner.
 - **YouTube is uploaded automatically** by the nightly run (owner's instruction): Part 1 public
-  right away, Part 2 scheduled +3 h with a link to Part 1 (`tools/youtube_upload.py`).
+  right away, each later part scheduled +3 h after the previous, linking Part 1 (`tools/youtube_upload.py`).
 - **TikTok is posted by the owner by hand.** Never post to TikTok. The nightly run sends
   `out/post-kit.md` with TikTok descriptions and the YouTube titles, descriptions and links.
 - Schedule: the nightly run starts 3:43 AM Asia/Manila (scheduled task "Nightly love story",
