@@ -40,6 +40,8 @@
     suspicious: { eyes: 'flat', brows: 'angry', mouth: 'flat' },
     sad: { eyes: 'down', brows: 'worried', mouth: 'frown' },
     cry: { eyes: 'teary', brows: 'worried', mouth: 'frown', blush: 1, fx: ['tears'] },
+    smitten: { eyes: 'heart', brows: 'up', mouth: 'smile', blush: 2, fx: ['hearts'] },
+    tearyhappy: { eyes: 'happy', brows: 'worried', mouth: 'open', blush: 2, fx: ['tears'] },
   };
   const OPEN_MOUTHS = new Set(['toothy', 'open', 'o']);
   const BLINKABLE = new Set(['open', 'small', 'down', 'sparkly', 'teary', 'wide', 'flat']);

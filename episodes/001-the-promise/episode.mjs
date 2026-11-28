@@ -14,6 +14,10 @@ export default {
       { file: 'Easy_Lemon.mp3', from: 'promise', to: 'art', volume: 0.26, fadeIn: 0.6, fadeOut: 1.4 },
       { file: 'Heartwarming.mp3', from: 'notebook', to: 'notebook', volume: 0.32, fadeIn: 1.2, fadeOut: 1.5, lead: 0.8 },
     ],
+    part2: [
+      { file: 'Touching_Moments_Two_-_Higher.mp3', from: 'truth', to: 'night', volume: 0.3, fadeIn: 0.8, fadeOut: 1.4 },
+      { file: 'Heartwarming.mp3', from: 'run', to: 'newdate', volume: 0.32, fadeIn: 1.0, fadeOut: 2.0, lead: 0.6 },
+    ],
   },
   // Voices: VoxCPM2 clones of these Kokoro reference voices (tools/voices.py).
   voices: {
@@ -109,6 +113,85 @@ export default {
         { hold: 0.5, shot: 'bus', cut: true, face: { mira: 'cry' }, onBus: 'mira' },
         { say: 'narrator', text: 'She remembered. All this time… she remembered.', shot: 'bus', busLeaves: true },
         { hold: 2.4, shot: 'closeL', face: { leo: 'stunned' }, endCard: { line: 'So why is she pretending?', next: 'PART 2 →' } },
+      ],
+    },
+  ],
+  part2: [
+    {
+      id: 'truth', set: 'riverside', mood: 'day',
+      counter: { label: 'DAYS UNTIL HER 17TH BIRTHDAY', value: 11 },
+      actors: { leo: { x: -0.6, z: 0.6 }, mira: { x: 4.2, z: 0.2 } },
+      beats: [
+        { hold: 1.2, shot: 'wide', face: { leo: 'sad', mira: 'sad' }, pose: { leo: 'hold' }, move: { mira: { x: 0.6, z: 0.6, dur: 1.4 } } },
+        { say: 'leo', text: 'Why did you pretend?', shot: 'two', face: { leo: 'sad' } },
+        { say: 'mira', text: "Because we're moving again. Overseas. The day after my birthday.", shot: 'closeR', cut: true, face: { mira: 'sad' } },
+        { say: 'mira', text: "I didn't want to be the girl who leaves you twice.", shot: 'closeR', face: { mira: 'cry' } },
+        { say: 'leo', text: "So you'd rather I think you forgot me?", shot: 'closeL', cut: true, face: { leo: 'crushed' }, pose: { leo: 'down' } },
+        { say: 'mira', text: 'It was supposed to hurt less.', shot: 'closeR', cut: true, face: { mira: 'cry' } },
+        { say: 'narrator', text: "It didn't.", shot: 'closeL', cut: true, face: { leo: 'sad' }, gap: 0.5 },
+        { say: 'mira', text: "It was a kids' promise, Leo. Let it go.", shot: 'two', face: { mira: 'lookaway' } },
+        { hold: 1.3, shot: 'wide', face: { leo: 'crushed' }, move: { mira: { x: 5.0, z: 0.4, dur: 1.3 } } },
+      ],
+    },
+    {
+      id: 'pep', set: 'classroom', mood: 'sunset',
+      counter: { label: 'DAYS UNTIL HER 17TH BIRTHDAY', value: 1 },
+      actors: { leo: { x: -0.6, z: 0.6 }, theo: { x: 0.6, z: 0.7 } },
+      beats: [
+        { say: 'theo', text: "So that's it? You're giving up?", shot: 'two:leo,theo', face: { theo: 'suspicious', leo: 'crushed' } },
+        { say: 'leo', text: 'She said let it go.', shot: 'close:leo', cut: true, face: { leo: 'pouty' } },
+        { say: 'theo', text: "Bro. You kept a bottle cap for ten years. You don't let things go.", shot: 'close:theo', cut: true, face: { theo: 'deadpan' } },
+        { say: 'narrator', text: 'He was right. Annoyingly right.', shot: 'two:leo,theo', face: { leo: 'determined', theo: 'smug' } },
+      ],
+    },
+    {
+      id: 'day', set: 'riverside', mood: 'day',
+      counter: { label: 'DAYS UNTIL HER 17TH BIRTHDAY', value: 1 },
+      actors: { leo: { x: 0.5, z: -0.4 } },
+      beats: [
+        { say: 'narrator', text: 'Her birthday. I got to the tree at four.', shot: 'wide', face: { leo: 'hopeful' }, label: '4:00 PM', counter: { from: 1, to: 0, roll: 0.6 } },
+      ],
+    },
+    {
+      id: 'sunset', set: 'riverside', mood: 'sunset',
+      counter: { label: 'DAYS UNTIL HER 17TH BIRTHDAY', value: 0 },
+      actors: { leo: { x: 0.5, z: -0.4 } },
+      beats: [
+        { say: 'narrator', text: 'Then five. Then the sun went down.', shot: 'wide', face: { leo: 'neutral' }, label: '5:00 PM' },
+      ],
+    },
+    {
+      id: 'night', set: 'riverside', mood: 'night',
+      counter: { label: 'DAYS UNTIL HER 17TH BIRTHDAY', value: 0 },
+      actors: { leo: { x: 0.5, z: -0.4 } },
+      beats: [
+        { hold: 1.0, shot: 'wide', face: { leo: 'sad' }, label: '8:57 PM' },
+        { say: 'narrator', text: "She wasn't coming.", shot: 'close:leo', face: { leo: 'crushed' }, gap: 0.4 },
+      ],
+    },
+    {
+      id: 'run', set: 'riverside', mood: 'night',
+      counter: { label: 'DAYS UNTIL HER 17TH BIRTHDAY', value: 0 },
+      actors: { leo: { x: -0.5, z: 0.5 }, mira: { x: 5.5, z: 0.6 } },
+      beats: [
+        { hold: 1.1, shot: 'wide', face: { leo: 'shocked', mira: 'nervous' }, move: { mira: { x: 0.6, z: 0.6, dur: 1.0 } } },
+        { say: 'mira', text: 'I skipped… my own… farewell dinner.', shot: 'two', face: { mira: 'nervous' } },
+        { say: 'leo', text: 'You came.', shot: 'closeL', cut: true, face: { leo: 'stunned' } },
+        { say: 'mira', text: "I'm still leaving, Leo.", shot: 'closeR', cut: true, face: { mira: 'sad' } },
+        { say: 'leo', text: 'Then we change the promise.', shot: 'two', face: { leo: 'happy' }, pose: { leo: 'hold' } },
+        { say: 'leo', text: "When you come back, I'll be right here. Under this tree.", shot: 'closeL', cut: true, face: { leo: 'hopeful' } },
+        { say: 'mira', text: "That's so stupid. …Promise?", shot: 'closeR', cut: true, face: { mira: 'tearyhappy' } },
+        { say: 'leo', text: 'Promise.', shot: 'closeL', cut: true, face: { leo: 'grin' }, pose: { leo: 'down' } },
+        { hold: 1.6, shot: 'wide', face: { leo: 'smitten', mira: 'smitten' } },
+      ],
+    },
+    {
+      id: 'newdate', set: 'riverside', mood: 'night',
+      actors: { leo: { x: -0.5, z: 0.5 }, mira: { x: 0.6, z: 0.6 } },
+      beats: [
+        { hold: 1.3, shot: 'wide', face: { leo: 'happy', mira: 'happy' }, counter: { label: 'DAYS UNTIL SHE COMES BACK', from: 0, to: 365, roll: 1.0 } },
+        { say: 'narrator', text: "Some promises don't end. They just… get a new date.", shot: 'wide' },
+        { hold: 2.6, shot: 'wide', endCard: { line: 'Follow for more "What if" stories', next: 'FOLLOW ♡' } },
       ],
     },
   ],
