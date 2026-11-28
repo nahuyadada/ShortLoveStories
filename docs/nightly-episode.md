@@ -18,12 +18,17 @@ TikTok.**
   the existing sets.
 
 ## 2. Write it (creative, original)
+- **Every story has a magic or fantasy twist** (owner's rule): one simple magic rule, explained
+  in a line, that drives the cliffhanger. Use the fantasy toolkit listed in CLAUDE.md (`magic`
+  mood, sparkles and poof effects, red string, cat versions, contract close-ups,
+  `hide`/`show` beats). New backlog premises must have a twist too.
+- Ignore `episodes/_*` folders (test fixtures) when numbering or checking used premises.
 - `episodes/NNN-<slug>/script.md`: same format as `episodes/001-the-promise/script.md`.
   Narrator is the lead speaking as "I". A side character for comedy. Plain, natural
   lines that TTS says well: short sentences, no stage directions inside quotes.
 - `episodes/NNN-<slug>/episode.mjs`: same shape as 001's spec.
   - Sets: `classroom`, `riverside`, `busstop`. Moods: `day`, `sunset`, `night`, `sepia`
-    (flashbacks).
+    (flashbacks), `magic` (spells, wishes, transformations).
   - **Consistency:** define the cast and their voices once, at the top of the spec. Part 1
     and Part 2 must use the same characters with the same names, looks and voices. No
     per-part restyling. Kid flashback versions keep the adult's hair and colours.
@@ -32,7 +37,7 @@ TikTok.**
     couple different hair colours and accessories from recent episodes.
   - Expressions: neutral happy hopeful grin excited deadpan shocked stunned cold lookaway
     crushed smug pouty determined proud nervous squint sparkly suspicious sad cry smitten
-    tearyhappy. Poses: down wave up hold.
+    tearyhappy enchanted spellbound poofed sneeze. Poses: down wave up hold.
   - Shots: `wide`, `two`, `closeL`, `closeR`, `close:<actor>`, `two:<a>,<b>`, plus set
     shots (classroom `door`, `board`; busstop `bus`).
   - Voices: pick Kokoro bases (male: am_liam, am_adam, am_michael, am_puck, am_eric;

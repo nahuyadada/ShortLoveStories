@@ -5,13 +5,14 @@
 import { pathToFileURL } from 'node:url';
 import { resolve, join, dirname } from 'node:path';
 import { mkdirSync, writeFileSync, readFileSync, copyFileSync, existsSync } from 'node:fs';
-import { sketchbook, notebook } from '../engine/overlays.js';
+import { sketchbook, notebook, contract } from '../engine/overlays.js';
 import { execFileSync } from 'node:child_process';
 
 const [specPath, part = 'part1'] = process.argv.slice(2);
 const ep = (await import(pathToFileURL(resolve(specPath)).href)).default;
 const epDir = dirname(resolve(specPath));
-const vo = JSON.parse(readFileSync(join(epDir, 'build/vo/manifest.json'), 'utf8'));
+const voPath = join(epDir, 'build/vo/manifest.json');
+const vo = existsSync(voPath) ? JSON.parse(readFileSync(voPath, 'utf8')) : {};
 const out = join(epDir, 'build', part);
 for (const d of ['compositions', 'assets/lib', 'assets/vo', 'assets/fonts']) mkdirSync(join(out, d), { recursive: true });
 const ROOT = resolve('.');
@@ -95,6 +96,7 @@ function buildScene(s) {
   for (const [key, p] of Object.entries(s.actors || {})) {
     const a = { kit: ep.cast[key].kit, pos: [{ t: 0, x: p.x, z: p.z }], faces: [], poses: [], talk: [], hide: [], bus: [] };
     let lastFace = null, lastPose = null;
+    let hiddenFrom = p.hidden ? 0 : null;
     s.beats.forEach((b, bi) => {
       const face = b.face && b.face[key];
       if (face && face !== lastFace) { a.faces.push({ t: r3(b.start), expr: face }); lastFace = face; }
@@ -102,12 +104,11 @@ function buildScene(s) {
       if (pose && pose !== lastPose) { a.poses.push({ t: r3(b.start), pose }); lastPose = pose; }
       if (b.move && b.move[key]) { const m = b.move[key]; a.pos.push({ t: r3(b.start), x: m.x, z: m.z, dur: m.dur }); }
       if (b.line && b.line.speaker === key) a.talk.push({ t0: r3(b.line.start), t1: r3(b.line.start + b.line.dur), env: b.line.env });
-      if (b.hide && b.hide.includes(key)) {
-        const back = s.beats.slice(bi + 1).find((x) => x.onBus === key);
-        a.hide.push([r3(b.start), r3(back ? back.start : end + 1)]);
-      }
+      if (hiddenFrom !== null && ((b.show && b.show.includes(key)) || b.onBus === key)) { a.hide.push([r3(hiddenFrom), r3(b.start)]); hiddenFrom = null; }
+      if (b.hide && b.hide.includes(key) && hiddenFrom === null) hiddenFrom = b.start;
       if (b.onBus === key) a.bus.push([r3(b.start), r3(end + 1)]);
     });
+    if (hiddenFrom !== null) a.hide.push([r3(hiddenFrom), r3(end + 1)]);
     if (!a.faces.length || a.faces[0].t > 0) a.faces.unshift({ t: -9, expr: (a.faces[0] && a.faces[0].t <= 0.01) ? a.faces[0].expr : 'neutral' });
     track.actors[key] = a;
   }
@@ -116,6 +117,7 @@ function buildScene(s) {
   for (const b of s.beats) {
     if (b.busLeaves) (track.props.bus = track.props.bus || []).push({ t: r3(b.start + 0.7), x: -14, dur: 3.2 });
     if (b.board) (track.props.board = track.props.board || []).push({ t: r3(b.start), v: b.board });
+    if (b.string !== undefined) (track.props.string = track.props.string || []).push(b.string ? { t: r3(b.start), show: true, a: b.string.a, b: b.string.b, fray: b.string.fray || 0 } : { t: r3(b.start), show: false });
   }
   // counter
   const ctr = { label: s.counter && s.counter.label, base: s.counter ? s.counter.value : null, show: s.counter ? 0 : null, rolls: [] };
@@ -154,9 +156,12 @@ function buildScene(s) {
   }
   spans.forEach((o, k) => {
     const id = `${sid}-ov${k}`;
-    const art = o.kind === 'notebook' ? notebook() : sketchbook();
+    const ART = { notebook: () => notebook(), sketchbook: () => sketchbook(), contract: () => contract({ ...(ep.contract || {}), glow: false }), contractGlow: () => contract({ ...(ep.contract || {}), glow: true }) };
+    if (!ART[o.kind]) throw new Error(`scene ${sid}: unknown overlay "${o.kind}" (have ${Object.keys(ART).join(', ')})`);
+    const art = ART[o.kind]();
     html += `<div id="${id}" class="clip ov" data-start="${r3(o.start)}" data-duration="${r3(o.end - o.start)}" data-track-index="2" data-layout-allow-overflow><div class="ov-in" id="${id}-in">${art}</div></div>\n`;
     tweens += `tl.fromTo('#${id}-in', { y: 60, rotation: -4, opacity: 0 }, { y: 0, rotation: -1.5, opacity: 1, duration: 0.45, ease: 'back.out(1.4)' }, ${r3(o.start)});\n`;
+    if (o.kind === 'contractGlow') tweens += `tl.fromTo('#${id}-in svg', { scale: 1 }, { scale: 1.035, duration: 0.3, yoyo: true, repeat: ${Math.max(1, Math.floor((o.end - o.start) / 0.6) * 2 - 1)}, ease: 'sine.inOut' }, ${r3(o.start + 0.45)});\n`;
   });
   // labels, title stamps, end card
   s.beats.forEach((b, k) => {

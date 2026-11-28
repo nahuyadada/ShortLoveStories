@@ -42,6 +42,10 @@
     cry: { eyes: 'teary', brows: 'worried', mouth: 'frown', blush: 1, fx: ['tears'] },
     smitten: { eyes: 'heart', brows: 'up', mouth: 'smile', blush: 2, fx: ['hearts'] },
     tearyhappy: { eyes: 'happy', brows: 'worried', mouth: 'open', blush: 2, fx: ['tears'] },
+    enchanted: { eyes: 'sparkly', brows: 'up', mouth: 'smile', blush: 2, fx: ['magic'] },
+    spellbound: { eyes: 'wide', brows: 'up', mouth: 'o', blush: 1, fx: ['magic'] },
+    poofed: { eyes: 'wide', brows: 'up', mouth: 'o', fx: ['poof'] },
+    sneeze: { eyes: 'squeeze', brows: 'worried', mouth: 'o', blush: 1, fx: ['sweat', 'poof'] },
   };
   const OPEN_MOUTHS = new Set(['toothy', 'open', 'o']);
   const BLINKABLE = new Set(['open', 'small', 'down', 'sparkly', 'teary', 'wide', 'flat']);
@@ -118,6 +122,8 @@
       if (e === 'exclaim') s += `<g transform="translate(${f(cx + 1.12 * r)} ${f(cy - 1.4 * r)}) scale(${f(k)})"><path d="M-3.5 0H3.5L2 18H-2Z" fill="#E0566F" stroke="${LINE}" stroke-width="1.2"/><circle cx="0" cy="25" r="3.4" fill="#E0566F" stroke="${LINE}" stroke-width="1.2"/></g>`;
       if (e === 'hearts') s += [[1.12, -1.05, 1], [-1.15, -0.95, 0.75]].map(([a, b, z]) => `<g transform="translate(${f(cx + a * r)} ${f(cy + b * r)}) scale(${f(1.3 * z * k)})"><path d="${HEART}" fill="#E0566F" stroke="${LINE}" stroke-width="1"/></g>`).join('');
       if (e === 'sparkle') s += [[-1.2, -0.95, 1], [1.18, -1.1, 0.8]].map(([a, b, z]) => `<path transform="translate(${f(cx + a * r)} ${f(cy + b * r)}) scale(${f(z * k)})" d="M0 -9Q1.2 -1.2 9 0Q1.2 1.2 0 9Q-1.2 1.2 -9 0Q-1.2 -1.2 0 -9Z" fill="#FFC94A" stroke="${LINE}" stroke-width="1.3"/>`).join('');
+      if (e === 'magic') s += [[-1.25, -0.7, 1, '#F48FD0'], [1.2, -0.95, 0.85, '#B08CF0'], [-1.05, 0.55, 0.65, '#FFD36B'], [1.15, 0.35, 0.7, '#F48FD0']].map(([a, b, z, c]) => `<path transform="translate(${f(cx + a * r)} ${f(cy + b * r)}) scale(${f(z * k)})" d="M0 -10Q1.4 -1.4 10 0Q1.4 1.4 0 10Q-1.4 1.4 -10 0Q-1.4 -1.4 0 -10Z" fill="${c}" stroke="${LINE}" stroke-width="1.2"/>`).join('') + `<g transform="translate(${f(cx)} ${f(cy - 1.32 * r)}) scale(${f(0.9 * k)})"><path d="${HEART}" fill="#F48FD0" stroke="${LINE}" stroke-width="1.1"/></g>`;
+      if (e === 'poof') s += [[-1.25, 1.9, 13], [1.25, 1.75, 15], [-0.95, 3.0, 16], [1.05, 2.95, 14], [0, 3.55, 17]].map(([a, b, rr]) => `<g transform="translate(${f(cx + a * r)} ${f(cy + b * r)}) scale(${f(k)})" fill="#F4F1F8" stroke="${LINE}" stroke-width="1.6"><circle cx="0" cy="0" r="${rr}"/><circle cx="${rr * 0.8}" cy="${-rr * 0.4}" r="${rr * 0.7}"/><circle cx="${-rr * 0.8}" cy="${-rr * 0.3}" r="${rr * 0.65}"/></g>`).join('');
       if (e === 'cloud') s += `<g transform="translate(${f(cx - 0.75 * r)} ${f(cy - 1.55 * r)}) scale(${f(k)})"><g fill="#C9CDE0" stroke="${LINE}" stroke-width="1.4"><circle cx="0" cy="0" r="8"/><circle cx="11" cy="-5" r="10"/><circle cx="22" cy="1" r="7.5"/><rect x="-6" y="0" width="34" height="8" rx="4" stroke="none"/></g><path d="M3 13l-2 6M13 12l-2 6M23 13l-2 6" stroke="#5FA8D3" stroke-width="2" stroke-linecap="round"/></g>`;
     }
     return s;
@@ -130,7 +136,40 @@
     return `<path d="M${X(-1.4)} ${Y(-0.02)}Q${X(-0.62)} ${Y(-0.5)} ${X(-0.22)} ${Y(-0.18)}Q${X(0.18)} ${Y(-0.62)} ${X(0.52)} ${Y(-0.24)}Q${X(0.92)} ${Y(-0.5)} ${X(1.4)} ${Y(0.05)}V${Y(-1.7)}H${X(-1.4)}Z" fill="${c}" ${sw}/>`;
   }
 
+  // A chibi cat for transformation stories: kit.hairColor is the fur colour; kit.clip keeps any accessory.
+  function catSvg(kit, fc) {
+    const R = 38, x = 100, cy = 186, fur = kit.hairColor || '#E9A15A';
+    const sw = `stroke="${LINE}" stroke-width="${LW}" stroke-linejoin="round"`;
+    const hp = headPath(x, cy, R);
+    const id = 'r' + (uid++);
+    let s = '';
+    s += `<path d="M132 252Q176 238 168 198Q164 186 156 192Q162 226 128 236Z" fill="${fur}" ${sw}/>`;
+    s += `<ellipse cx="100" cy="242" rx="36" ry="30" fill="${fur}" ${sw}/>`;
+    s += `<ellipse cx="100" cy="250" rx="18" ry="17" fill="#FFF4E6" opacity=".85"/>`;
+    for (const d of [-1, 1]) s += `<ellipse cx="${100 + d * 18}" cy="268" rx="13" ry="8" fill="${fur}" ${sw}/>`;
+    for (const d of [-1, 1]) {
+      s += `<path d="M${f(x + d * 0.92 * R)} ${f(cy - 0.32 * R)}L${f(x + d * 0.98 * R)} ${f(cy - 1.28 * R)}L${f(x + d * 0.22 * R)} ${f(cy - 0.9 * R)}Z" fill="${fur}" ${sw}/>`;
+      s += `<path d="M${f(x + d * 0.8 * R)} ${f(cy - 0.5 * R)}L${f(x + d * 0.86 * R)} ${f(cy - 1.05 * R)}L${f(x + d * 0.42 * R)} ${f(cy - 0.84 * R)}Z" fill="#F7A1B0"/>`;
+    }
+    s += `<path d="${hp}" fill="${fur}"/><path d="${hp}" fill="url(#g${id})"/><path d="${hp}" fill="none" ${sw}/>`;
+    s += `<ellipse cx="${x}" cy="${f(cy + 0.38 * R)}" rx="${f(0.48 * R)}" ry="${f(0.34 * R)}" fill="#FFF4E6"/>`;
+    if (kit.clip) s += `<rect transform="rotate(-24 ${f(x + 0.62 * R)} ${f(cy - 0.62 * R)})" x="${f(x + 0.44 * R)}" y="${f(cy - 0.7 * R)}" width="${f(0.4 * R)}" height="${f(0.16 * R)}" rx="${f(0.08 * R)}" fill="${kit.clip}" stroke="${LINE}" stroke-width="${f(LW * 0.7)}"/>`;
+    const look = (fc.look || 0) * R, eyY = cy + 0.02 * R, ex1 = f(x - 0.36 * R + look), ex2 = f(x + 0.36 * R + look);
+    const bl = fc.blush || 0;
+    if (bl) for (const bx of [x - 0.6 * R, x + 0.6 * R]) s += `<ellipse cx="${f(bx + look * 0.7)}" cy="${f(eyY + 0.3 * R)}" rx="${f(0.2 * R)}" ry="${f(0.11 * R)}" fill="${BLUSH}" opacity="${bl >= 2 ? 0.95 : 0.65}"/>`;
+    s += eye(fc.eyes, ex1, eyY, R, -1) + eye(fc.eyes, ex2, eyY, R, 1);
+    s += brow(fc.brows, ex1, eyY, R, -1, false) + brow(fc.brows, ex2, eyY, R, 1, false);
+    s += `<path d="M${f(x - 4)} ${f(cy + 0.24 * R)}h8l-4 4z" fill="#E86A8A" stroke="${LINE}" stroke-width="1.4" stroke-linejoin="round"/>`;
+    s += mouth(fc.mouth === 'smile' ? 'cat' : fc.mouth, f(x + look), f(cy + 0.42 * R), R * 0.85);
+    s += `<path d="M${f(x - 0.5 * R)} ${f(cy + 0.3 * R)}l-22 -4M${f(x - 0.5 * R)} ${f(cy + 0.42 * R)}l-22 4M${f(x + 0.5 * R)} ${f(cy + 0.3 * R)}l22 -4M${f(x + 0.5 * R)} ${f(cy + 0.42 * R)}l22 4" stroke="${LINE}" stroke-width="1.6" stroke-linecap="round"/>`;
+    if ((fc.fx || []).includes('tears')) s += [ex1, ex2].map((ex, i) => `<path d="M${f(ex + (i ? 3 : -3))} ${f(eyY + 7)}Q${f(ex + (i ? 6 : -6))} ${f(eyY + 16)} ${f(ex + (i ? 3 : -3))} ${f(eyY + 25)}" stroke="#8FD0F0" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".9"/>`).join('');
+    s += fx((fc.fx || []).filter((e) => e !== 'gloom' && e !== 'tears'), x, cy, R);
+    const defs = `<defs><radialGradient id="g${id}" cx=".42" cy=".38" r=".7"><stop offset=".55" stop-color="#E9A6A6" stop-opacity="0"/><stop offset="1" stop-color="#D98C8C" stop-opacity=".3"/></radialGradient></defs>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" width="400" height="560">${defs}${s}</svg>`;
+  }
+
   function svg(kit, fc) {
+    if (kit.body === 'cat') return catSvg(kit, fc);
     const B = BODIES[kit.body] || BODIES.tall, R = B.R, x = 100, gy = 274;
     const skin = kit.skin || SKIN;
     const sw = `stroke="${LINE}" stroke-width="${LW}" stroke-linejoin="round"`;

@@ -61,3 +61,35 @@ export function notebook() {
   <text x="118" y="462" font-family="Patrick Hand, cursive" font-size="46" fill="#6B3FA0">Leo — don't forget.</text>
 </svg>`;
 }
+
+// The fake-dating contract (fantasy stories). glow = true when the magic reacts to a lie.
+export function contract({ glow = false, a = 'Him', b = 'Her', days = 30 } = {}) {
+  const gold = '#F2B92B';
+  let sparks = '';
+  if (glow) {
+    const spots = [[70, 70, 1], [690, 60, 0.8], [720, 400, 1.1], [50, 420, 0.7], [380, 30, 0.9], [610, 250, 0.6], [140, 250, 0.7]];
+    for (const [x, y, k] of spots) sparks += `<path transform="translate(${x} ${y}) scale(${k})" d="M0 -16Q2 -2 16 0Q2 2 0 16Q-2 2 -16 0Q-2 -2 0 -16Z" fill="#FFE7A8" stroke="${PLUM}" stroke-width="1.5"/>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470">
+  <defs>
+    <filter id="cglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${glow ? 14 : 0.01}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  ${glow ? `<rect x="24" y="24" width="712" height="422" rx="22" fill="none" stroke="${gold}" stroke-width="26" opacity=".75" filter="url(#cglow)"/>` : ''}
+  <path d="M40 30H720Q736 30 732 48L724 420Q722 440 704 440H56Q38 440 36 420L28 48Q26 30 40 30Z" fill="#F7EBCF" stroke="${PLUM}" stroke-width="5"/>
+  <path d="M56 54H704" stroke="#D9C49A" stroke-width="3"/><path d="M56 414H704" stroke="#D9C49A" stroke-width="3"/>
+  <text x="380" y="106" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="44" fill="${PLUM}" letter-spacing="3">DATING CONTRACT</text>
+  <text x="380" y="140" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="28" fill="#6B5A4E">(fake. obviously.)</text>
+  <g font-family="Patrick Hand, cursive" font-size="29" fill="${PLUM}">
+    <text x="84" y="196">1. We date for ${days} days. Fake.</text>
+    <text x="84" y="236">2. Hold hands in public only.</text>
+    <text x="84" y="276">3. No real feelings. Ever.</text>
+    <text x="84" y="316">4. Whoever lies… the contract will know.</text>
+  </g>
+  <path d="M90 382H330M430 382H670" stroke="${PLUM}" stroke-width="2.5"/>
+  <text x="210" y="372" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="36" fill="#2F4F8F">${a}</text>
+  <text x="550" y="372" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="36" fill="#B23A62">${b}</text>
+  <circle cx="380" cy="372" r="34" fill="${glow ? gold : '#C9465F'}" stroke="${PLUM}" stroke-width="4"/>
+  <path d="M380 362c0 -7 -10 -7 -10 0c0 7 10 12 10 15c0 -3 10 -8 10 -15c0 -7 -10 -7 -10 0Z" fill="#fff"/>
+  ${sparks}
+</svg>`;
+}

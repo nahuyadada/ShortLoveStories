@@ -15,13 +15,14 @@
 (function (G) {
   const THREE = G.THREE, Rig = G.Rig;
   const CARD_W = 1.57, CARD_H = 2.2;
-  const HEAD_Y = { tall: 1.34, kid: 0.83 };
+  const HEAD_Y = { tall: 1.34, kid: 0.83, cat: 0.75 };
   const OUTLINE = 0x24202b;
 
   const MOODS = {
     day: { sky: 0xBFE3F5, bg: 0xF3E6D2, hemi: [0xffffff, 0xb9a88e, 0.6], sun: [0xfff4e0, 0.7], window: 0xbfe3f5, tint: 0xffffff },
     sunset: { sky: 0xF4A97A, bg: 0xF1D2B2, hemi: [0xffe2c4, 0x8f7666, 0.6], sun: [0xffa76a, 0.62], window: 0xf7a86a, tint: 0xffe8d4 },
     night: { sky: 0x1E2A4A, bg: 0x2a2f4a, hemi: [0x8a96d6, 0x2a2440, 0.55], sun: [0xb8c4ff, 0.45], window: 0x1e2a4a, tint: 0xb9c3e8 },
+    magic: { sky: 0xB9A2EA, bg: 0xE9D9F6, hemi: [0xf6dcff, 0x6f5a9c, 0.66], sun: [0xffb8e8, 0.7], window: 0xc9b2f2, tint: 0xfbefff, particles: true },
     sepia: { sky: 0xF2C48C, bg: 0xF2C48C, hemi: [0xffe2b8, 0x957556, 0.6], sun: [0xffb36b, 0.72], window: 0xf7c08a, tint: 0xfff0dc },
   };
 
@@ -273,6 +274,31 @@
         this.actors[key] = { ...a, g, card, shadow, cv, ctx: cv.getContext('2d'), tex, shown: null, seed: Object.keys(this.actors).length + 1 };
       }
       this.images = new Map();
+      // magic hour: glowing motes drifting upward (positions are a pure function of t)
+      if (M.particles) {
+        const N = 90, base = new Float32Array(N * 4);
+        for (let i = 0; i < N; i++) base.set([(hash(i) - 0.5) * 12, hash(i + 300) * 4.2, -4 + hash(i + 600) * 6, 0.18 + hash(i + 900) * 0.35], i * 4);
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(N * 3), 3));
+        const pts = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xFFE7A8, size: 0.09, transparent: true, opacity: 0.9, depthWrite: false }));
+        world.add(pts); this.motes = { pts, base, N };
+      }
+      // red string of fate between two actors (props.string keys)
+      this.stringGroup = new THREE.Group(); world.add(this.stringGroup);
+      this.stringMat = new THREE.MeshBasicMaterial({ color: 0xE0364F });
+    }
+    drawString(t) {
+      const keys = (this.track.props || {}).string; if (!keys) return;
+      for (const c of [...this.stringGroup.children]) { c.geometry.dispose(); this.stringGroup.remove(c); }
+      const k = lastKey(keys, t); if (!k || !k.show) return;
+      const A = this.actors[k.a], B = this.actors[k.b]; if (!A || !B || this.within(A.hide, t) || this.within(B.hide, t)) return;
+      const pa = this.actorPos(A, t), pb = this.actorPos(B, t);
+      const hy = (a) => (HEAD_Y[(a.kit || {}).body] || HEAD_Y.tall) * 0.62;
+      const p0 = new THREE.Vector3(pa.x + 0.18, hy(A), pa.z + 0.05), p2 = new THREE.Vector3(pb.x - 0.18, hy(B), pb.z + 0.05);
+      const mid = p0.clone().lerp(p2, 0.5); mid.y -= 0.28 + Math.sin(t * 1.7) * 0.03; mid.z += 0.25;
+      const pts = new THREE.CatmullRomCurve3([p0, mid, p2]).getPoints(60);
+      const fray = Math.max(0, Math.min(1, k.fray || 0)), gap = fray * 0.22;
+      const pieces = gap > 0 ? [pts.slice(0, Math.floor(60 * (0.5 - gap)) + 1), pts.slice(Math.ceil(60 * (0.5 + gap)))] : [pts];
+      for (const seg of pieces) if (seg.length > 2) this.stringGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(seg), 40, 0.022 * (1 - fray * 0.4), 8), this.stringMat));
     }
     stateKey(expr, pose, talk, blink) { return `${expr}|${pose}|${talk ? 1 : 0}|${blink ? 1 : 0}`; }
     async loadCards() {
@@ -342,6 +368,15 @@
       this.camera.position.copy(pos); this.camera.lookAt(at);
       // set props
       this.set.update && this.set.update(t);
+      this.drawString(t);
+      if (this.motes) {
+        const { pts, base, N } = this.motes, arr = pts.geometry.attributes.position.array;
+        for (let i = 0; i < N; i++) {
+          const bx = base[i * 4], by = base[i * 4 + 1], bz = base[i * 4 + 2], sp = base[i * 4 + 3];
+          arr[i * 3] = bx + Math.sin(t * 0.7 + i) * 0.15; arr[i * 3 + 1] = (by + t * sp) % 4.2; arr[i * 3 + 2] = bz;
+        }
+        pts.geometry.attributes.position.needsUpdate = true;
+      }
       // actors
       for (const [key, a] of Object.entries(this.actors)) {
         const hidden = this.within(a.hide, t);

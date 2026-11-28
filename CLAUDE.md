@@ -10,6 +10,13 @@ profile for the next part.
   romances (enemies to lovers, fake dating, one bed, childhood promise, the
   airport run) and write new stories around them. Never adapt copyrighted plots,
   characters or dialogue.
+- **Every story has a magic or fantasy twist (owner's rule).** No plain stories. One simple magic
+  rule per story that creates the Part 1 cliffhanger (see `stories/backlog.md`). Fantasy toolkit:
+  `magic` mood (lavender light, floating motes), expressions `enchanted` `spellbound` `poofed`
+  `sneeze`, fx `magic` and `poof`, the red string of fate (`string: { a, b, fray }` beats),
+  cat versions of characters (`body: 'cat'`, a separate cast entry with the same fur colour as the
+  character's hair), the contract close-ups (`contract`, `contractGlow`; names via `ep.contract`),
+  and `hide` / `show` beats for transformations. Visual test: `episodes/_fx-test/`.
 - **Cast:** every story has a new couple. Build characters from a shared
   mix-and-match kit; the style stays fixed.
 - **Consistency within a story (owner's rule):** every part of a story uses the exact same
