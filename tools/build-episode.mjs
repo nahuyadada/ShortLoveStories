@@ -172,8 +172,8 @@ function buildScene(s) {
   #root { position: absolute; inset: 0; }
   #${sid}-panel { position: absolute; left: 0; top: ${PANEL_TOP}px; width: 1080px; height: ${PANEL_H}px; overflow: hidden; background: #E9DCC8; }
   #${sid}-canvas { position: absolute; inset: 0; width: 1080px; height: ${PANEL_H}px; display: block; }
-  #${sid}-panel .sepia { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(255,226,170,0) 45%, rgba(120,72,30,.45) 100%); mix-blend-mode: multiply; }
-  #${sid}-panel .cap { position: absolute; left: 130px; width: 760px; top: ${P(1018)}px; height: 130px; display: flex; align-items: flex-end; justify-content: center; }
+  #${sid}-panel .sepia { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(255,226,170,0) 40%, rgba(110,64,26,.55) 100%), linear-gradient(rgba(222,170,104,.42), rgba(222,170,104,.42)); mix-blend-mode: multiply; }
+  #${sid}-panel .cap { position: absolute; z-index: 8; left: 130px; width: 760px; top: ${P(1018)}px; height: 130px; display: flex; align-items: flex-end; justify-content: center; }
   #${sid}-panel .cap-in { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
   #${sid}-panel .cap .txt { font: 900 40px/1.12 Nunito, sans-serif; color: #fff; -webkit-text-stroke: 9px ${PLUM}; paint-order: stroke fill; text-wrap: balance; }
   #${sid}-panel .cap.narr .txt { font-style: italic; color: #FFF3D6; }
@@ -186,8 +186,8 @@ function buildScene(s) {
   #${sid}-panel .lab-in { font: 900 30px/1 Nunito, sans-serif; color: #fff; background: ${PINK}; border: 4px solid ${PLUM}; border-radius: 12px; padding: 10px 18px; box-shadow: 4px 5px 0 ${PLUM}; }
   #${sid}-panel .stamp { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
   #${sid}-panel .stamp-in { font: 900 58px/1.05 Nunito, sans-serif; color: ${PINK}; border: 8px solid ${PINK}; border-radius: 16px; padding: 14px 26px; background: rgba(255,246,232,.9); text-align: center; max-width: 700px; transform-origin: center; }
-  #${sid}-panel .ov { position: absolute; inset: 0; background: rgba(42,36,51,.42); display: flex; align-items: center; justify-content: center; }
-  #${sid}-panel .ov-in { width: 760px; }
+  #${sid}-panel .ov { position: absolute; inset: 0; background: rgba(42,36,51,.42); display: flex; align-items: flex-start; justify-content: center; padding-top: 22px; z-index: 5; }
+  #${sid}-panel .ov-in { width: 640px; }
   #${sid}-panel .ov-in svg { width: 100%; height: auto; display: block; filter: drop-shadow(8px 10px 0 rgba(42,36,51,.5)); }
   #${sid}-panel .endcard { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,36,51,0) 15%, rgba(42,36,51,.86) 70%); display: flex; align-items: flex-end; justify-content: center; }
   #${sid}-panel .end-in { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-bottom: 70px; width: 760px; text-align: center; }

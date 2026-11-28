@@ -32,7 +32,7 @@ export default {
       id: 'promise', set: 'riverside', mood: 'sepia',
       actors: { kidleo: { x: -0.5, z: 0.6 }, kidmira: { x: 0.5, z: 0.65 } },
       beats: [
-        { hold: 1.2, shot: 'wide', face: { kidleo: 'neutral', kidmira: 'happy' } },
+        { hold: 1.2, shot: 'wide', face: { kidleo: 'neutral', kidmira: 'happy' }, label: '10 years ago' },
         { say: 'narrator', text: 'When I was seven, a girl named Mira put a bottle-cap ring on my finger.', shot: 'two' },
         { say: 'kidmira', text: 'When I turn seventeen, meet me here. Then we get married. Promise?', shot: 'closeR', face: { kidmira: 'hopeful' } },
         { say: 'kidleo', text: 'Promise!', shot: 'closeL', cut: true, face: { kidleo: 'grin' } },

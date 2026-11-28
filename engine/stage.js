@@ -20,7 +20,7 @@
 
   const MOODS = {
     day: { sky: 0xBFE3F5, bg: 0xF3E6D2, hemi: [0xffffff, 0xb9a88e, 0.6], sun: [0xfff4e0, 0.7], window: 0xbfe3f5, tint: 0xffffff },
-    sunset: { sky: 0xF4A97A, bg: 0xF2C8A0, hemi: [0xffd9b0, 0x8f6c5c, 0.58], sun: [0xff9a55, 0.8], window: 0xf7a86a, tint: 0xffe8d4 },
+    sunset: { sky: 0xF4A97A, bg: 0xF1D2B2, hemi: [0xffe2c4, 0x8f7666, 0.6], sun: [0xffa76a, 0.62], window: 0xf7a86a, tint: 0xffe8d4 },
     night: { sky: 0x1E2A4A, bg: 0x2a2f4a, hemi: [0x8a96d6, 0x2a2440, 0.55], sun: [0xb8c4ff, 0.45], window: 0x1e2a4a, tint: 0xb9c3e8 },
     sepia: { sky: 0xF2C48C, bg: 0xF2C48C, hemi: [0xffe2b8, 0x957556, 0.6], sun: [0xffb36b, 0.72], window: 0xf7c08a, tint: 0xfff0dc },
   };
@@ -223,7 +223,7 @@
       return {
         shots: {
           wide: { pos: [0.4, 2.0, 7.2], at: [0, 1.25, -1.0] },
-          bus: (t) => { const x = busX(t); return { pos: [x + 0.2, 1.85, 3.6], at: [x + 0.35, 1.7, -2.0] }; },
+          bus: (t) => { const x = busX(t); return { pos: [x + 0.85, 1.72, 1.15], at: [x + 0.8, 1.62, -2.05] }; },
         },
         busX,
         update(t) { bus.position.x = busX(t); },
@@ -349,7 +349,7 @@
         if (hidden) continue;
         let { x, z, moving } = this.actorPos(a, t);
         let y = 0, scale = 1;
-        if (this.within(a.bus, t) && this.set.busX) { x = this.set.busX(t) + 0.35; z = -2.05; y = 0.55; scale = 0.82; }
+        if (this.within(a.bus, t) && this.set.busX) { x = this.set.busX(t) + 0.8; z = -2.05; y = 0.55; scale = 0.82; }
         a.shadow.visible = y === 0;
         const fk = lastKey(a.faces, t) || { t: -9, expr: 'neutral' };
         const pk = lastKey(a.poses, t) || { pose: 'down' };
