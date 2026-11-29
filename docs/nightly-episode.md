@@ -18,6 +18,7 @@ hand. Never post to TikTok.**
   fit the existing sets.
 
 ## 2. Write it (creative, original)
+Read `docs/playbook.md` first. Write the story as ONE continuous `story` (scenes in order, no length limit), and mark the beats a part should end on with `cliff: true`. The pipeline renders it long and cuts it into 1:01-1:30 parts automatically. Use `punch`, `shake`, `act`, `item`, `move`, `label` and cutaway shots so something changes every 3-5 seconds.
 Before writing, read `episodes/003-glow/script.md` and `episode.mjs`: the owner's gold-standard story. Match its depth, tiny real moments, running gags and show-don't-tell staging (props, acting moves, outfit swaps), and use new places.
 
 ### Storytelling rules (owner's style)

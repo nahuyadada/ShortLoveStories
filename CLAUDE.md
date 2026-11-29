@@ -47,8 +47,14 @@ profile for the next part.
   female `af_bella`, `af_heart`, `af_nova`, `bf_emma` (British), and `af_nicole` only when a
   character specifically needs it. Never use any other voice.
 - **Platforms:** YouTube and TikTok only.
-- **Length and parts (owner's rule):** every part runs **1:00-2:00** (builder enforces 65 s min,
-  warns over 120 s). A story has **as many parts as it needs** (usually 2-4) to play out
+- **Playbook (read before writing): `docs/playbook.md`.** Hooks in the first 3 s, a pattern interrupt every
+  3-5 s, payoff + new question per part, looped endings, readable feelings, and what the animation engine does.
+- **Long-form first, then cut (owner's workflow, newest):** write the whole story as one `story` key in
+  `episode.mjs` with no length limit, mark good cut points with `cliff: true`. `make-episode.sh` renders
+  `out/story.mp4` and `tools/cut_parts.py` cuts it into parts of 1:01-1:30 at beat ends; a leftover under a
+  minute is merged into the last part. (Older specs with `part1`…`partN` still work.)
+- **Length and parts (owner's rule):** every part runs **1:00-1:30** (a merged last part may run longer;
+  older part-by-part specs: builder enforces 65 s min, warns over 120 s). A story has **as many parts as it needs** (usually 2-4) to play out
   properly; spec keys `part1`…`partN`. Short-part padding and over-length warnings are bugs.
 - **Storytelling (owner's style):** "you" narration (the viewer is the hero), deadpan short
   sentences, tiny relatable moments, slow burn (no big confession until the end), and at least

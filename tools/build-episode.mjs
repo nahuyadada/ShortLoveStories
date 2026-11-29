@@ -64,7 +64,7 @@ const scenes = ep[part].map((scene) => {
       const m = vo[id];
       if (!m) throw new Error(`missing voice line ${id}; run tools/voices.py`);
       dur = PRE + m.duration + (b.gap != null ? b.gap : b.say === 'narrator' ? POST_NARRATOR : POST);
-      line = { id, start: start + PRE, dur: m.duration, speaker: b.say, text: b.text, env: m.env, file: m.file };
+      line = { id, start: start + PRE, dur: m.duration, speaker: b.say, text: b.text, env: m.env, vis: m.vis, file: m.file };
     } else dur = b.hold;
     t += dur;
     return { ...b, i, start, dur, line };
@@ -72,7 +72,8 @@ const scenes = ep[part].map((scene) => {
   return { ...scene, beats, duration: r3(t) };
 });
 // Every part must run at least MIN_PART seconds (TikTok Creator Rewards only pays on videos over 1 minute).
-const MIN_PART = 65, MAX_PART = 120; // every part 1:00-2:00 (owner's rule; 65 s keeps it safely over TikTok's 1-minute line)
+const LONG = part === 'story'; // long-form: one continuous video, cut into parts afterwards by tools/cut_parts.py
+const MIN_PART = LONG ? 0 : 65, MAX_PART = LONG ? 1e9 : 120; // every part 1:00-2:00 (owner's rule; 65 s keeps it safely over TikTok's 1-minute line)
 {
   const total = scenes.reduce((n, s) => n + s.duration, 0);
   if (total < MIN_PART) {
@@ -102,7 +103,13 @@ function chunks(text, maxWords = 8) {
 // ---------- per-scene track + HTML ----------
 function buildScene(s) {
   const sid = s.id, end = s.duration;
-  const track = { set: s.set, mood: s.mood, width: 1080, height: PANEL_H, camera: [], actors: {}, props: {}, counter: null };
+  const track = { set: s.set, mood: s.mood, width: 1080, height: PANEL_H, camera: [], actors: {}, props: {}, counter: null, fx: { punch: [], shake: [] } };
+  // camera emphasis: punch: true | amount (fast push-in), shake: true | amplitude. Shocked faces get a small automatic punch.
+  for (const b of s.beats) {
+    if (b.punch) track.fx.punch.push({ t: r3(b.start + (b.punchDelay || 0)), amt: b.punch === true ? 0.14 : b.punch });
+    if (b.shake) track.fx.shake.push({ t: r3(b.start + (b.shakeDelay || 0)), amp: b.shake === true ? 0.06 : b.shake, dur: 0.5 });
+    else if (b.face && Object.values(b.face).some((f) => f === 'shocked') && !b.punch && /^close/.test(b.shot || '')) track.fx.punch.push({ t: r3(b.start), amt: 0.1 });
+  }
   // camera
   let lastShot = null;
   for (const b of s.beats) if (b.shot && (b.shot !== lastShot || b.cut)) { track.camera.push({ t: r3(b.start), shot: b.shot, cut: !!b.cut || lastShot === null }); lastShot = b.shot; }
@@ -121,7 +128,7 @@ function buildScene(s) {
       // props in hands (item: { hana: 'can' }, null to put it away) and acting moves (act: { hana: 'hop' | 'shake' | 'nod' | { kind: 'lunge', dx } })
       if (b.item && b.item[key] !== undefined && b.item[key] !== lastItem) { a.items.push({ t: r3(b.start), item: b.item[key] }); lastItem = b.item[key]; }
       if (b.act && b.act[key]) { const m = typeof b.act[key] === 'string' ? { kind: b.act[key] } : b.act[key]; a.acts.push({ t: r3(b.start + (m.delay || 0)), kind: m.kind, dx: m.dx }); }
-      if (b.line && (b.line.speaker === key || ep.cast[key].as === b.line.speaker)) a.talk.push({ t0: r3(b.line.start), t1: r3(b.line.start + b.line.dur), env: b.line.env });
+      if (b.line && (b.line.speaker === key || ep.cast[key].as === b.line.speaker)) a.talk.push({ t0: r3(b.line.start), t1: r3(b.line.start + b.line.dur), env: b.line.env, vis: b.line.vis });
       if (hiddenFrom !== null && ((b.show && b.show.includes(key)) || b.onBus === key)) { a.hide.push([r3(hiddenFrom), r3(b.start)]); hiddenFrom = null; }
       if (b.hide && b.hide.includes(key) && hiddenFrom === null) hiddenFrom = b.start;
       if (b.onBus === key) a.bus.push([r3(b.start), r3(end + 1)]);
@@ -318,7 +325,7 @@ const frame = `<template>
 </style>
 <div id="root" data-composition-id="frame" data-width="1080" data-height="1920">
   <div id="frame-bg"></div><div id="frame-margin"></div>
-  <div id="frame-part"><div id="frame-pill">PART ${partNo}</div></div>
+  <div id="frame-part"${LONG ? ' style="display:none"' : ''}><div id="frame-pill">PART ${partNo}</div></div>
   <div id="frame-title">${esc(ep.screenTitle || ep.title)}</div>${HOOK ? `\n  <div id="frame-hook">${esc(HOOK)}</div>` : ''}
   <div id="frame-bar1"></div><div id="frame-bar2"></div><div id="frame-shadow"></div>
 </div>
@@ -414,6 +421,6 @@ ${hosts}${audio}${music}${sfx}    </div>
 </html>
 `;
 writeFileSync(join(out, 'index.html'), index);
-writeFileSync(join(out, 'timing.json'), JSON.stringify(scenes.map((s) => ({ id: s.id, at: s.at, duration: s.duration, beats: s.beats.map((b) => ({ start: r3(s.at + b.start), dur: r3(b.dur), say: b.say, text: b.text })) })), null, 1));
+writeFileSync(join(out, 'timing.json'), JSON.stringify(scenes.map((s) => ({ id: s.id, at: s.at, duration: s.duration, beats: s.beats.map((b) => ({ start: r3(s.at + b.start), dur: r3(b.dur), say: b.say, text: b.text, cliff: b.cliff || undefined })) })), null, 1));
 console.log(`built ${out}: ${scenes.length} scenes, ${TOTAL}s`);
 for (const s of scenes) console.log(`  ${s.id.padEnd(10)} @${s.at.toFixed(2).padStart(6)}s  ${s.duration.toFixed(2)}s`);

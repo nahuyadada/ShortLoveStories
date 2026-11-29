@@ -59,7 +59,11 @@
     const base = EXPRESSIONS[name] || EXPRESSIONS.neutral;
     const fc = { ...base, fx: [...(base.fx || [])] };
     if (opts.look != null) fc.look = opts.look;
-    if (opts.talk && !OPEN_MOUTHS.has(fc.mouth)) fc.mouth = fc.mouth === 'frown' || fc.mouth === 'wobble' ? 'talkSmall' : 'talk';
+    // talk: true, or a viseme from the audio: M closed, S small, A open, D wide open, E wide (ee), O round (oo)
+    const V = { S: 'talkSmall', A: 'talk', D: 'open', E: 'wide', O: 'o' };
+    if (opts.talk === 'M') { /* lips together: keep the expression's resting mouth */ }
+    else if (opts.talk && V[opts.talk]) fc.mouth = (fc.mouth === 'frown' || fc.mouth === 'wobble') && opts.talk !== 'O' ? 'talkSmall' : V[opts.talk];
+    else if (opts.talk && !OPEN_MOUTHS.has(fc.mouth)) fc.mouth = fc.mouth === 'frown' || fc.mouth === 'wobble' ? 'talkSmall' : 'talk';
     if (opts.blink && BLINKABLE.has(fc.eyes)) fc.eyes = 'closed';
     fc.pose = opts.pose || 'down';
     fc.item = opts.item || null;
@@ -110,6 +114,7 @@
       }
       case 'open': return `<path d="M${f(x - 7 * k)} ${f(y - 2 * k)}H${f(x + 7 * k)}Q${f(x + 6 * k)} ${f(y + 8 * k)} ${x} ${f(y + 8 * k)}Q${f(x - 6 * k)} ${f(y + 8 * k)} ${f(x - 7 * k)} ${f(y - 2 * k)}Z" fill="${MOUTH_IN}" ${sw}/><ellipse cx="${x}" cy="${f(y + 5 * k)}" rx="${f(3.6 * k)}" ry="${f(2 * k)}" fill="${TONGUE}"/>`;
       case 'talk': return `<ellipse cx="${x}" cy="${f(y + 2 * k)}" rx="${f(4.6 * k)}" ry="${f(4 * k)}" fill="${MOUTH_IN}" ${sw}/><ellipse cx="${x}" cy="${f(y + 3.8 * k)}" rx="${f(2.6 * k)}" ry="${f(1.4 * k)}" fill="${TONGUE}"/>`;
+      case 'wide': return `<path d="M${f(x - 7.5 * k)} ${f(y)}Q${x} ${f(y - 1.5 * k)} ${f(x + 7.5 * k)} ${f(y)}Q${x} ${f(y + 6.5 * k)} ${f(x - 7.5 * k)} ${f(y)}Z" fill="${MOUTH_IN}" ${sw}/><path d="M${f(x - 6 * k)} ${f(y + 0.6 * k)}Q${x} ${f(y + 2.2 * k)} ${f(x + 6 * k)} ${f(y + 0.6 * k)}" stroke="#fff" stroke-width="${f(2 * k)}" fill="none" stroke-linecap="round"/>`;
       case 'talkSmall': return `<ellipse cx="${x}" cy="${f(y + 2 * k)}" rx="${f(3.4 * k)}" ry="${f(2.8 * k)}" fill="${MOUTH_IN}" ${sw}/>`;
       case 'o': return `<ellipse cx="${x}" cy="${f(y + 3 * k)}" rx="${f(4 * k)}" ry="${f(5.6 * k)}" fill="${MOUTH_IN}" ${sw}/>`;
       case 'wobble': return `<path d="M${f(x - 7 * k)} ${f(y + 1 * k)}q${f(1.75 * k)} ${f(-3 * k)} ${f(3.5 * k)} 0t${f(3.5 * k)} 0t${f(3.5 * k)} 0t${f(3.5 * k)} 0" fill="none" ${sw}/>`;
@@ -184,8 +189,8 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" width="400" height="560">${defs}${s}</svg>`;
   }
 
-  function svg(kit, fc) {
-    if (kit.body === 'cat') return catSvg(kit, fc);
+  function svg(kit, fc, layer) {
+    if (kit.body === 'cat') return layer && layer !== 'body' ? EMPTY : catSvg(kit, fc);
     const B = BODIES[kit.body] || BODIES.tall, R = B.R, x = 100, gy = 274;
     const skin = kit.skin || SKIN;
     const sw = `stroke="${LINE}" stroke-width="${LW}" stroke-linejoin="round"`;
@@ -199,6 +204,7 @@
     let s = '';
     // back hair (behind the body)
     if (kit.hair === 'long') s += `<path d="M${X(-1.04)} ${Y(-0.2)}Q${X(-1.26)} ${Y(1.05)} ${X(-0.98)} ${Y(1.62)}Q${X(-0.66)} ${Y(1.74)} ${X(-0.5)} ${Y(1.4)}H${X(0.5)}Q${X(0.66)} ${Y(1.74)} ${X(0.98)} ${Y(1.62)}Q${X(1.26)} ${Y(1.05)} ${X(1.04)} ${Y(-0.2)}Z" fill="${kit.hairColor}" ${sw}/>`;
+    const cutBack = s.length;
     // legs + shoes
     const legFill = kit.skirt ? skin : (kit.pants || '#3A3F46');
     if (kit.sit) {
@@ -256,6 +262,7 @@
       const hy = pose === 'hold' ? top + 4 + armLen * Math.cos((38 * Math.PI) / 180) : top + 0.9 * R;
       s += `<g transform="translate(${x} ${f(hy - 0.05 * R)}) scale(${f(R / 34)})">${ITEMS[fc.item]}</g>`;
     }
+    const cutHead = s.length;
     // head
     s += `<path d="${hp}" fill="${skin}"/><path d="${hp}" fill="url(#g${id})"/>`;
     s += `<g clip-path="url(#c${id})">${hair(kit, x, cy, R, X, Y, sw)}`;
@@ -279,8 +286,17 @@
     if (TARGET) s += TARGET.map(([d, tx, ty]) => coverArm(d, tx, ty)).join('');
     s += fx((fc.fx || []).filter((e) => e !== 'gloom' && e !== 'tears'), x, cy, R);
     const defs = `<defs><clipPath id="c${id}"><path d="${hp}"/></clipPath><radialGradient id="g${id}" cx=".42" cy=".38" r=".7"><stop offset=".55" stop-color="#E9A6A6" stop-opacity="0"/><stop offset="1" stop-color="#D98C8C" stop-opacity=".38"/></radialGradient></defs>`;
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" width="400" height="560">${defs}${s}</svg>`;
+    const part = layer === 'back' ? s.slice(0, cutBack) : layer === 'body' ? s.slice(cutBack, cutHead) : layer === 'head' ? s.slice(cutHead) : s;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" width="400" height="560">${defs}${part}</svg>`;
   }
 
-  G.Rig = { svg, face, EXPRESSIONS, BODIES, LINE };
+  const EMPTY = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" width="400" height="560"></svg>';
+  // where the head pivots (base of the head), in the 200 x 280 card space
+  function neckY(kit) {
+    if (kit.body === 'cat') return 220;
+    const B = BODIES[kit.body] || BODIES.tall, R = B.R, gy = 274;
+    const legTop = kit.sit ? gy - 0.5 * R : gy - B.lh * R, top = legTop - B.th * R;
+    return top - B.neck * R * 0.5;
+  }
+  G.Rig = { svg, face, neckY, EXPRESSIONS, BODIES, LINE };
 })(typeof window !== 'undefined' ? window : globalThis);

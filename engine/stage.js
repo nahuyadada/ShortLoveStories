@@ -31,6 +31,8 @@
 
   // ---------- small helpers ----------
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  // moves settle with a little overshoot (reads as weight, not a slide)
+  const easeMove = (u) => { const c1 = 0.9, c2 = c1 * 1.525; return u < 0.5 ? (Math.pow(2 * u, 2) * ((c2 + 1) * 2 * u - c2)) / 2 : (Math.pow(2 * u - 2, 2) * ((c2 + 1) * (u * 2 - 2) + c2) + 2) / 2; };
   const ease = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
   const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const lastKey = (keys, t) => { let k = null; for (const e of keys || []) if (e.t <= t) k = e; return k; };
@@ -516,11 +518,20 @@
       this.actors = {};
       for (const [key, a] of Object.entries(track.actors || {})) {
         const g = new THREE.Group();
-        const cv = document.createElement('canvas'); cv.width = 400; cv.height = 560;
-        const tex = new THREE.CanvasTexture(cv);
-        tex.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
-        const card = new THREE.Mesh(new THREE.PlaneGeometry(CARD_W, CARD_H), new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.04 }));
-        card.material.color.setHex(M.tint);
+        // puppet: three layers drawn by the rig (back hair, body, head). The head and back hair hang
+        // from a neck pivot so the head can tilt, nod and react on its own.
+        const mkLayer = () => {
+          const cv = document.createElement('canvas'); cv.width = 400; cv.height = 560;
+          const tex = new THREE.CanvasTexture(cv); tex.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
+          const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.04 }); mat.color.setHex(M.tint);
+          return { cv, ctx: cv.getContext('2d'), tex, mat, mesh: new THREE.Mesh(new THREE.PlaneGeometry(CARD_W, CARD_H), mat), shown: null };
+        };
+        const layers = { back: mkLayer(), body: mkLayer(), head: mkLayer() };
+        const card = new THREE.Group();
+        const neckLocal = (0.5 - Rig.neckY(a.kit || {}) / 280) * CARD_H;
+        const pivot = new THREE.Group(); pivot.position.y = neckLocal; pivot.userData.y0 = neckLocal;
+        layers.back.mesh.position.set(0, -neckLocal, -0.008); layers.head.mesh.position.set(0, -neckLocal, 0.008);
+        pivot.add(layers.back.mesh, layers.head.mesh); card.add(layers.body.mesh, pivot);
         const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.34, 32), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.2, depthWrite: false }));
         shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.012; shadow.scale.set(1, 0.55, 1);
         g.add(card, shadow); world.add(g);
@@ -540,11 +551,11 @@
           const halo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ ...add, map: radialTex([[0, 'rgba(255,214,170,.9)'], [0.3, 'rgba(255,170,140,.45)'], [1, 'rgba(255,140,150,0)']]) }));
           cheeks.position.set(0, cheekY, 0.012); halo.position.set(0, cheekY, 0.01);
           cheeks.renderOrder = halo.renderOrder = 5;
-          card.add(halo, cheeks);
+          layers.head.mesh.add(halo, cheeks);
           const light = new THREE.PointLight(0xffb27a, 0, 4.5, 2); world.add(light);
           glow = { cheeks, halo, light };
         }
-        this.actors[key] = { ...a, g, card, shadow, cv, ctx: cv.getContext('2d'), tex, shown: null, seed: Object.keys(this.actors).length + 1, timerObj: timer, glowObj: glow };
+        this.actors[key] = { ...a, g, card, pivot, layers, shadow, seed: Object.keys(this.actors).length + 1, timerObj: timer, glowObj: glow };
       }
       this.images = new Map();
       // magic hour: glowing motes drifting upward (positions are a pure function of t)
@@ -573,7 +584,13 @@
       const pieces = gap > 0 ? [pts.slice(0, Math.floor(60 * (0.5 - gap)) + 1), pts.slice(Math.ceil(60 * (0.5 + gap)))] : [pts];
       for (const seg of pieces) if (seg.length > 2) this.stringGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(seg), 40, 0.022 * (1 - fray * 0.4), 8), this.stringMat));
     }
-    stateKey(expr, pose, talk, blink, item) { return `${expr}|${pose}|${item || ''}|${talk ? 1 : 0}|${blink ? 1 : 0}`; }
+    // head art only depends on pose for poses whose hands reach the face
+    headPose(pose) { return ['cover', 'eyes', 'chin', 'reach', 'reachR'].includes(pose) ? pose : 'down'; }
+    layerKey(layer, expr, pose, talk, blink, item) {
+      if (layer === 'back') return 'back';
+      if (layer === 'body') return `body|${pose}|${item || ''}`;
+      return `head|${expr}|${this.headPose(pose)}|${talk || 0}|${blink ? 1 : 0}`;
+    }
     async loadCards() {
       const jobs = [];
       for (const [key, a] of Object.entries(this.actors)) {
@@ -585,9 +602,15 @@
           combos.set(`${e}|${p}|${it || ''}`, [e, p, it]);
           combos.set(`${e}|down|`, [e, 'down', null]);
         }
-        for (const [e, p, it] of combos.values()) for (const talk of [0, 1]) for (const blink of [0, 1]) {
-          const sk = key + ':' + this.stateKey(e, p, talk, blink, it);
-          const svg = Rig.svg(a.kit, Rig.face(e, { talk: !!talk, blink: !!blink, pose: p, item: it }));
+        const want = new Map();
+        for (const [e, p, it] of combos.values()) {
+          want.set(this.layerKey('back'), [e, p, it, 0, 0, 'back']);
+          want.set(this.layerKey('body', e, p, 0, 0, it), [e, p, it, 0, 0, 'body']);
+          for (const talk of [0, 'M', 'S', 'A', 'D', 'E', 'O']) for (const blink of [0, 1]) want.set(this.layerKey('head', e, p, talk, blink, it), [e, p, it, talk, blink, 'head']);
+        }
+        for (const [lk, [e, p, it, talk, blink, layer]] of want) {
+          const sk = key + ':' + lk;
+          const svg = Rig.svg(a.kit, Rig.face(e, { talk: talk || false, blink: !!blink, pose: p, item: it }), layer);
           jobs.push(new Promise((res, rej) => {
             const img = new Image();
             img.onload = () => { this.images.set(sk, img); res(); };
@@ -605,7 +628,7 @@
         if (t < k.t) break;
         const u = k.dur ? clamp((t - k.t) / k.dur) : 1;
         if (u > 0 && u < 1) moving = 1;
-        const e = ease(u); x = x + (k.x - x) * e; z = z + (k.z - z) * e;
+        const e = easeMove(u); x = x + (k.x - x) * e; z = z + (k.z - z) * e;
       }
       return { x, z, moving };
     }
@@ -644,6 +667,15 @@
       }
       const held = t - keys[i].t;
       pos.lerp(at, 0.05 * clamp(held / 5));                       // slow push-in while a shot holds
+      // punch-in (fast push on an emphasis beat) and camera shake (shocks, thunder, slams)
+      const fx = tr.fx || {};
+      const pk2 = lastKey(fx.punch, t);
+      if (pk2 && pk2.t >= keys[i].t - 0.001) pos.lerp(at, (pk2.amt || 0.12) * ease(clamp((t - pk2.t) / 0.14)));
+      for (const sh of fx.shake || []) {
+        const u = t - sh.t; if (u < 0 || u > (sh.dur || 0.5)) continue;
+        const amp = (sh.amp || 0.05) * (1 - u / (sh.dur || 0.5));
+        pos.x += amp * Math.sin(u * 47 + 1.3); pos.y += amp * 0.7 * Math.sin(u * 61); at.x += amp * 0.4 * Math.sin(u * 53);
+      }
       pos.x += Math.sin(t * 0.45) * 0.04; pos.y += Math.sin(t * 0.31 + 1) * 0.02;
       this.camera.position.copy(pos); this.camera.lookAt(at);
       // power / candles / lightning (props.power [{t,on}], props.candles [{t,n}], props.flash [{t}])
@@ -669,6 +701,7 @@
         pts.geometry.attributes.position.needsUpdate = true;
       }
       // actors
+      const speakers = Object.entries(this.actors).filter(([, a]) => !this.within(a.hide, t) && (a.talk || []).some((s) => t >= s.t0 && t < s.t1)).map(([k]) => k);
       for (const [key, a] of Object.entries(this.actors)) {
         const hidden = this.within(a.hide, t);
         a.g.visible = !hidden;
@@ -681,18 +714,22 @@
         const pk = lastKey(a.poses, t) || { pose: 'down' };
         const next = (a.faces || []).find((k) => k.t > t);
         // talking: mouth open when the voice envelope is loud
-        let talk = false;
-        for (const s of a.talk || []) if (t >= s.t0 && t < s.t1) { const e = s.env[Math.floor((t - s.t0) * 15)] || 0; talk = e > 0.32; }
+        let talk = 0, env = 0;
+        for (const s of a.talk || []) if (t >= s.t0 && t < s.t1) {
+          const f = Math.floor((t - s.t0) * 15); env = s.env[f] || 0;
+          talk = s.vis ? s.vis[f] || 'M' : env > 0.55 ? 'D' : env > 0.32 ? 'A' : env > 0.14 ? 'S' : 'M';
+        }
         // blinking: seeded schedule, ~every 3-4.5 s, 0.13 s long
         const per = 3.7, ph = hash(a.seed) * per, n = Math.floor((t + ph) / per);
         const bStart = n * per - ph + hash(a.seed * 31 + n) * 1.4;
         const blink = t - bStart >= 0 && t - bStart < 0.13;
         const ik = lastKey(a.items, t) || { item: null };
-        const sk = key + ':' + this.stateKey(fk.expr, pk.pose, talk, blink, ik.item);
-        if (a.shown !== sk) {
-          const img = this.images.get(sk) || this.images.get(key + ':' + this.stateKey(fk.expr, 'down', talk, blink, null));
-          if (img) { a.ctx.clearRect(0, 0, 400, 560); a.ctx.drawImage(img, 0, 0, 400, 560); a.tex.needsUpdate = true; }
-          a.shown = sk;
+        for (const layer of ['back', 'body', 'head']) {
+          const Ly = a.layers[layer], sk = key + ':' + this.layerKey(layer, fk.expr, pk.pose, talk, blink, ik.item);
+          if (Ly.shown === sk) continue;
+          const img = this.images.get(sk) || this.images.get(key + ':' + this.layerKey(layer, fk.expr, 'down', 0, blink, null));
+          if (img) { Ly.ctx.clearRect(0, 0, 400, 560); Ly.ctx.drawImage(img, 0, 0, 400, 560); Ly.tex.needsUpdate = true; }
+          Ly.shown = sk;
         }
         // acting: anticipation before a face change, stretch-and-settle after it
         let sy = 1 + 0.008 * Math.sin((t / 3.4) * Math.PI * 2 + a.seed);
@@ -710,13 +747,33 @@
         }
         if (this.lighting && (P.power || P.flash)) {
           const Lg = this.lighting, tc = new THREE.Color(M.tint), w = Lg.warm || [1, 1, 1];
-          a.card.material.color.setRGB(tc.r * w[0], tc.g * w[1], tc.b * w[2]);
+          for (const Ly of Object.values(a.layers)) Ly.mat.color.setRGB(tc.r * w[0], tc.g * w[1], tc.b * w[2]);
         }
         a.g.position.set(x, y, z);
         a.card.scale.set(sx * scale, sy * scale, 1);
         a.card.position.y = (CARD_H / 2) * sy * scale;
         a.card.rotation.y = Math.atan2(this.camera.position.x - x, this.camera.position.z - z);
-        a.card.rotation.z = pk.pose === 'wave' ? Math.sin(t * 13) * 0.035 : 0;
+        // body: lean into a walk, lean back just before it starts (anticipation), settle after (follow-through)
+        let lean = pk.pose === 'wave' ? Math.sin(t * 13) * 0.035 : 0;
+        for (const k of a.pos) if (k.dur) {
+          const dir = Math.sign(k.x - (this.actorPos(a, k.t - 0.001).x)) || 0, u = (t - k.t) / k.dur;
+          if (t >= k.t - 0.2 && t < k.t) lean += dir * 0.05 * Math.sin(((t - (k.t - 0.2)) / 0.2) * Math.PI);
+          else if (u >= 0 && u < 1) lean -= dir * 0.06 * Math.sin(u * Math.PI);
+          else if (u >= 1 && u < 1 + 0.5 / k.dur) { const v = (t - k.t - k.dur) / 0.5; lean += dir * 0.04 * Math.exp(-v * 4) * Math.sin(v * 9); }
+        }
+        a.card.rotation.z = lean;
+        // head: idle sway, talking bob driven by the voice, tilt toward whoever is speaking, jolt on big reactions
+        let hz = 0.018 * Math.sin(t * 0.8 + a.seed * 2.1) + 0.008 * Math.sin(t * 1.9 + a.seed);
+        let hy = 0;
+        if (talk) { hz += 0.035 * env * Math.sin(t * 6.1 + a.seed); hy -= 0.012 * env; }
+        else if (speakers.length && !speakers.includes(key)) {
+          const sx = speakers.map((k) => this.actorPos(this.actors[k], t).x).reduce((p, q) => p + q, 0) / speakers.length;
+          hz += (sx < x ? 1 : -1) * 0.045;
+          hy -= 0.006 * Math.max(0, Math.sin(t * 2.4 + a.seed));
+        }
+        if (since >= 0 && since < 0.6 && ['shocked', 'stunned', 'excited', 'spellbound', 'poofed'].includes(fk.expr)) { hy += 0.035 * Math.exp(-since * 7); hz += 0.05 * Math.exp(-since * 6) * Math.sin(since * 22); }
+        for (const m of a.acts || []) { const u = t - m.t; if (m.kind === 'hop' && u > 0.1 && u < 0.7) hz += 0.05 * Math.exp(-(u - 0.1) * 6) * Math.sin((u - 0.1) * 16); }
+        a.pivot.rotation.z = hz; a.pivot.position.y = a.pivot.userData.y0 + hy;
         if (a.glowObj) {
           const v = glowValue(a.glow, t), G2 = a.glowObj, flick = 1 + 0.06 * Math.sin(t * 9 + a.seed);
           G2.cheeks.visible = G2.halo.visible = v > 0.01;

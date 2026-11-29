@@ -14,10 +14,12 @@ EP="${1:?usage: scripts/make-episode.sh episodes/<id>}"
 SPEC="$EP/episode.mjs"
 VOX_PY="${VOX_PY:-/opt/slsvx/bin/python}"
 KOKORO_DIR="${KOKORO_DIR:-/opt/kokoro}"
-HF="node .claude/skills/hyperframes/scripts/plugin-cli.mjs"
+HF="node $(pwd)/.claude/skills/hyperframes/scripts/plugin-cli.mjs"
 export HF_HUB_DISABLE_XET=1
 VO="$EP/build/vo"
 PARTS=$(node -e "import('./$SPEC').then(m => console.log(Object.keys(m.default).filter(k => /^part[0-9]+$/.test(k)).sort((a, b) => a.slice(4) - b.slice(4)).join(' ')))")
+# long-form workflow: a spec with `story` renders one continuous video, then tools/cut_parts.py cuts it into parts
+if node -e "import('./$SPEC').then(m => process.exit('story' in m.default ? 0 : 1))"; then PARTS=story; fi
 echo "parts: $PARTS"
 mkdir -p "$VO" "$EP/out"
 log() { printf '\n== %s\n' "$*"; }
@@ -47,11 +49,14 @@ for round in 1 2 3; do
   echo "$out" | grep -E "BAD|NEEDS" || true
   bad=$(echo "$out" | sed -n 's/^NEEDS REDO: //p')
   if [ -z "$bad" ] || [ "$bad" = "none" ]; then echo "all lines match the script"; break; fi
-  if [ "$round" = 3 ]; then echo "STILL BAD after retries: $bad (rewrite those lines more simply)"; exit 2; fi
+  if [ "$round" = 3 ]; then echo "STILL FLAGGED after retries: $bad (often homophones like Mei/May; listen, and rewrite only if really wrong)"; break; fi
   for part in $PARTS; do
     VOICE_SEED_BASE=$((round * 100)) "$VOX_PY" -I tools/voices.py "$EP/build/lines-$part.json" "$KOKORO_DIR" "$VO" "$bad" 2>&1 | grep -E "try|Error" | grep -v "it/s" || true
   done
 done
+
+log "lip sync (mouth shapes from the audio)"
+"$VOX_PY" -I tools/visemes.py "$VO"
 
 for part in $PARTS; do
   log "build $part"
@@ -61,5 +66,10 @@ for part in $PARTS; do
   cp "$EP/build/$part/credits.txt" "$EP/out/$part-credits.txt"
   ( cd "$EP/build/$part" && $HF audio "$(pwd)/../../out/$part.mp4" --json 2>/dev/null | python3 -I -c "import json,sys; l=json.load(sys.stdin)['items'][0]['loudness']; d=json.load(open('timing.json')); print('duration %.1fs  loudness %s LUFS  true peak %s dBTP  clipping %s' % (sum(s['duration'] for s in d), l['lufsIntegrated'], l['truePeakDb'], l['clipping']['count']))" )
 done
+if [ "$PARTS" = story ]; then
+  log "cut the long video into parts (1:01-1:30, leftovers merged)"
+  python3 -I tools/cut_parts.py "$EP"
+  for f in "$EP"/out/part*.mp4; do n=$(basename "$f" .mp4); cp "$EP/out/story-credits.txt" "$EP/out/$n-credits.txt"; done
+fi
 log "done: $EP/out"
 ls -la "$EP/out"

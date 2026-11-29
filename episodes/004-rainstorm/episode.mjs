@@ -15,6 +15,7 @@ export default {
   hooks: {
     part1: "POV: the power goes out and you're stuck in the dark with the friend you've been trying not to kiss all night",
     part2: 'The rain got louder, and we stopped pretending',
+    get story() { return this.part1; },
   },
   captions: 'minimal',
   // real rain: loud over the opening, then nearly silent once they talk (owner's note)
@@ -28,8 +29,11 @@ export default {
     himblanket: { name: 'Him (under the blanket)', as: 'him', kit: { ...HIM, blanket: BLANKET } },
   },
   speakers: { narrator: 'Her', her: 'Her', him: 'Him' },
+  // long-form version (one continuous video; tools/cut_parts.py cuts it into Shorts)
+  get story() { const plain = (sc) => ({ ...sc, beats: sc.beats.map(({ black, endCard, ...b }) => (black ? { ...b, hold: 1.0 } : b)) }); return [...this.part1.map(plain), ...this.part2]; },
   music: {
     part1: [{ file: 'Meditation_Impromptu_01.mp3', from: 'dark', to: 'candle', volume: 0.5, fadeIn: 1.5, fadeOut: 0.1, cutAtBlack: true }],
+    get story() { return [{ ...this.part1[0], cutAtBlack: false, to: 'candle' }, ...this.part2.map((m) => ({ ...m, cutAtBlack: false }))]; },
     part2: [
       { file: 'Long_Note_Two.mp3', from: 'cold', to: 'cold', volume: 0.55, fadeIn: 1.5, fadeOut: 1.2 },
       { file: 'Gymnopedie_No_1.mp3', from: 'kiss', to: 'kiss', volume: 0.5, fadeIn: 1.2, fadeOut: 0.12, mediaStart: 3, lead: 0.6 },
@@ -77,7 +81,7 @@ export default {
         { say: 'her', text: "Because I didn't want to be alone.", shot: 'close:her', face: { her: 'lookaway' }, pose: { her: 'down' } },
         { say: 'him', text: 'Mhm. Sure.', shot: 'close:him', cut: true, face: { him: 'smug' }, sfx: { name: 'thunder', delay: 0.5, volume: 0.3 } },
         { hold: 2.4, shot: 'two', overlay: 'handsTouch', sfx: { name: 'card', delay: 0.3, volume: 0.5 }, label: 'BOTH REACH FOR THE DECK' },
-        { say: 'narrator', text: "Don't pull away. Please don't pull away.", shot: 'close:her', cut: true, face: { her: 'smitten' } },
+        { say: 'narrator', cliff: true, text: "Don't pull away. Please don't pull away.", shot: 'close:her', cut: true, face: { her: 'smitten' } },
         { hold: 1.4, shot: 'close:him', cut: true, face: { him: 'stunned' } },
         { hold: 1.8, shot: 'close:him', black: true, endCard: { line: 'Who breaks first?', next: 'PART 2 →' } },
       ],
