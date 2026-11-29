@@ -1,6 +1,6 @@
 // Visual test: reference style (owner's TikTok reference) with jointed 2D characters in the 3D hallway.
 // "You" narration in short present-tense sentences; vocal effects are narrated, never played;
-// one-word pop captions; a new camera angle every 2-3 s; striped frame. Not a story.
+// the pink paper frame and the usual subtitles (owner's pick); a new camera angle every 2-3 s. Not a story.
 const MIKA = { rig: 2, hair: 'long', hairColor: '#3B2A22', top: '#F2A7B5', bottom: '#4A5678', clip: '#F2C14E' };
 const DAI = { rig: 2, hair: 'messy', hairColor: '#2C2230', top: '#5B7DB1', bottom: '#3E4A5E' };
 const N = 'narrator';
@@ -8,8 +8,6 @@ export default {
   id: '_rig2-test',
   title: 'Thin Walls · style test',
   screenTitle: 'What If Your Crush Lived Next Door?',
-  captions: 'pop',
-  frame: 'stripes',
   voices: { narrator: { kokoro: 'am_liam' }, mika: { kokoro: 'af_nova' }, dai: { kokoro: 'am_fenrir' } },
   cast: { mika: { name: 'Mika', kit: MIKA }, dai: { name: 'Daichi', kit: DAI } },
   speakers: { narrator: 'Narrator', mika: 'Mika', dai: 'Daichi' },
