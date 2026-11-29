@@ -51,7 +51,8 @@ drops = np.zeros(n)
 for i in rng.integers(0, n - 2000, 9000):
     L = int(SR * rng.uniform(0.004, 0.012)); drops[i:i + L] += rng.standard_normal(L) * np.exp(-np.arange(L) / (L / 4)) * rng.uniform(0.1, 0.5)
 drops = lpf(hpf(drops, 900), 4200)
-save("rain", wash + drops * 0.5, 0.6)
+# (rain.m4a is now a real recording, see sfx/CREDITS.md; this synthetic version is kept as rain_synth)
+save("rain_synth", wash + drops * 0.5, 0.6)
 
 # distant muffled thunder: low rumble with a slow tail
 n = SR * 7

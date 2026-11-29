@@ -364,10 +364,13 @@ for (const s of scenes) for (const b of s.beats) for (const e of [].concat(b.sfx
   if (d > 0.05) sfx += `    <audio id="sfx-${sfxN}" class="clip" src="assets/sfx/${c.name}.m4a" data-start="${t0}" data-duration="${d}" data-track-index="${20 + sfxN}" data-volume="${c.volume || 0.8}"></audio>\n`;
   sfxN++;
 }
+// ambience: { file, volume (loud intro), duck (level once people talk; 0 = silent), credit }
 if (ep.ambience) {
-  const src = join(ROOT, 'sfx', ep.ambience.file + '.m4a'); copyFileSync(src, join(out, 'assets/sfx', ep.ambience.file + '.m4a'));
-  const fo = blackAbs !== null ? r3(Math.max(0.4, TOTAL - blackAbs)) : 1.5;
-  sfx += `    <audio id="amb" class="clip" src="assets/sfx/${ep.ambience.file}.m4a" data-start="0" data-duration="${r3(Math.min(TOTAL, probe(src)))}" data-track-index="9" data-volume="${ep.ambience.volume || 0.5}" data-fade-in="0.3" data-fade-out="${fo}"></audio>\n`;
+  const A = ep.ambience, src = join(ROOT, 'sfx', A.file + '.m4a'); copyFileSync(src, join(out, 'assets/sfx', A.file + '.m4a'));
+  const len = probe(src), firstLine = (() => { for (const s of scenes) for (const b of s.beats) if (b.line) return r3(s.at + b.line.start); return TOTAL; })();
+  const duckAt = Math.min(firstLine, TOTAL), endAt = blackAbs !== null ? blackAbs + 0.6 : TOTAL;
+  sfx += `    <audio id="amb" class="clip" src="assets/sfx/${A.file}.m4a" data-start="0" data-duration="${r3(Math.min(duckAt + 0.6, len))}" data-track-index="9" data-volume="${A.volume || 0.5}" data-fade-in="0.2" data-fade-out="1.0"></audio>\n`;
+  if (A.duck > 0 && endAt > duckAt + 1) sfx += `    <audio id="amb2" class="clip" src="assets/sfx/${A.file}.m4a" data-start="${r3(duckAt)}" data-duration="${r3(Math.min(endAt - duckAt, len - duckAt))}" data-media-start="${r3(duckAt)}" data-track-index="8" data-volume="${A.duck}" data-fade-in="1.0" data-fade-out="${r3(Math.min(1.0, endAt - duckAt - 0.5))}"></audio>\n`;
 }
 // background music: loudness-matched copies, placed over scene ranges
 let music = '';
@@ -384,6 +387,7 @@ const creditsDb = JSON.parse(readFileSync(join(ROOT, 'music/kevin-macleod/CREDIT
   music += `    <audio id="bgm-${k}" class="clip" src="assets/music/${m.file.replace(/\.mp3$/, '.m4a')}" data-start="${start}" data-duration="${r3(Math.min(endT, TOTAL) - start)}" data-media-start="${m.mediaStart || 0}" data-track-index="${k % 2 ? 6 : 4}" data-volume="${m.volume}" data-fade-in="${m.fadeIn}" data-fade-out="${m.fadeOut}"></audio>\n`;
   if (creditsDb[m.file]) credits.push(creditsDb[m.file].credit);
 });
+if (ep.ambience && ep.ambience.credit) credits.push(ep.ambience.credit);
 writeFileSync(join(out, 'credits.txt'), credits.join('\n') + '\n');
 
 const index = `<!doctype html>

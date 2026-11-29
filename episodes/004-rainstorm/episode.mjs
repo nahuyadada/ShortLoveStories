@@ -21,7 +21,8 @@ export default {
     part4: 'Finale: the worst possible timing',
   },
   captions: 'minimal',
-  ambience: { file: 'rain', volume: 0.45 },
+  // real rain: loud over the opening, then nearly silent once they talk (owner's note)
+  ambience: { file: 'rain', volume: 0.9, duck: 0.06, credit: '"Rain Ambience" by alex36917 (freesound.org/s/524605) · Licensed under Creative Commons: By Attribution 4.0 · http://creativecommons.org/licenses/by/4.0/' },
   voices: { her: { kokoro: 'af_nova' }, him: { kokoro: 'am_adam' } },
   cast: {
     her: { name: 'Her', kit: HER },
@@ -32,12 +33,12 @@ export default {
   },
   speakers: { her: 'Her', him: 'Him' },
   music: {
-    part1: [{ file: 'Meditation_Impromptu_01.mp3', from: 'candle', to: 'candle', volume: 0.3, fadeIn: 2.5, fadeOut: 0.1, cutAtBlack: true }],
-    part2: [{ file: 'Bittersweet.mp3', from: 'bluff', to: 'bluff', delay: 7, volume: 0.3, fadeIn: 2.5, fadeOut: 0.1, cutAtBlack: true }],
-    part3: [{ file: 'Long_Note_Two.mp3', from: 'cold', to: 'cold', delay: 9, volume: 0.36, fadeIn: 3.0, fadeOut: 0.1, cutAtBlack: true }],
+    part1: [{ file: 'Meditation_Impromptu_01.mp3', from: 'dark', to: 'candle', volume: 0.5, fadeIn: 1.5, fadeOut: 0.1, cutAtBlack: true }],
+    part2: [{ file: 'Bittersweet.mp3', from: 'bluff', to: 'bluff', volume: 0.5, fadeIn: 1.5, fadeOut: 0.1, cutAtBlack: true }],
+    part3: [{ file: 'Long_Note_Two.mp3', from: 'cold', to: 'cold', volume: 0.55, fadeIn: 1.5, fadeOut: 0.1, cutAtBlack: true }],
     part4: [
-      { file: 'Gymnopedie_No_1.mp3', from: 'kiss', to: 'kiss', volume: 0.34, fadeIn: 2.0, fadeOut: 0.12, mediaStart: 3 },
-      { file: 'Gymnopedie_No_1.mp3', from: 'back', to: 'back', volume: 0.34, fadeIn: 0.8, fadeOut: 1.0, mediaStart: 60, lead: 0.3 },
+      { file: 'Gymnopedie_No_1.mp3', from: 'kiss', to: 'kiss', volume: 0.5, fadeIn: 1.5, fadeOut: 0.12, mediaStart: 3 },
+      { file: 'Gymnopedie_No_1.mp3', from: 'back', to: 'back', volume: 0.5, fadeIn: 0.8, fadeOut: 1.0, mediaStart: 60, lead: 0.3 },
     ],
   },
 
@@ -48,7 +49,7 @@ export default {
       actors: { her: her(-0.45), him: him(0.45) },
       beats: [
         { hold: 3.4, shot: 'wide', face: { her: 'soft', him: 'happy' }, pose: { her: 'hold' }, item: { her: 'cards' }, sfx: { name: 'cards', delay: 0.6, volume: 0.6 } },
-        { hold: 1.6, shot: 'wide', power: false, flash: 0, sfx: [{ name: 'thundercrack', volume: 0.9 }, { name: 'click', volume: 0.7 }], face: { her: 'stunned', him: 'stunned' } },
+        { hold: 1.6, shot: 'wide', power: false, flash: 0, sfx: [{ name: 'thundercrack', volume: 0.55 }, { name: 'click', volume: 0.7 }], face: { her: 'stunned', him: 'stunned' } },
         { say: 'her', text: "Well. That's great timing.", shot: 'wide', face: { her: 'laugh' }, gap: 0.9 },
         { say: 'him', text: "You okay? Don't trip.", shot: 'two', face: { him: 'soft' }, gap: 0.6 },
         { say: 'her', text: 'I know my own living room. Hold on.', shot: 'two', face: { her: 'smug' }, pose: { her: 'down' }, item: { her: null }, sfx: { name: 'steps', delay: 1.4, volume: 0.6 }, gap: 1.2 },
@@ -86,7 +87,7 @@ export default {
       id: 'bluff', set: 'livingroom', mood: 'lamp', props: { power: false, candles: 2 },
       actors: { her: her(-0.45), him: him(0.4, 0.4) },
       beats: [
-        WINDOW(2.6, { sfx: { name: 'thunder', delay: 0.4, volume: 0.5 }, flash: 0.3 }),
+        WINDOW(2.6, { sfx: { name: 'thunder', delay: 0.4, volume: 0.3 }, flash: 0.3 }),
         { hold: 3.0, shot: 'wide', cut: true, face: { her: 'soft', him: 'smug' }, pose: { her: 'hold' }, item: { her: 'cards' } },
         { say: 'him', text: 'Okay. New rule. Whoever loses a round has to answer a question. Real answers only.', shot: 'close:him', cut: true, gap: 0.8 },
         { say: 'her', text: 'Fine. Go ahead.', shot: 'close:her', cut: true, face: { her: 'smug' }, gap: 1.6 },
@@ -97,7 +98,7 @@ export default {
         { hold: 3.4, shot: 'close:her', cut: true, face: { her: 'lookaway' }, act: { her: { kind: 'nod', delay: 1.2 } } },
         { say: 'her', text: "Because I didn't want to be alone.", shot: 'close:her', face: { her: 'soft' }, gap: 2.0 },
         { hold: 1.6, shot: 'close:him', cut: true, face: { him: 'smug' } },
-        { say: 'him', text: 'Mhm. Sure.', shot: 'close:him', sfx: { name: 'thunder', delay: 0.8, volume: 0.45 }, gap: 2.2 },
+        { say: 'him', text: 'Mhm. Sure.', shot: 'close:him', sfx: { name: 'thunder', delay: 0.8, volume: 0.3 }, gap: 2.2 },
         CANDLES(2.6),
         { hold: 2.0, shot: 'two', cut: true, face: { her: 'nervous' }, item: { her: null }, pose: { her: 'down' } },
         { hold: 4.2, shot: 'two', overlay: 'handsTouch', sfx: { name: 'card', delay: 0.4, volume: 0.5 } },
