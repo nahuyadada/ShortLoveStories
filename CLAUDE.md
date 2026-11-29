@@ -58,6 +58,10 @@ profile for the next part.
   one simple magic rule that drives every scene; tiny real moments (deleted texts, a hot can of soup, his jacket);
   three running gags paid off at the end (watts, the care kit, covering her face); a twist the viewer sees
   before she does (he glows too); new places each part (train, convenience store, rooftop, bedroom).
+- **Pacing reference (owner's pick): 004 The Rainstorm** (2 parts): "perfect pacing" (could be a bit longer).
+  Holds of 1-2 s, never long silences; her thoughts as a soft narrator (italic captions) so feelings are always
+  clear; short action tags (`label`) so viewers always know what's happening; real rain loud at the start,
+  ducked under dialogue; music from the first second. Fewer, fuller parts beat many thin ones.
 - **Show, don't just tell (owner's rule):** whatever the narrator says happens on screen. Use props in
   hands (`item`), acting moves (`act`: hop, shake, nod, lunge), walks (`move`), outfit swaps (`hide`/`show`
   with a cast variant that has `as: '<speaker>'`), fx (glow, notes) and overlays (phone, book). If an action
