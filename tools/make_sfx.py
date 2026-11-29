@@ -103,3 +103,17 @@ n = int(SR * 1.8); x = np.zeros(n)
 for k in range(4):
     i = int(SR * (0.1 + k * 0.42)); L = int(SR * 0.12); x[i:i + L] += lpf(rng.standard_normal(L), 600) * np.exp(-np.arange(L) / (L / 4))
 save("steps", x)
+
+# VHS tape rewind: a fast warbling squeal that sweeps down then up, with tape hiss
+n = int(SR * 1.1); t = np.arange(n) / SR
+f = 900 + 700 * np.sin(2 * np.pi * 0.9 * t) + 250 * np.sin(2 * np.pi * 23 * t)
+squeal = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 + np.sin(2 * np.pi * np.cumsum(f * 2.01) / SR) * 0.2
+hiss = hpf(rng.standard_normal(n), 3000) * 0.25
+env_ = np.minimum(1, t / 0.05) * np.minimum(1, (1.1 - t) / 0.15)
+save("rewind", (squeal + hiss) * env_)
+
+# drink spilling on a table: a splash then a short trickle
+n = int(SR * 0.9); t = np.arange(n) / SR
+splash = lpf(hpf(rng.standard_normal(n), 500), 5000) * np.exp(-t / 0.08)
+trickle = lpf(rng.standard_normal(n), 2500) * (np.exp(-np.maximum(0, t - 0.1) / 0.35)) * 0.4 * (1 + 0.5 * np.sin(2 * np.pi * 31 * t))
+save("splash", splash + trickle)

@@ -484,6 +484,89 @@
         },
       };
     },
+
+    // cosy cafe: a tall window table in front of them (hides legs), latte cup, wall clock, speaker playing a song
+    cafe(b, M, props) {
+      b.box(14, 0.2, 10, 0xB98B5E, 0, -0.1, 0, { cast: false });
+      for (let i = -7; i <= 7; i++) b.box(0.02, 0.01, 10, 0xA57A50, i * 0.8, 0.005, 0, { cast: false, outline: 0 });
+      b.box(14, 4.2, 0.2, 0xD9BE9C, 0, 2.1, -2.8, { cast: false, outline: 0 });
+      b.box(14, 1.1, 0.24, 0x7A5A44, 0, 0.55, -2.76, { cast: false, outline: 0.02 });
+      // menu board + shelves + plants
+      b.box(2.4, 1.3, 0.08, 0x2E3B35, -3.2, 2.5, -2.66);
+      const mcv = document.createElement('canvas'); mcv.width = 512; mcv.height = 280; const mx = mcv.getContext('2d');
+      mx.fillStyle = '#2E3B35'; mx.fillRect(0, 0, 512, 280); mx.fillStyle = '#F5F2E8'; mx.font = '700 46px Nunito, sans-serif'; mx.fillText('MENU', 190, 60);
+      mx.font = '600 30px Nunito, sans-serif'; ['latte ........ 4', 'iced latte ... 5', 'cocoa ........ 4', 'cake ......... 6'].forEach((l, i) => mx.fillText(l, 60, 110 + i * 42));
+      const menu = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.2), toon(0xffffff, { map: new THREE.CanvasTexture(mcv) })); menu.position.set(-3.2, 2.5, -2.61); b.g.add(menu);
+      for (const [x, y] of [[2.9, 2.9], [-5.2, 1.8]]) { b.box(1.4, 0.06, 0.3, 0x7A5A44, x, y, -2.62); b.cyl(0.13, 0.22, 0xC9A27A, x - 0.3, y + 0.14, -2.6, { outline: 0.01 }); b.blob(0.22, 0x6E9F5A, x - 0.3, y + 0.38, -2.6); b.cyl(0.11, 0.2, 0xE0566F, x + 0.3, y + 0.13, -2.6, { outline: 0.01 }); }
+      b.cyl(0.25, 0.5, 0xC9A27A, 5.2, 0.25, -2.2); b.blob(0.55, 0x5E9E4A, 5.2, 0.95, -2.2);
+      // window to the street
+      b.box(3.0, 1.9, 0.1, 0x7A5A44, 0.6, 2.2, -2.68);
+      b.box(2.8, 1.7, 0.04, M.window, 0.6, 2.2, -2.62, { outline: 0, material: basic(M.window) });
+      for (const [x, h, c] of [[-0.3, 0.9, 0xD9B0A0], [0.5, 1.2, 0xC9D3E0], [1.4, 0.8, 0xE8D7B0]]) b.box(0.7, h, 0.02, c, x, 1.35 + h / 2, -2.6, { outline: 0, material: basic(c) });
+      b.box(0.06, 1.7, 0.06, 0x7A5A44, 0.6, 2.2, -2.6, { outline: 0 });
+      // wall clock (hands spin back during a rewind)
+      b.cyl(0.36, 0.06, 0xFFFFFF, 3.4, 3.35, -2.67, { rx: Math.PI / 2 });
+      const hand = (len, w) => { const g = new THREE.Group(); g.position.set(3.4, 3.35, -2.62); const m = new THREE.Mesh(new THREE.BoxGeometry(w, len, 0.02), basic(0x2A2433)); m.position.y = len / 2; g.add(m); b.g.add(g); return g; };
+      const hourH = hand(0.18, 0.04), minH = hand(0.28, 0.03);
+      // speaker on the wall + notes when the song plays
+      b.box(0.36, 0.5, 0.26, 0x3A3340, -1.2, 3.2, -2.6); b.cyl(0.11, 0.03, 0x1E1A22, -1.2, 3.25, -2.46, { rx: Math.PI / 2, outline: 0.008 });
+      const ncv = document.createElement('canvas'); ncv.width = ncv.height = 64; const nx = ncv.getContext('2d');
+      nx.fillStyle = '#7A5BB5'; nx.font = '900 54px sans-serif'; nx.fillText('♪', 14, 52);
+      const notes = []; for (let i = 0; i < 4; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(ncv), transparent: true, depthWrite: false })); s.scale.set(0.2, 0.2, 1); b.g.add(s); notes.push(s); }
+      // counter + espresso machine at the side
+      b.box(2.6, 1.1, 0.8, 0x7A5A44, -5.0, 0.55, -1.2); b.box(2.6, 0.08, 0.86, 0xF4F1E8, -5.0, 1.12, -1.2);
+      b.box(0.7, 0.55, 0.45, 0x9AA3AE, -5.4, 1.42, -1.25); b.cyl(0.05, 0.12, 0x3A3340, -5.4, 1.26, -1.0, { outline: 0.008 });
+      // the window table in front of them
+      b.box(2.6, 0.08, 0.7, 0xD9A66B, 0, 1.02, 0.95);
+      b.box(2.4, 0.06, 0.06, 0x8C8F96, 0, 0.6, 0.95, { outline: 0 });
+      for (const dx of [-1.15, 1.15]) b.box(0.07, 1.0, 0.07, 0x8C8F96, dx, 0.5, 0.95, { outline: 0 });
+      // her latte (props.cup keys: { t, s: 'up' | 'spill' | 'moved', x })
+      const cup = new THREE.Group(); b.g.add(cup);
+      const cb = new Builder(cup);
+      cb.cyl(0.075, 0.2, 0xF4F1E8, 0, 0.1, 0, { r2: 0.09, outline: 0.008 }); cb.cyl(0.092, 0.03, 0xE0566F, 0, 0.21, 0, { outline: 0.006 }); cb.cyl(0.078, 0.06, 0xC9A27A, 0, 0.1, 0, { outline: 0 });
+      const puddle = new THREE.Mesh(new THREE.CircleGeometry(0.22, 24), basic(0xC9A27A)); puddle.rotation.x = -Math.PI / 2; puddle.scale.set(1.4, 0.8, 1); b.g.add(puddle);
+      const ck = props.cup || [];
+      return {
+        shots: {
+          wide: { pos: [0, 2.1, 6.4], at: [0, 1.35, -0.8] },
+          cup: { pos: [0.55, 1.42, 2.25], at: [0.45, 1.05, 0.95] },
+          clock: { pos: [3.1, 3.2, -1.2], at: [3.4, 3.35, -2.66] },
+          speaker: { pos: [-0.6, 2.9, 0.6], at: [-1.2, 3.25, -2.6] },
+        },
+        update(t) {
+          // clock: normal time, but every rewind spins the hands back
+          let back = 0; for (const [a, z] of props.rewind || []) back += clamp((t - a) / (z - a));
+          const ang = t * 0.05 - back * Math.PI * 2;
+          minH.rotation.z = -ang * 12; hourH.rotation.z = -ang;
+          // notes float out of the speaker while the song plays
+          const playing = (props.song || []).some(([a, z]) => t >= a && t < z);
+          notes.forEach((s, i) => { const u = ((t * 0.5 + i / 4) % 1); s.visible = playing; s.position.set(-1.2 + Math.sin(u * 6 + i) * 0.25, 3.45 + u * 0.7, -2.4); s.material.opacity = 1 - u; });
+          // latte
+          const k = lastKey(ck, t) || { t: 0, s: 'up' };
+          const x0 = k.x != null ? k.x : 0.42, u = clamp((t - k.t) / 0.35);
+          cup.position.set(k.s === 'moved' ? x0 + 0.55 * ease(u) : x0, 1.06, 0.9);
+          cup.rotation.z = k.s === 'spill' ? -Math.PI / 2 * ease(clamp((t - k.t) / 0.18)) : 0;
+          if (k.s === 'spill') cup.position.y = 1.06 + 0.08;
+          puddle.visible = k.s === 'spill' && t - k.t > 0.12; puddle.position.set(x0 + 0.22, 1.065, 0.92);
+          const ps = clamp((t - k.t - 0.12) / 0.4); puddle.scale.set(1.4 * ps + 0.01, 0.8 * ps + 0.01, 1);
+        },
+      };
+    },
+
+    // park path at sunset: bench, lamp post, trees, the walk home
+    park(b, M) {
+      b.flat(60, 40, 0x86B86A, 0, 0, -6, {});
+      b.flat(60, 2.2, 0xD8C3A0, 0, 0.01, 0.6, {});
+      b.box(2.4, 0.08, 0.55, 0x8B5E3C, -2.2, 0.55, -1.1); b.box(2.4, 0.5, 0.08, 0x8B5E3C, -2.2, 0.85, -1.35);
+      for (const dx of [-1.05, 1.05]) b.box(0.08, 0.55, 0.5, 0x3A3340, -2.2 + dx, 0.28, -1.1, { outline: 0.01 });
+      b.cyl(0.05, 3.2, 0x3A3340, 2.6, 1.6, -0.9, { outline: 0.012 });
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), basic(M === MOODS.night ? 0xFFE08A : 0xFFF1C9)); lamp.position.set(2.6, 3.25, -0.9); b.g.add(lamp);
+      for (const [x, z, s] of [[-5, -3, 1.2], [5.5, -3.5, 1.4], [-1, -5, 1.0], [8, -2, 1.1], [-8, -2.5, 1.3]]) { b.cyl(0.18 * s, 1.6 * s, 0x8B5E3C, x, 0.8 * s, z, { r2: 0.13 * s }); b.blob(0.95 * s, 0x5E9E4A, x, 2.0 * s, z); b.blob(0.7 * s, 0x6BAF55, x + 0.5 * s, 1.7 * s, z + 0.3); }
+      for (const [x, z, r, c] of [[-12, -16, 7, 0x9CC97A], [0, -19, 8, 0x8FBF70], [13, -15, 6.5, 0x9CC97A]]) b.blob(r, c, x, -r * 0.55, z, 2);
+      if (M === MOODS.night) starsAndMoon(b);
+      else { const sun = new THREE.Mesh(new THREE.CircleGeometry(2.4, 32), basic(M === MOODS.day ? 0xFFF1B8 : 0xFFC27A)); sun.position.set(-9, M === MOODS.day ? 14 : 3, -34); b.g.add(sun); }
+      return { shots: { wide: { pos: [0, 1.9, 7.6], at: [0, 1.3, -1.0] } }, update() {} };
+    },
   };
 
   // ---------- the stage ----------
@@ -506,7 +589,7 @@
       this.camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 120);
       const M = MOODS[track.mood] || MOODS.day;
       this.mood = M;
-      this.scene.background = new THREE.Color(['classroom', 'train', 'konbini', 'bedroom', 'livingroom'].includes(track.set) ? M.bg : M.sky);
+      this.scene.background = new THREE.Color(['classroom', 'train', 'konbini', 'bedroom', 'livingroom', 'cafe'].includes(track.set) ? M.bg : M.sky);
       const world = new THREE.Group(); this.scene.add(world);
       this.hemi = new THREE.HemisphereLight(M.hemi[0], M.hemi[1], M.hemi[2]); world.add(this.hemi);
       const sun = new THREE.DirectionalLight(M.sun[0], M.sun[1]);

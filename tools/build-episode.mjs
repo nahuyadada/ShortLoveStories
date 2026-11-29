@@ -29,6 +29,7 @@ const HANDLE = ep.handle || '@ShortyRom';
 const SPEAKER_COLORS = { leo: '#2F5D50', mira: '#E0566F', theo: '#C98A12', teacher: '#5B6F8C', kidleo: '#2F5D50', kidmira: '#E0566F', ...(ep.colors || {}) };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const r3 = (v) => Math.round(v * 1000) / 1000;
+const REWIND_DUR = 1.1;
 const partNo = part.replace(/\D/g, '') || '1';
 // timer values: seconds, or strings like '3d', '2d23h', '47y', '0:00:10', '10s'
 function secs(v) {
@@ -142,6 +143,8 @@ function buildScene(s) {
   }
   // props
   if (s.props && s.props.bus) track.props.bus = s.props.bus.map((k) => ({ ...k }));
+  { const sb = s.beats.filter((b) => b.song !== undefined); sb.forEach((b, i) => { if (b.song) (track.props.song = track.props.song || []).push([r3(b.start), r3(sb[i + 1] ? sb[i + 1].start : end + 1)]); }); }
+  if (s.props && s.props.cup) track.props.cup = [{ t: 0, ...(typeof s.props.cup === 'object' ? s.props.cup : { s: s.props.cup }) }, ...(track.props.cup || [])];
   for (const k of ['power', 'candles', 'blanket']) if (s.props && s.props[k] !== undefined) track.props[k] = [{ t: 0, ...(k === 'candles' ? { n: s.props[k] } : { on: !!s.props[k] }) }];
   for (const b of s.beats) {
     if (b.busLeaves) (track.props.bus = track.props.bus || []).push({ t: r3(b.start + 0.7), x: -14, dur: 3.2 });
@@ -151,6 +154,9 @@ function buildScene(s) {
     if (b.power !== undefined) (track.props.power = track.props.power || []).push({ t: at(b.power), on: typeof b.power === 'object' ? !!b.power.on : !!b.power });
     if (b.candles !== undefined) (track.props.candles = track.props.candles || []).push({ t: at(b.candles), n: typeof b.candles === 'object' ? b.candles.n : b.candles });
     if (b.flash !== undefined) (track.props.flash = track.props.flash || []).push({ t: r3(b.start + (b.flash || 0)) });
+    // story 005: latte cup state, rewinds (clock spins back), the cafe song (notes from the speaker)
+    if (b.cup !== undefined) (track.props.cup = track.props.cup || []).push({ t: at(b.cup), ...(typeof b.cup === 'object' ? b.cup : { s: b.cup }) });
+    if (b.rewind) (track.props.rewind = track.props.rewind || []).push([r3(b.start), r3(b.start + REWIND_DUR)]);
     if (b.blanket !== undefined) (track.props.blanket = track.props.blanket || []).push({ t: at(b.blanket), on: typeof b.blanket === 'object' ? !!b.blanket.on : !!b.blanket });
     if (b.string !== undefined) (track.props.string = track.props.string || []).push(b.string ? { t: r3(b.start), show: true, a: b.string.a, b: b.string.b, fray: b.string.fray || 0 } : { t: r3(b.start), show: false });
   }
@@ -207,6 +213,13 @@ function buildScene(s) {
   });
   // labels, title stamps, end card
   s.beats.forEach((b, k) => {
+    if (b.rewind) {
+      const id = `${sid}-rw${b.i}`, t0 = r3(b.start);
+      html += `<div id="${id}" class="clip rw" data-start="${t0}" data-duration="${REWIND_DUR}" data-track-index="2"><div class="rw-lines"></div><div class="rw-band" id="${id}-band"></div><div class="rw-tag">&#9664;&#9664; REWIND</div><div class="rw-tc">-00:01:00</div></div>\n`;
+      tweens += `tl.fromTo('#${id}-band', { y: -120 }, { y: ${PANEL_H}, duration: ${REWIND_DUR}, ease: 'none' }, ${t0});\n`;
+      tweens += `tl.fromTo('#${sid}-canvas', { filter: 'invert(0) hue-rotate(0deg) saturate(1)' }, { filter: 'invert(1) hue-rotate(180deg) saturate(1.6)', duration: 0.1, ease: 'none' }, ${t0});\n`;
+      tweens += `tl.to('#${sid}-canvas', { filter: 'invert(0) hue-rotate(0deg) saturate(1)', duration: 0.15, ease: 'none' }, ${r3(t0 + REWIND_DUR - 0.15)});\n`;
+    }
     if (b.black) html += `<div id="${sid}-blk${b.i}" class="clip blk" data-start="${r3(b.start)}" data-duration="${r3(end - b.start)}" data-track-index="2"></div>\n`;
     if (b.label) {
       const id = `${sid}-lab${k}`;
@@ -263,6 +276,11 @@ function buildScene(s) {
   #${sid}-panel .ov.full .ov-in { width: 1080px; }
   #${sid}-panel .ov.full .ov-in svg { filter: none; }
   #${sid}-panel .blk { position: absolute; inset: 0; background: #000; z-index: 9; }
+  #${sid}-panel .rw { position: absolute; inset: 0; z-index: 7; pointer-events: none; overflow: hidden; }
+  #${sid}-panel .rw-lines { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(255,255,255,.10) 0 2px, rgba(0,0,0,0) 2px 6px); }
+  #${sid}-panel .rw-band { position: absolute; left: 0; width: 1080px; height: 70px; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.35), rgba(255,255,255,0)); }
+  #${sid}-panel .rw-tag { position: absolute; left: 28px; top: 22px; font: 900 44px/1 'Courier New', monospace; color: #fff; text-shadow: 3px 0 #E0566F, -3px 0 #4AB3E8; letter-spacing: .06em; }
+  #${sid}-panel .rw-tc { position: absolute; left: 30px; top: 76px; font: 800 30px/1 'Courier New', monospace; color: #fff; text-shadow: 2px 0 #E0566F, -2px 0 #4AB3E8; }
   ${ep.captions === 'minimal' ? `#${sid}-panel .cap .txt { font: 800 36px/1.15 Nunito, sans-serif !important; color: #fff !important; -webkit-text-stroke: 0 !important; font-style: normal !important; text-shadow: 0 2px 10px rgba(0,0,0,.85), 0 0 3px rgba(0,0,0,.9); } #${sid}-panel .cap.narr .txt { font-style: italic !important; color: #FFE6C7 !important; }` : ''}
   #${sid}-panel .ov-in svg { width: 100%; height: auto; display: block; filter: drop-shadow(8px 10px 0 rgba(42,36,51,.5)); }
   #${sid}-panel .endcard { position: absolute; inset: 0; z-index: 10; background: linear-gradient(180deg, rgba(42,36,51,0) 15%, rgba(42,36,51,.86) 70%); display: flex; align-items: flex-end; justify-content: center; }
@@ -360,16 +378,25 @@ for (const s of scenes) for (const b of s.beats) if (b.line) {
 }
 // sound effects (beat sfx: 'click' | { name, delay, volume } | [...]) and an ambience bed (ep.ambience)
 const probe = (f) => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
-let sfx = '', sfxN = 0;
+let sfx = '', sfxN = 0, songCredit = null;
 const blackAbs = (() => { for (const s of scenes) for (const b of s.beats) if (b.black) return r3(s.at + b.start); return null; })();
 mkdirSync(join(out, 'assets/sfx'), { recursive: true });
-for (const s of scenes) for (const b of s.beats) for (const e of [].concat(b.sfx || [])) {
+for (const s of scenes) for (const b of s.beats) for (const e of [].concat(b.sfx || [], b.rewind ? [{ name: 'rewind', volume: 0.7 }] : [], b.cup === 'spill' ? [{ name: 'splash', delay: 0.1, volume: 0.7 }] : [])) {
   const c = typeof e === 'string' ? { name: e } : e, src = join(ROOT, 'sfx', c.name + '.m4a');
   if (!existsSync(src)) throw new Error(`unknown sfx "${c.name}" (see sfx/ and tools/make_sfx.py)`);
   copyFileSync(src, join(out, 'assets/sfx', c.name + '.m4a'));
   const t0 = r3(s.at + b.start + (c.delay || 0)), d = r3(Math.min(probe(src), TOTAL - t0));
   if (d > 0.05) sfx += `    <audio id="sfx-${sfxN}" class="clip" src="assets/sfx/${c.name}.m4a" data-start="${t0}" data-duration="${d}" data-track-index="${20 + sfxN}" data-volume="${c.volume || 0.8}"></audio>\n`;
   sfxN++;
+}
+// cafe song (ep.song = { file, volume }): every `song: true` beat restarts it from the top
+if (ep.song) {
+  const marks = []; for (const s of scenes) for (const b of s.beats) if (b.song !== undefined) marks.push({ t: r3(s.at + b.start), on: !!b.song });
+  const src = join(ROOT, 'music/kevin-macleod', ep.song.file), dst = join(out, 'assets/music', 'song.m4a');
+  mkdirSync(join(out, 'assets/music'), { recursive: true });
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', src, '-vn', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '160k', dst]);
+  marks.forEach((m, i) => { if (!m.on) return; const endT = marks[i + 1] ? marks[i + 1].t : TOTAL; sfx += `    <audio id="song-${i}" class="clip" src="assets/music/song.m4a" data-start="${m.t}" data-duration="${r3(endT - m.t)}" data-track-index="${60 + i}" data-volume="${ep.song.volume || 0.3}" data-fade-in="0.05" data-fade-out="0.1"></audio>\n`; });
+  const cdb = JSON.parse(readFileSync(join(ROOT, 'music/kevin-macleod/CREDITS.json'), 'utf8')); if (cdb[ep.song.file]) songCredit = cdb[ep.song.file].credit;
 }
 // ambience: { file, volume (loud intro), duck (level once people talk; 0 = silent), credit }
 if (ep.ambience) {
@@ -395,6 +422,7 @@ const creditsDb = JSON.parse(readFileSync(join(ROOT, 'music/kevin-macleod/CREDIT
   if (creditsDb[m.file]) credits.push(creditsDb[m.file].credit);
 });
 if (ep.ambience && ep.ambience.credit) credits.push(ep.ambience.credit);
+if (songCredit && !credits.includes(songCredit)) credits.push(songCredit);
 writeFileSync(join(out, 'credits.txt'), credits.join('\n') + '\n');
 
 const index = `<!doctype html>
