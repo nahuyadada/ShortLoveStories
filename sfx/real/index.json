@@ -178,5 +178,14 @@
   "url": "https://freesound.org/s/332668/",
   "credit": null,
   "peak": 0.07
+ },
+ "laugh_m": {
+  "id": 452749,
+  "title": "Laughter",
+  "author": "schots",
+  "license": "CC0",
+  "url": "https://freesound.org/s/452749/",
+  "credit": null,
+  "peak": 0.56
  }
 }

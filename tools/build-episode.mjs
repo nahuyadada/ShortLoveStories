@@ -405,7 +405,9 @@ const actSfx = (b) => Object.entries(b.act || {}).flatMap(([who, v]) => {
     return { name, volume: e.volume, delay: d + e.hit - peak }; // may start before the beat so the peak lands on the hit
   });
 });
-for (const s of scenes) for (const b of s.beats) for (const e of [].concat(b.sfx || [], actSfx(b), b.rewind ? [{ name: 'rewind', volume: 0.7 }] : [], b.cup === 'spill' ? [{ name: 'splash', delay: 0.1, volume: 0.7 }] : [], b.door ? [{ name: 'door', delay: (b.door.delay || 0), volume: 0.6 }] : [])) {
+// reactions you can see are reactions you can hear: a face that starts laughing plays a laugh, a shocked face a gasp
+const faceSfx = (b) => Object.entries(b.face || {}).flatMap(([who, f]) => f === 'laugh' ? [{ name: female(who) ? 'laugh_f' : 'laugh_m', delay: 0.05, volume: 0.8 }] : []);
+for (const s of scenes) for (const b of s.beats) for (const e of [].concat(b.sfx || [], actSfx(b), b.quiet ? [] : faceSfx(b), b.rewind ? [{ name: 'rewind', volume: 0.7 }] : [], b.cup === 'spill' ? [{ name: 'splash', delay: 0.1, volume: 0.7 }] : [], b.door ? [{ name: 'door', delay: (b.door.delay || 0), volume: 0.6 }] : [])) {
   const c = typeof e === 'string' ? { name: e } : e;
   const alias = { door: 'door_open' }[c.name] || c.name;
   const src = existsSync(join(ROOT, 'sfx/real', alias + '.m4a')) ? join(ROOT, 'sfx/real', alias + '.m4a') : join(ROOT, 'sfx', c.name + '.m4a');

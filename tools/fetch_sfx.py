@@ -29,6 +29,7 @@ WANT = {  # name: (query, min s, max s)
     "pop": ("cartoon pop", 0.1, 0.8),
     "thud": ("thud", 0.2, 1.5),
     "laugh_f": ("woman laugh short giggle", 0.5, 3.0),
+    "laugh_m": ("male laugh", 0.4, 3.0),
 }
 OUT = "sfx/real"; os.makedirs(OUT, exist_ok=True)
 idx_path = f"{OUT}/index.json"
