@@ -292,7 +292,7 @@
           const tc = document.createElement('canvas'); tc.width = 512; tc.height = 128;
           const tt = new THREE.CanvasTexture(tc);
           const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tt, transparent: true, depthWrite: false }));
-          sp.scale.set(0.95, 0.2375, 1); sp.position.y = (HEAD_Y[(a.kit || {}).body] || HEAD_Y.tall) + 0.66;
+          sp.scale.set(0.84, 0.21, 1); sp.position.y = (HEAD_Y[(a.kit || {}).body] || HEAD_Y.tall) + 0.54;
           g.add(sp); timer = { sp, tc, ctx: tc.getContext('2d'), tt, text: null };
         }
         this.actors[key] = { ...a, g, card, shadow, cv, ctx: cv.getContext('2d'), tex, shown: null, seed: Object.keys(this.actors).length + 1, timerObj: timer };
@@ -369,10 +369,11 @@
       if (!group.length) return this.set.shots.wide;
       const cx = group.reduce((s, v) => s + v.p.x, 0) / group.length, cz = group.reduce((s, v) => s + v.p.z, 0) / group.length;
       const hy = group.reduce((s, v) => s + headY(v.a), 0) / group.length;
-      if (group.length === 1) return { pos: [cx + 0.35, hy + 0.12, cz + 2.35], at: [cx, hy - 0.12, cz] };
+      const lift = group.some((v) => v.a.timer && v.a.timer.length) ? 0.16 : 0;
+      if (group.length === 1) return { pos: [cx + 0.35, hy + 0.12 + lift, cz + 2.35 + lift], at: [cx, hy - 0.12 + lift, cz] };
       const spread = Math.abs(group[0].p.x - group[group.length - 1].p.x);
       const dist = 2.6 + spread * 1.1;
-      return { pos: [cx + 0.15, hy + 0.3, cz + dist], at: [cx, hy - 0.32, cz] };
+      return { pos: [cx + 0.15, hy + 0.3 + lift, cz + dist + lift], at: [cx, hy - 0.32 + lift, cz] };
     }
     render(t) {
       const tr = this.track;
@@ -452,7 +453,7 @@
               c.fillStyle = zero ? '#2A2433' : '#FFFFFF'; c.font = '900 52px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
               c.fillText(text, 256, 66); T.tt.needsUpdate = true; T.text = text;
             }
-            T.sp.position.y = (HEAD_Y[(a.kit || {}).body] || HEAD_Y.tall) + 0.66 + Math.sin(t * 2.1 + a.seed) * 0.02;
+            T.sp.position.y = (HEAD_Y[(a.kit || {}).body] || HEAD_Y.tall) + 0.54 + Math.sin(t * 2.1 + a.seed) * 0.02;
           }
         }
       }
