@@ -1,0 +1,16 @@
+[
+ {
+  "part": 1,
+  "start": 0.0,
+  "end": 89.09,
+  "dur": 89.09,
+  "file": "part1.mp4"
+ },
+ {
+  "part": 2,
+  "start": 89.09,
+  "end": 163.1,
+  "dur": 74.01,
+  "file": "part2.mp4"
+ }
+]
