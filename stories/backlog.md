@@ -13,6 +13,7 @@ fantasy toolkit: `magic` lighting mood with floating motes, the `enchanted`, `sp
 contract close-up (`contract` / `contractGlow` overlays).
 
 - [x] 001 · Childhood promise · *What if the girl you promised to marry at age 7 transferred into your class… and acted like she'd never met you?* (made before the twist rule)
+- [x] 002 · Soulmate timer · *What if your soulmate timer hit zero… but hers still said 3 days?* · HER TIMER · Part 1 ends: her timer goes UP.
 - [ ] Fake dating + cursed contract · *What if your school rival made you sign a fake-dating contract… and it turned out to be magic?* · Rule: the contract glows and something embarrassing happens (a sneeze, a poof, a flower) whenever someone lies about their feelings · DAYS LEFT ON THE CONTRACT · Part 1 ends: day 15, she says "I don't like you" and the contract stays dark. · Part 2: a hidden clause says it only glows when you lie to *yourself*.
 - [ ] Enemies to lovers + swapped voices · *What if every time you and the girl who hates you argued, you swapped voices for an hour?* · DAYS UNTIL SEAT CHANGE · Part 1 ends: in your voice, she accidentally says "I don't want him to move."
 - [ ] Wish tree · *What if you wished your rival would fall for you… and the riverside tree granted it, but only for 30 days?* · Rule: wishes glow at the tree at sunset · DAYS LEFT ON THE WISH · Part 1 ends: you try to cancel the wish and the tree whispers "There was nothing to cancel." · Part 2: she liked you before the wish.
