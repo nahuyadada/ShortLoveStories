@@ -117,3 +117,19 @@ n = int(SR * 0.9); t = np.arange(n) / SR
 splash = lpf(hpf(rng.standard_normal(n), 500), 5000) * np.exp(-t / 0.08)
 trickle = lpf(rng.standard_normal(n), 2500) * (np.exp(-np.maximum(0, t - 0.1) / 0.35)) * 0.4 * (1 + 0.5 * np.sin(2 * np.pi * 31 * t))
 save("splash", splash + trickle)
+
+# one knock on a wooden door: a low body thump plus a short woody click
+n = int(SR * 0.35); t = np.arange(n) / SR
+thump = np.sin(2 * np.pi * 110 * t) * np.exp(-t / 0.05) + np.sin(2 * np.pi * 190 * t) * np.exp(-t / 0.03) * 0.6
+click = lpf(hpf(rng.standard_normal(n), 800), 3500) * np.exp(-t / 0.008) * 0.8
+save("knock", thump + click)
+
+# a door opening: soft latch click + a short creak (a gliding resonant squeak)
+n = int(SR * 0.9); t = np.arange(n) / SR
+creak = np.sin(2 * np.pi * np.cumsum(420 + 180 * np.sin(2 * np.pi * 1.7 * t) + 60 * rng.standard_normal(n).cumsum() / n) / SR) * np.exp(-t / 0.35) * 0.35
+latch = hpf(rng.standard_normal(n), 1800) * np.exp(-t / 0.01) * 0.7
+save("door", lpf(creak, 3000) + latch)
+
+# a cartoon whoosh for quick moves (flinch, spin)
+n = int(SR * 0.4); t = np.arange(n) / SR
+save("whoosh", lpf(hpf(rng.standard_normal(n), 300), 2500) * np.sin(np.pi * t / 0.4) ** 2)
