@@ -69,9 +69,10 @@ hand. Never post to TikTok.**
     tearyhappy enchanted spellbound poofed sneeze. Poses: down wave up hold.
   - Shots: `wide`, `two`, `closeL`, `closeR`, `close:<actor>`, `two:<a>,<b>`, plus set
     shots (classroom `door`, `board`; busstop `bus`).
-  - Voices: pick Kokoro bases (male: am_liam, am_adam, am_michael, am_puck, am_eric;
-    female: af_heart, af_bella, af_nicole, af_sarah). Kid voices add `pitch`. The narrator
-    uses the hero's voice.
+  - Voices: **only the owner's approved Kokoro bases**: male `am_adam`, `am_fenrir`,
+    `am_liam`; female `af_bella`, `af_heart`, `af_nova`, `bf_emma` (British), and `af_nicole`
+    only when a character specifically needs it. Kid voices add `pitch`. The narrator uses the
+    hero's voice. Give each character in a story a different voice.
   - Music per part (`music.partN`): a playful bed, then an emotional track for the cliffhanger
     or ending. Don't reuse yesterday's exact pair.
   - `screenTitle`: the hook, 15 words or fewer.

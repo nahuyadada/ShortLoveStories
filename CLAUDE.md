@@ -43,6 +43,9 @@ profile for the next part.
   `load_denoiser=False, optimize=False, device="cpu"`, set `HF_HUB_DISABLE_XET=1`,
   and install `setuptools<80`. Never use XTTS-v2, F5-TTS or Fish Speech, which
   have non-commercial licenses.
+- **Approved voices only (owner's pick, Kokoro bases):** male `am_adam`, `am_fenrir`, `am_liam`;
+  female `af_bella`, `af_heart`, `af_nova`, `bf_emma` (British), and `af_nicole` only when a
+  character specifically needs it. Never use any other voice.
 - **Platforms:** YouTube and TikTok only.
 - **Length and parts (owner's rule):** every part runs **1:00-2:00** (builder enforces 65 s min,
   warns over 120 s). A story has **as many parts as it needs** (usually 2-4) to play out

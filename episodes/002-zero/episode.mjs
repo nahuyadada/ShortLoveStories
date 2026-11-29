@@ -13,8 +13,8 @@ export default {
     narrator: { kokoro: 'am_adam' },
     kai: { kokoro: 'am_adam' },
     saya: { kokoro: 'af_bella' },
-    jun: { kokoro: 'am_puck' },
-    sora: { kokoro: 'am_michael' },
+    jun: { kokoro: 'am_fenrir' },
+    sora: { kokoro: 'am_liam' },
   },
   cast: {
     kai: { name: 'Kai', kit: KAI },
