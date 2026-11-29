@@ -574,14 +574,33 @@
     hallway(b, M, props) {
       b.box(16, 0.2, 8, 0x8E6A4E, 0, -0.1, 0, { cast: false });
       b.flat(16, 1.3, 0x9C4A4A, 0, 0.012, 0.3, {});                                   // runner rug
-      b.box(16, 4.2, 0.2, 0xC9B293, 0, 2.1, -1.7, { cast: false, outline: 0 });
-      b.box(16, 0.9, 0.06, 0xB89B78, 0, 0.45, -1.58, { cast: false, outline: 0.012 }); // wainscot
-      b.box(16, 0.08, 0.1, 0x7A5A44, 0, 0.92, -1.56, { outline: 0 });
-      b.box(16, 0.14, 0.16, 0x7A5A44, 0, 0.07, -1.56, { outline: 0 });
+      // back wall built in pieces around two real doorways (4B, 4C), each with a small lit room behind it,
+      // so a character can walk out through the door instead of appearing in front of the wall
+      const DOORS = [['4B', -1.7, 0xE9D2B4], ['4C', 1.7, 0xC9D6E3]], DW = 1.16, DH = 2.3;
+      const gaps = DOORS.map(([, x]) => [x - DW / 2, x + DW / 2]);
+      const strips = (y, h, d, z, color, o) => {           // a horizontal strip with holes where the doors are
+        let from = -8;
+        for (const [a, c] of [...gaps, [8, 8]]) { if (c > from && a > from) b.box(a - from, h, d, color, (a + from) / 2, y, z, o); from = c; }
+      };
+      strips(2.1, 4.2, 0.2, -1.7, 0xC9B293, { cast: false, outline: 0 });
+      for (const [, x] of DOORS) b.box(DW, 4.2 - DH, 0.2, 0xC9B293, x, DH + (4.2 - DH) / 2, -1.7, { cast: false, outline: 0 }); // above each door
+      strips(0.45, 0.9, 0.06, -1.58, 0xB89B78, { cast: false, outline: 0.012 }); // wainscot
+      strips(0.92, 0.08, 0.1, -1.56, 0x7A5A44, { outline: 0 });
+      strips(0.07, 0.14, 0.16, -1.56, 0x7A5A44, { outline: 0 });
       const doors = {};
-      for (const [id, x] of [['4B', -1.7], ['4C', 1.7]]) {
-        b.box(1.4, 2.5, 0.14, 0x5A4636, x, 1.25, -1.56);                               // frame
-        b.box(1.16, 2.3, 0.06, 0x221A20, x, 1.15, -1.62, { outline: 0, material: basic(0x221A20) }); // dark inside
+      for (const [id, x, roomColor] of DOORS) {
+        // frame: two posts and a head, around the opening
+        b.box(0.12, DH + 0.1, 0.18, 0x5A4636, x - DW / 2 - 0.06, (DH + 0.1) / 2, -1.56);
+        b.box(0.12, DH + 0.1, 0.18, 0x5A4636, x + DW / 2 + 0.06, (DH + 0.1) / 2, -1.56);
+        b.box(DW + 0.24, 0.12, 0.18, 0x5A4636, x, DH + 0.06, -1.56);
+        // the room behind: side walls, back wall, a coat hook and a warm light
+        b.box(0.12, 3.0, 2.2, roomColor, x - 0.95, 1.5, -2.85, { cast: false, outline: 0 });
+        b.box(0.12, 3.0, 2.2, roomColor, x + 0.95, 1.5, -2.85, { cast: false, outline: 0 });
+        b.box(2.0, 3.0, 0.12, roomColor, x, 1.5, -3.95, { cast: false, outline: 0 });
+        b.flat(1.8, 2.2, 0xA88464, x, 0.004, -2.85, {});
+        b.box(0.5, 0.06, 0.1, 0x5A4636, x + 0.45, 1.7, -3.86, { outline: 0.008 });
+        b.box(0.34, 0.5, 0.04, 0x5B7DB1, x + 0.45, 1.4, -3.84, { outline: 0.008 });
+        const roomL = new THREE.PointLight(0xffe2b0, 0.5, 3); roomL.position.set(x, 2.4, -2.8); b.g.add(roomL);
         const hinge = new THREE.Group(); hinge.position.set(x - 0.58, 0, -1.5); b.g.add(hinge);
         const hb = new Builder(hinge);
         hb.box(1.16, 2.3, 0.07, 0x9C6B48, 0.58, 1.15, 0);
@@ -603,6 +622,8 @@
           wide: { pos: [0, 2.0, 6.6], at: [0, 1.4, -0.6] },
           door4B: { pos: [-1.2, 1.7, 3.4], at: [-1.6, 1.4, -1.2] },
           door4C: { pos: [1.2, 1.7, 3.4], at: [1.6, 1.4, -1.2] },
+          room4B: { pos: [-1.4, 1.62, -1.95], at: [-1.7, 1.5, -2.7] },   // inside 4B, just behind the door
+          room4C: { pos: [2.0, 1.62, -1.95], at: [1.7, 1.5, -2.7] },
         },
         update(t) {
           for (const [id, hinge] of Object.entries(doors)) {
@@ -779,6 +800,21 @@
       let group = vis;
       if (name.startsWith('two:')) group = pick(name.slice(4).split(','));
       if (name.startsWith('close:')) group = pick([name.slice(6)]);
+      // reference-style angles: ecu:<who> (face fills the frame), low:<who> (from the floor, looking up),
+      // high:<who> / top (from above, looking down), feet:<who> (the floor, shoes in frame)
+      const m = /^(ecu|low|high|feet):(.+)$/.exec(name);
+      if (m || name === 'top') {
+        const g = m ? pick(m[2].split(',')) : vis;
+        if (g.length) {
+          const x = g.reduce((s, v) => s + v.p.x, 0) / g.length, z = g.reduce((s, v) => s + v.p.z, 0) / g.length, hy = headY(g[0].a);
+          const kind = m ? m[1] : 'top';
+          if (kind === 'ecu') return { pos: [x + 0.06, hy + 0.04, z + 1.0], at: [x, hy - 0.02, z] };
+          if (kind === 'low') return { pos: [x + 0.4, 0.35, z + 1.7], at: [x, hy - 0.05, z] };
+          if (kind === 'feet') return { pos: [x + 0.3, 0.5, z + 1.5], at: [x, 0.15, z] };
+          const spread = g.length > 1 ? Math.abs(g[0].p.x - g[g.length - 1].p.x) : 0;
+          return { pos: [x + 0.1, hy + 2.3 + spread * 0.5, z + 1.2 + spread * 0.4], at: [x, hy - 0.5, z] };
+        }
+      }
       if (name === 'closeL' || name === 'closeR') { const s = [...vis].sort((u, v) => u.p.x - v.p.x); group = s.length ? [name === 'closeL' ? s[0] : s[s.length - 1]] : []; }
       if (!group.length) return this.set.shots.wide;
       const cx = group.reduce((s, v) => s + v.p.x, 0) / group.length, cz = group.reduce((s, v) => s + v.p.z, 0) / group.length;
@@ -814,6 +850,10 @@
       }
       pos.x += Math.sin(t * 0.45) * 0.04; pos.y += Math.sin(t * 0.31 + 1) * 0.02;
       this.camera.position.copy(pos); this.camera.lookAt(at);
+      // dutch angle: camera keys can carry a roll in degrees (eases with the move, snaps on a cut)
+      let roll = keys[i].dutch || 0;
+      if (i > 0 && !keys[i].cut) roll = (keys[i - 1].dutch || 0) + (roll - (keys[i - 1].dutch || 0)) * ease(clamp((t - keys[i].t) / 0.9));
+      if (roll) this.camera.rotateZ((roll * Math.PI) / 180);
       // power / candles / lightning (props.power [{t,on}], props.candles [{t,n}], props.flash [{t}])
       const P = tr.props || {}, M = this.mood;
       const pk = lastKey(P.power, t), power = pk ? pk.on : true;
@@ -895,7 +935,12 @@
         a.g.position.set(x, y, z);
         a.card.scale.set(sx * scale, sy * scale, 1);
         a.card.position.y = R2 ? (R2_H / 2 - R2_H * 15 / 600) * sy * scale : (CARD_H / 2) * sy * scale;
+        a.card.rotation.order = 'YXZ';
         a.card.rotation.y = Math.atan2(this.camera.position.x - x, this.camera.position.z - z);
+        { // a camera above the head tips the card back toward it, so overhead shots don't squash the character
+          const dh = Math.hypot(this.camera.position.x - x, this.camera.position.z - z), up = this.camera.position.y - a.card.position.y - y;
+          a.card.rotation.x = up > 1.0 ? -Math.atan2(up - 1.0, dh) * 0.85 : 0;
+        }
         // body: lean into a walk, lean back just before it starts (anticipation), settle after (follow-through)
         let lean = pk.pose === 'wave' ? Math.sin(t * 13) * 0.035 : 0;
         for (const k of a.pos) if (k.dur) {
@@ -943,6 +988,17 @@
             T.sp.position.y = headOf(a.kit) + 0.54 + Math.sin(t * 2.1 + a.seed) * 0.02;
           }
         }
+      }
+      // inset circle (track.insets [{ t, dur, shot, canvas }]): a second camera's view drawn into a small round canvas
+      for (const ins of tr.insets || []) {
+        if (t < ins.t || t >= ins.t + ins.dur) continue;
+        const el = document.getElementById(ins.canvas); if (!el) continue;
+        const sp = this.shotPose(ins.shot, t), keepP = this.camera.position.clone(), keepQ = this.camera.quaternion.clone();
+        this.camera.position.set(...sp.pos); this.camera.lookAt(new THREE.Vector3(...sp.at));
+        this.renderer.render(this.scene, this.camera);
+        const src = this.renderer.domElement, h = src.height, cx = el.getContext('2d');
+        cx.clearRect(0, 0, el.width, el.height); cx.drawImage(src, (src.width - h) / 2, 0, h, h, 0, 0, el.width, el.height);
+        this.camera.position.copy(keepP); this.camera.quaternion.copy(keepQ);
       }
       this.renderer.render(this.scene, this.camera);
     }

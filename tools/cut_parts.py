@@ -54,10 +54,17 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;font-family
 #end{position:absolute;left:0;top:556px;width:1080px;height:608px;background:linear-gradient(180deg,rgba(42,36,51,0) 15%,rgba(42,36,51,.86) 70%);display:flex;align-items:center;justify-content:center}
 #end span{margin-top:-40px;font:900 34px/1 Nunito;color:#fff;background:#E0566F;border:4px solid #fff;border-radius:99px;padding:12px 28px}
 </style></head><body>__BODY__</body></html>"""
+# striped (reference-style) frame: a white "Part N" pill under the scene instead of the pink one above it
+fj = f"{ep}/build/story/frame.json"
+if os.path.exists(fj) and json.load(open(fj)).get("style") == "stripes":
+    html = html.replace("</style>", "#pill{top:1210px!important}#pill span{font:800 40px/1 Nunito!important;color:#111!important;background:#fff!important;border:0!important;border-radius:99px;padding:12px 40px!important;box-shadow:0 6px 0 rgba(0,0,0,.25)!important;letter-spacing:0!important}</style>")
+    pill_text = "Part {n}"
+else:
+    pill_text = "PART {n}"
 js = []
 for i in range(len(parts)):
     n = i + 1
-    js.append((f"{ov_dir}/pill{n}.png", html.replace("__BODY__", f'<div id="pill"><span>PART {n}</span></div>')))
+    js.append((f"{ov_dir}/pill{n}.png", html.replace("__BODY__", f'<div id="pill"><span>{pill_text.format(n=n)}</span></div>')))
     js.append((f"{ov_dir}/end{n}.png", html.replace("__BODY__", f'<div id="end"><span>PART {n + 1} &#8594;</span></div>')))
 script = "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});" + \
     "".join(f"await p.setContent({json.dumps(h)});await p.waitForTimeout(300);await p.screenshot({{path:{json.dumps(f)},omitBackground:true}});" for f, h in js) + \

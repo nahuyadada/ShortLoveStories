@@ -93,3 +93,21 @@ Writers still choose the acting: pick an expression for every reaction, give han
   1 minute is blocked), vidiq.com "YouTube Shorts algorithm 2026" (seed audience, swipe-away rate).
 - Animation: Adobe Character Animator behaviours (breathe, auto blink, lip sync), Adobe and Morningstar
   guides to the 12 principles, Rhubarb Lip Sync docs (mouth-shape sets for 2D lip sync).
+
+## 8. Reference style (owner's TikTok reference, Nov 2026): used by Thin Walls
+
+Copy the style and the narrative voice, never the story.
+
+- **Narration:** "you" in the present tense, about one short sentence per second. Deadpan.
+  ("You knock. Nothing. Then the door opens.")
+- **Vocal effects are narrated, never played** (owner's rule): "She laughs. Very quietly." Laughs, gasps,
+  sneezes and snores have no sound clip. Knocks, doors and steps still get real sounds.
+- **Captions:** `captions: 'pop'`. One big word at a time in Luckiest Guy, coloured, with a thick outline, in the
+  middle of the scene. Word times come from Whisper (`tools/verify_voices.py` stores `words` in the manifest).
+- **Camera does the acting:** a new angle every 2-3 s. Shots: `ecu:<who>` (face fills the frame),
+  `low:<who>`, `high:<who>` / `top` (from above), `feet:<who>`, `close:`, `two`, set shots. `dutch: ±6`
+  tilts a shot. `cuts: [{ at, shot, dutch }]` adds cuts inside one beat.
+- **Text pops:** `pop: 'BURRITO'` or `{ text, x, y, color, size, delay, dur }`: small labels next to the action.
+- **Inset circle:** `inset: { shot, label, side }` shows a second view in a round bubble (e.g. the room behind the door).
+- **Frame:** `frame: 'stripes'`: grey stripes above with a white title pill, orange stripes below with a white
+  "Part N" pill.

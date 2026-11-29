@@ -22,6 +22,7 @@ copyFileSync(join(ROOT, 'engine/rig.js'), join(out, 'assets/lib/rig.js'));
 copyFileSync(join(ROOT, 'engine/stage.js'), join(out, 'assets/lib/stage.js'));
 copyFileSync(join(ROOT, 'engine/rig2.js'), join(out, 'assets/lib/rig2.js'));
 copyFileSync(join(ROOT, 'engine/fonts/PatrickHand.woff2'), join(out, 'assets/fonts/PatrickHand.woff2'));
+copyFileSync(join(ROOT, 'engine/fonts/LuckiestGuy.ttf'), join(out, 'assets/fonts/LuckiestGuy.ttf'));
 
 const PRE = 0.04, POST = 0.16, POST_NARRATOR = 0.24;
 const PANEL_TOP = 556, PANEL_H = 608;
@@ -115,7 +116,14 @@ function buildScene(s) {
   }
   // camera
   let lastShot = null;
-  for (const b of s.beats) if (b.shot && (b.shot !== lastShot || b.cut)) { track.camera.push({ t: r3(b.start), shot: b.shot, cut: !!b.cut || lastShot === null }); lastShot = b.shot; }
+  for (const b of s.beats) {
+    if (b.shot && (b.shot !== lastShot || b.cut || b.dutch)) { track.camera.push({ t: r3(b.start), shot: b.shot, cut: !!b.cut || lastShot === null, dutch: b.dutch || 0 }); lastShot = b.shot; }
+    // extra cuts inside one beat: cuts: [{ at: 1.2, shot: 'ecu:mika', dutch: -8 }] (at = seconds into the beat)
+    for (const c of b.cuts || []) { track.camera.push({ t: r3(b.start + c.at), shot: c.shot, cut: c.cut !== false, dutch: c.dutch || 0 }); lastShot = c.shot; }
+  }
+  track.camera.sort((a, b) => a.t - b.t);
+  // inset circle: inset: { shot: 'feet:mika', label: 'BEHIND THE DOOR', dur, delay }
+  track.insets = s.beats.filter((b) => b.inset).map((b, k) => ({ t: r3(b.start + (b.inset.delay || 0)), dur: r3(b.inset.dur || b.dur), shot: b.inset.shot, canvas: `${sid}-inset${k}-cv`, label: b.inset.label || '', side: b.inset.side || 'left' }));
   // actors
   for (const [key, p] of Object.entries(s.actors || {})) {
     const a = { kit: ep.cast[key].kit, pos: [{ t: 0, x: p.x, z: p.z }], faces: [], poses: [], talk: [], hide: [], bus: [], timer: p.timer !== undefined ? [timerKey(0, p.timer)] : [], glow: p.glow ? [{ t: 0, v: p.glow }] : [], items: [], acts: [], facing: p.facing !== undefined ? [{ t: 0, f: p.facing }] : [] };
@@ -181,7 +189,26 @@ function buildScene(s) {
   const P = (y) => y - PANEL_TOP; // panel-local y
   // captions
   let ci = 0;
-  for (const b of s.beats) if (b.line) {
+  const POP = ep.captions === 'pop';
+  const POP_COLORS = ['#FFE14D', '#8CFF5A', '#5CE1FF', '#FFFFFF', '#FFE14D', '#FF9EC4'];
+  if (POP) for (const b of s.beats) if (b.line) {
+    // reference style: one big word at a time, colored, thick outline, centered in the scene
+    const words = b.line.text.replace(/…/g, '… ').split(/\s+/).filter(Boolean);
+    const m = vo[b.line.id] || {};
+    const lens = words.map((w) => w.length + 2), tot = lens.reduce((a, c) => a + c, 0);
+    let acc = 0; const est = lens.map((l) => { const v = (acc / tot) * b.line.dur; acc += l; return v; });
+    const starts = m.words && m.words.length === words.length ? m.words : est;
+    words.forEach((w, k) => {
+      const t0 = b.line.start + Math.min(starts[k], b.line.dur - 0.05);
+      const t1 = k < words.length - 1 ? b.line.start + Math.min(starts[k + 1], b.line.dur) : b.line.start + b.line.dur + 0.2;
+      if (t1 - t0 < 0.03) return;
+      const id = `${sid}-cap${ci++}`, col = POP_COLORS[(ci * 7 + w.length) % POP_COLORS.length];
+      const rot = ((ci * 37) % 7) - 3;
+      html += `<div id="${id}" class="clip popw" data-start="${r3(t0)}" data-duration="${r3(t1 - t0)}" data-track-index="3"><div class="popw-in" id="${id}-in" style="color:${col}">${esc(w.replace(/[.,!?…;:"]+$/g, '').replace(/^["']+/, ''))}</div></div>\n`;
+      tweens += `tl.fromTo('#${id}-in', { scale: 1.35, rotation: ${rot * 2} }, { scale: 1, rotation: ${rot}, duration: 0.12, ease: 'back.out(3)' }, ${r3(t0)});\n`;
+    });
+  }
+  if (!POP) for (const b of s.beats) if (b.line) {
     const cs = chunks(b.line.text);
     const total = cs.reduce((n, c) => n + c.length, 0);
     let t = b.line.start;
@@ -218,6 +245,17 @@ function buildScene(s) {
   });
   // labels, title stamps, end card
   s.beats.forEach((b, k) => {
+    // small text pops next to the action: pop: 'BURRITO' | { text, x, y, color, delay, dur, size }
+    for (const [j, pp] of [].concat(b.pop || []).entries()) {
+      const o = typeof pp === 'string' ? { text: pp } : pp, id = `${sid}-pop${k}-${j}`, t0 = r3(b.start + (o.delay || 0));
+      html += `<div id="${id}" class="clip tpop" data-start="${t0}" data-duration="${r3(Math.min(o.dur || 1.6, end - t0))}" data-track-index="4" style="left:${o.x ?? 620}px;top:${o.y ?? 70}px"><div class="tpop-in" id="${id}-in" style="color:${o.color || '#FFE14D'};font-size:${o.size || 44}px">${esc(o.text)}</div></div>\n`;
+      tweens += `tl.fromTo('#${id}-in', { scale: 0.3, opacity: 0, rotation: -14 }, { scale: 1, opacity: 1, rotation: -6, duration: 0.18, ease: 'back.out(2.5)' }, ${t0});\n`;
+    }
+    if (b.inset) {
+      const ins = track.insets.find((q) => q.t === r3(b.start + (b.inset.delay || 0)) && q.shot === b.inset.shot), id = ins.canvas.replace(/-cv$/, '');
+      html += `<div id="${id}" class="clip inset ${ins.side}" data-start="${ins.t}" data-duration="${ins.dur}" data-track-index="5"><div class="inset-in" id="${id}-in"><canvas id="${ins.canvas}" width="300" height="300"></canvas>${ins.label ? `<div class="inset-lab">${esc(ins.label)}</div>` : ''}</div></div>\n`;
+      tweens += `tl.fromTo('#${id}-in', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: 'back.out(2)' }, ${ins.t});\n`;
+    }
     if (b.rewind) {
       const id = `${sid}-rw${b.i}`, t0 = r3(b.start);
       html += `<div id="${id}" class="clip rw" data-start="${t0}" data-duration="${REWIND_DUR}" data-track-index="2"><div class="rw-lines"></div><div class="rw-band" id="${id}-band"></div><div class="rw-tag">&#9664;&#9664; REWIND</div><div class="rw-tc">-00:01:00</div></div>\n`;
@@ -257,6 +295,7 @@ function buildScene(s) {
   const doc = `<template>
 <style>
   @font-face { font-family: 'Patrick Hand'; src: url('assets/fonts/PatrickHand.woff2') format('woff2'); }
+  @font-face { font-family: 'Luckiest Guy'; src: url('assets/fonts/LuckiestGuy.ttf') format('truetype'); }
   #root { position: absolute; inset: 0; }
   #${sid}-panel { position: absolute; left: 0; top: ${PANEL_TOP}px; width: 1080px; height: ${PANEL_H}px; overflow: hidden; background: #E9DCC8; }
   #${sid}-canvas { position: absolute; inset: 0; width: 1080px; height: ${PANEL_H}px; display: block; }
@@ -265,6 +304,15 @@ function buildScene(s) {
   #${sid}-panel .cap-in { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
   #${sid}-panel .cap .txt { font: 900 40px/1.12 Nunito, sans-serif; color: #fff; -webkit-text-stroke: 9px ${PLUM}; paint-order: stroke fill; text-wrap: balance; }
   #${sid}-panel .cap.narr .txt { font-style: italic; color: #FFF3D6; }
+  #${sid}-panel .popw { position: absolute; z-index: 8; left: 0; width: 1080px; top: ${PANEL_H * 0.6 - 60}px; height: 120px; display: flex; align-items: center; justify-content: center; }
+  #${sid}-panel .popw-in { font: 400 92px/1 'Luckiest Guy', Nunito, sans-serif; text-transform: uppercase; -webkit-text-stroke: 16px #111; paint-order: stroke fill; letter-spacing: .02em; text-shadow: 0 6px 0 #111; white-space: nowrap; }
+  #${sid}-panel .tpop { position: absolute; z-index: 7; }
+  #${sid}-panel .tpop-in { font: 400 44px/1 'Luckiest Guy', Nunito, sans-serif; text-transform: uppercase; -webkit-text-stroke: 8px #111; paint-order: stroke fill; white-space: nowrap; }
+  #${sid}-panel .inset { position: absolute; z-index: 6; top: 40px; }
+  #${sid}-panel .inset.left { left: 40px; } #${sid}-panel .inset.right { right: 40px; }
+  #${sid}-panel .inset-in { position: relative; width: 300px; height: 300px; }
+  #${sid}-panel .inset canvas { width: 300px; height: 300px; border-radius: 50%; border: 6px solid #fff; box-shadow: 0 0 0 4px #111, 0 8px 18px rgba(0,0,0,.4); display: block; }
+  #${sid}-panel .inset-lab { position: absolute; left: -10px; right: -10px; top: -30px; text-align: center; font: 400 26px/1 'Luckiest Guy', Nunito, sans-serif; color: #fff; -webkit-text-stroke: 6px #111; paint-order: stroke fill; white-space: nowrap; }
   #${sid}-panel .pill { font: 900 28px/1 Nunito, sans-serif; color: #fff; padding: 6px 14px 7px; border-radius: 99px; border: 3px solid ${PLUM}; letter-spacing: .04em; text-transform: uppercase; }
   #${sid}-ctr { position: absolute; left: 0; width: 1080px; top: ${PANEL_TOP + PANEL_H + 70}px; display: flex; justify-content: center; }
   #${sid}-ctr .ctr-in { background: #FFF6E8; border: 4px solid ${PLUM}; border-radius: 12px; padding: 10px 18px 6px; box-shadow: 4px 5px 0 ${PLUM}; text-align: center; min-width: 330px; box-sizing: border-box; } /* grows to fit long text */
@@ -359,7 +407,33 @@ ${HOOK ? `  tl.set('#frame-title', { opacity: 0 }, 0); tl.to('#frame-hook', { op
 </script>
 </template>
 `;
-writeFileSync(join(out, 'compositions', 'frame.html'), frame);
+// reference-style frame (ep.frame === 'stripes'): grey diagonal stripes above, orange below,
+// a white title pill over the scene and a white PART pill under it
+const STRIPES = ep.frame === 'stripes';
+const frameStripes = `<template>
+<style>
+  @font-face { font-family: 'Luckiest Guy'; src: url('assets/fonts/LuckiestGuy.ttf') format('truetype'); }
+  #root { position: absolute; inset: 0; }
+  #fs-top { position: absolute; left: 0; top: 0; width: 1080px; height: ${PANEL_TOP}px; background: repeating-linear-gradient(-32deg, #3A3A3E 0 26px, #8E8E94 26px 36px, #55555B 36px 62px, #C9C9CE 62px 68px); }
+  #fs-bot { position: absolute; left: 0; top: ${PANEL_TOP + PANEL_H}px; width: 1080px; bottom: 0; background: repeating-linear-gradient(-32deg, #F07A2C 0 34px, #FFB070 34px 40px, #E3661B 40px 70px, #D9D9DE 70px 78px); }
+  #fs-title { position: absolute; left: 60px; width: 960px; top: ${PANEL_TOP - 190}px; height: 160px; display: flex; align-items: center; justify-content: center; }
+  #fs-title span { background: #fff; border-radius: 48px; padding: 22px 42px; font: italic 900 50px/1.12 Nunito, sans-serif; color: #111; text-align: center; text-wrap: balance; box-shadow: 0 8px 0 rgba(0,0,0,.25); }
+  #fs-part { position: absolute; left: 0; width: 1080px; top: ${PANEL_TOP + PANEL_H + 46}px; display: flex; justify-content: center; }
+  #fs-part span { background: #fff; border-radius: 99px; padding: 12px 40px; font: 800 40px/1 Nunito, sans-serif; color: #111; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+</style>
+<div id="root" data-composition-id="frame" data-width="1080" data-height="1920">
+  <div id="fs-top"></div><div id="fs-bot"></div>
+  <div id="fs-title"><span>${esc(ep.screenTitle || ep.title)}</span></div>
+  <div id="fs-part"${LONG ? ' style="display:none"' : ''}><span>Part ${partNo}</span></div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  window.__timelines['frame'] = tl;
+</script>
+</template>
+`;
+writeFileSync(join(out, 'compositions', 'frame.html'), STRIPES ? frameStripes : frame);
+writeFileSync(join(out, 'frame.json'), JSON.stringify({ style: STRIPES ? 'stripes' : 'paper' }));
 
 const mark = `<template>
 <style>
@@ -390,10 +464,10 @@ const REAL = existsSync(join(ROOT, 'sfx/real/index.json')) ? JSON.parse(readFile
 // hit = the moment in the action (seconds after it starts) the sound's loudest point should land on
 const ACT_SFX = {
   knock: [0.42, 0.72, 1.0].map((d) => ({ name: 'knock', hit: d, volume: 0.9 })),
-  flinch: [{ name: 'whoosh', hit: 0.1, volume: 0.5 }, { name: 'gasp', hit: 0.15, volume: 0.8 }],
+  flinch: [{ name: 'whoosh', hit: 0.1, volume: 0.5 }],
   jump: [{ name: 'whoosh', hit: 0.3, volume: 0.5 }],
   facepalm: [{ name: 'facepalm', hit: 0.35, volume: 0.8 }],
-  sneeze: [{ name: 'sneeze', hit: 0.66, volume: 1.0 }],
+  sneeze: [{ name: 'whoosh', hit: 0.66, volume: 0.6 }], // the sneeze itself is narrated, never played (owner's rule)
 };
 const female = (key) => /^(af|bf)_/.test(((ep.voices || {})[(ep.cast[key] || {}).as || key] || {}).kokoro || '');
 const actSfx = (b) => Object.entries(b.act || {}).flatMap(([who, v]) => {
@@ -406,7 +480,7 @@ const actSfx = (b) => Object.entries(b.act || {}).flatMap(([who, v]) => {
   });
 });
 // reactions you can see are reactions you can hear: a face that starts laughing plays a laugh, a shocked face a gasp
-const faceSfx = (b) => Object.entries(b.face || {}).flatMap(([who, f]) => f === 'laugh' ? [{ name: female(who) ? 'laugh_f' : 'laugh_m', delay: 0.05, volume: 0.8 }] : []);
+const faceSfx = () => []; // owner's rule: vocal effects (laughs, gasps, snores) are narrated ("She laughs."), never played
 for (const s of scenes) for (const b of s.beats) for (const e of [].concat(b.sfx || [], actSfx(b), b.quiet ? [] : faceSfx(b), b.rewind ? [{ name: 'rewind', volume: 0.7 }] : [], b.cup === 'spill' ? [{ name: 'splash', delay: 0.1, volume: 0.7 }] : [], b.door ? [{ name: 'door', delay: (b.door.delay || 0), volume: 0.6 }] : [])) {
   const c = typeof e === 'string' ? { name: e } : e;
   const alias = { door: 'door_open' }[c.name] || c.name;
