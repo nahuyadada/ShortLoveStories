@@ -383,16 +383,36 @@ for (const s of scenes) for (const b of s.beats) if (b.line) {
 }
 // sound effects (beat sfx: 'click' | { name, delay, volume } | [...]) and an ambience bed (ep.ambience)
 const probe = (f) => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
-let sfx = '', sfxN = 0, songCredit = null;
+let sfx = '', sfxN = 0, songCredit = null; const sfxCredits = [];
 const blackAbs = (() => { for (const s of scenes) for (const b of s.beats) if (b.black) return r3(s.at + b.start); return null; })();
 mkdirSync(join(out, 'assets/sfx'), { recursive: true });
-const ACT_SFX = { knock: [0.42, 0.72, 1.0].map((d) => ({ name: 'knock', delay: d, volume: 0.9 })), flinch: [{ name: 'whoosh', delay: 0.05, volume: 0.5 }], jump: [{ name: 'whoosh', delay: 0.25, volume: 0.5 }], facepalm: [{ name: 'card', delay: 0.33, volume: 0.6 }] };
-const actSfx = (b) => Object.values(b.act || {}).flatMap((v) => { const k = typeof v === 'string' ? v : v.kind, d = (typeof v === 'object' && v.delay) || 0; return (ACT_SFX[k] || []).map((e) => ({ ...e, delay: e.delay + d })); });
+const REAL = existsSync(join(ROOT, 'sfx/real/index.json')) ? JSON.parse(readFileSync(join(ROOT, 'sfx/real/index.json'), 'utf8')) : {};
+// hit = the moment in the action (seconds after it starts) the sound's loudest point should land on
+const ACT_SFX = {
+  knock: [0.42, 0.72, 1.0].map((d) => ({ name: 'knock', hit: d, volume: 0.9 })),
+  flinch: [{ name: 'whoosh', hit: 0.1, volume: 0.5 }, { name: 'gasp', hit: 0.15, volume: 0.8 }],
+  jump: [{ name: 'whoosh', hit: 0.3, volume: 0.5 }],
+  facepalm: [{ name: 'facepalm', hit: 0.35, volume: 0.8 }],
+  sneeze: [{ name: 'sneeze', hit: 0.66, volume: 1.0 }],
+};
+const female = (key) => /^(af|bf)_/.test(((ep.voices || {})[(ep.cast[key] || {}).as || key] || {}).kokoro || '');
+const actSfx = (b) => Object.entries(b.act || {}).flatMap(([who, v]) => {
+  const k = typeof v === 'string' ? v : v.kind, d = (typeof v === 'object' && v.delay) || 0;
+  return (ACT_SFX[k] || []).map((e) => {
+    let name = e.name;
+    if (name === 'sneeze' || name === 'gasp') name += female(who) ? '_f' : '_m';
+    const peak = (REAL[name] || {}).peak || 0;
+    return { name, volume: e.volume, delay: d + e.hit - peak }; // may start before the beat so the peak lands on the hit
+  });
+});
 for (const s of scenes) for (const b of s.beats) for (const e of [].concat(b.sfx || [], actSfx(b), b.rewind ? [{ name: 'rewind', volume: 0.7 }] : [], b.cup === 'spill' ? [{ name: 'splash', delay: 0.1, volume: 0.7 }] : [], b.door ? [{ name: 'door', delay: (b.door.delay || 0), volume: 0.6 }] : [])) {
-  const c = typeof e === 'string' ? { name: e } : e, src = join(ROOT, 'sfx', c.name + '.m4a');
+  const c = typeof e === 'string' ? { name: e } : e;
+  const alias = { door: 'door_open' }[c.name] || c.name;
+  const src = existsSync(join(ROOT, 'sfx/real', alias + '.m4a')) ? join(ROOT, 'sfx/real', alias + '.m4a') : join(ROOT, 'sfx', c.name + '.m4a');
+  if (REAL[alias] && REAL[alias].credit && !sfxCredits.includes(REAL[alias].credit)) sfxCredits.push(REAL[alias].credit);
   if (!existsSync(src)) throw new Error(`unknown sfx "${c.name}" (see sfx/ and tools/make_sfx.py)`);
   copyFileSync(src, join(out, 'assets/sfx', c.name + '.m4a'));
-  const t0 = r3(s.at + b.start + (c.delay || 0)), d = r3(Math.min(probe(src), TOTAL - t0));
+  const t0 = r3(Math.max(0, s.at + b.start + (c.delay || 0))), d = r3(Math.min(probe(src), TOTAL - t0));
   if (d > 0.05) sfx += `    <audio id="sfx-${sfxN}" class="clip" src="assets/sfx/${c.name}.m4a" data-start="${t0}" data-duration="${d}" data-track-index="${20 + sfxN}" data-volume="${c.volume || 0.8}"></audio>\n`;
   sfxN++;
 }
@@ -430,6 +450,7 @@ const creditsDb = JSON.parse(readFileSync(join(ROOT, 'music/kevin-macleod/CREDIT
 });
 if (ep.ambience && ep.ambience.credit) credits.push(ep.ambience.credit);
 if (songCredit && !credits.includes(songCredit)) credits.push(songCredit);
+for (const c of sfxCredits) credits.push(c);
 writeFileSync(join(out, 'credits.txt'), credits.join('\n') + '\n');
 
 const index = `<!doctype html>

@@ -5,7 +5,8 @@
   "author": "moxobna",
   "license": "CC0",
   "url": "https://freesound.org/s/54505/",
-  "credit": null
+  "credit": null,
+  "peak": 1.19
  },
  "sneeze_m": {
   "id": 82538,
@@ -13,7 +14,8 @@
   "author": "Electron John",
   "license": "CC0",
   "url": "https://freesound.org/s/82538/",
-  "credit": null
+  "credit": null,
+  "peak": 0.52
  },
  "knock": {
   "id": 421585,
@@ -21,7 +23,8 @@
   "author": "UberBosser",
   "license": "CC0",
   "url": "https://freesound.org/s/421585/",
-  "credit": null
+  "credit": null,
+  "peak": 0.01
  },
  "door_open": {
   "id": 219499,
@@ -29,7 +32,8 @@
   "author": "JarredGibb",
   "license": "CC0",
   "url": "https://freesound.org/s/219499/",
-  "credit": null
+  "credit": null,
+  "peak": 0.39
  },
  "door_close": {
   "id": 15419,
@@ -37,7 +41,8 @@
   "author": "pagancow",
   "license": "CC0",
   "url": "https://freesound.org/s/15419/",
-  "credit": null
+  "credit": null,
+  "peak": 0.56
  },
  "steps": {
   "id": 366111,
@@ -45,7 +50,8 @@
   "author": "WakuWakuWakuWaku",
   "license": "CC0",
   "url": "https://freesound.org/s/366111/",
-  "credit": null
+  "credit": null,
+  "peak": 0.64
  },
  "whoosh": {
   "id": 59995,
@@ -53,7 +59,8 @@
   "author": "qubodup",
   "license": "CC0",
   "url": "https://freesound.org/s/59995/",
-  "credit": null
+  "credit": null,
+  "peak": 0.05
  },
  "box": {
   "id": 459440,
@@ -61,7 +68,8 @@
   "author": "Coral_Island_Studios",
   "license": "CC0",
   "url": "https://freesound.org/s/459440/",
-  "credit": null
+  "credit": null,
+  "peak": 0.18
  },
  "gasp_f": {
   "id": 812418,
@@ -69,7 +77,8 @@
   "author": "CuboRodante",
   "license": "CC0",
   "url": "https://freesound.org/s/812418/",
-  "credit": null
+  "credit": null,
+  "peak": 0.08
  },
  "gasp_m": {
   "id": 318077,
@@ -77,7 +86,8 @@
   "author": "Drkvixn91",
   "license": "CC0",
   "url": "https://freesound.org/s/318077/",
-  "credit": null
+  "credit": null,
+  "peak": 0.74
  },
  "guitar": {
   "id": 315706,
@@ -85,7 +95,8 @@
   "author": "spitefuloctopus",
   "license": "CC0",
   "url": "https://freesound.org/s/315706/",
-  "credit": null
+  "credit": null,
+  "peak": 0.25
  },
  "phone_buzz": {
   "id": 476836,
@@ -93,7 +104,8 @@
   "author": "richwise",
   "license": "CC0",
   "url": "https://freesound.org/s/476836/",
-  "credit": null
+  "credit": null,
+  "peak": 0.04
  },
  "kettle": {
   "id": 231363,
@@ -101,7 +113,8 @@
   "author": "PerMagnusLindborg",
   "license": "CC0",
   "url": "https://freesound.org/s/231363/",
-  "credit": null
+  "credit": null,
+  "peak": 2.94
  },
  "pop": {
   "id": 245646,
@@ -109,7 +122,8 @@
   "author": "unfa",
   "license": "CC0",
   "url": "https://freesound.org/s/245646/",
-  "credit": null
+  "credit": null,
+  "peak": 0.01
  },
  "laugh_f": {
   "id": 397673,
@@ -117,7 +131,8 @@
   "author": "amoyssiadis",
   "license": "CC0",
   "url": "https://freesound.org/s/397673/",
-  "credit": null
+  "credit": null,
+  "peak": 0.37
  },
  "knock3": {
   "id": 194365,
@@ -125,7 +140,8 @@
   "author": "Macif",
   "license": "CC0",
   "url": "https://freesound.org/s/194365/",
-  "credit": null
+  "credit": null,
+  "peak": 0.85
  },
  "facepalm": {
   "id": 395347,
@@ -133,7 +149,8 @@
   "author": "ihitokage",
   "license": "CC0",
   "url": "https://freesound.org/s/395347/",
-  "credit": null
+  "credit": null,
+  "peak": 0.04
  },
  "wall_knock": {
   "id": 457741,
@@ -141,7 +158,8 @@
   "author": "Osiruswaltz",
   "license": "CC0",
   "url": "https://freesound.org/s/457741/",
-  "credit": null
+  "credit": null,
+  "peak": 0.08
  },
  "keys": {
   "id": 267711,
@@ -149,7 +167,8 @@
   "author": "WeeJee_vdH",
   "license": "CC0",
   "url": "https://freesound.org/s/267711/",
-  "credit": null
+  "credit": null,
+  "peak": 0.7
  },
  "thud": {
   "id": 332668,
@@ -157,6 +176,7 @@
   "author": "Reitanna",
   "license": "CC0",
   "url": "https://freesound.org/s/332668/",
-  "credit": null
+  "credit": null,
+  "peak": 0.07
  }
 }
