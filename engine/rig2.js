@@ -18,6 +18,10 @@
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const ease = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
   const lerp = (a, b, u) => a + (b - a) * u;
+  // pose changes overshoot a touch and settle (weight), instead of stopping dead
+  const settle = (u) => { const c1 = 1.25, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
+  const PX_PER_M = 600 / 2.6;   // canvas px per world metre (card is 2.6 m tall)
+  const CYCLE_M = 1.16;          // one full walk cycle (two steps) covers this many metres: feet stay planted
   const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); const f = (c) => Math.max(0, Math.min(255, Math.round(c * k))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
 
   // ---------------- poses (joint targets) ----------------
@@ -97,7 +101,7 @@
     const keys = tl.poses && tl.poses.length ? tl.poses : [{ t: 0, pose: 'stand' }];
     let i = 0; for (let j = 0; j < keys.length; j++) if (keys[j].t <= t) i = j;
     let p = POSES[keys[i].pose] || POSES.stand;
-    if (i > 0) { const u = ease(clamp((t - keys[i].t) / (keys[i].dur || 0.35))); p = blendPose(POSES[keys[i - 1].pose] || POSES.stand, p, u); }
+    if (i > 0) { const u = settle(clamp((t - keys[i].t) / (keys[i].dur || 0.4))); p = blendPose(POSES[keys[i - 1].pose] || POSES.stand, p, u); }
     else p = blendPose(p, p, 1);
     let fx = null, shake = 0, wiggle = false, hop = 0;
     for (const A of tl.acts || []) {
@@ -105,7 +109,7 @@
       const u = t - A.t; if (u < 0 || u > def.dur) continue;
       const st = def.steps; let k = 0; for (let j = 0; j < st.length; j++) if (st[j][0] <= u) k = j;
       const s0 = st[k], s1 = st[Math.min(k + 1, st.length - 1)];
-      const w = s1 === s0 ? 1 : ease(clamp((u - s0[0]) / (s1[0] - s0[0])));
+      const w = s1 === s0 ? 1 : settle(clamp((u - s0[0]) / (s1[0] - s0[0])));
       const from = s0[1] === 'stand' ? p : blendPose(POSES[s0[1]], POSES[s0[1]], 1), to = s1[1] === 'stand' ? p : blendPose(POSES[s1[1]], POSES[s1[1]], 1);
       p = blendPose(from, to, w);
       if (s0[2] && u - s0[0] < 0.25) { fx = s0[2].fx || fx; shake = s0[2].shake || shake; }
@@ -115,10 +119,32 @@
     return { p, fx, shake, wiggle, hop };
   }
   function posAt(tl, t) {
-    let x = 0, moving = 0, dir = 0;
-    const ks = tl.pos || [{ t: 0, x: 0 }]; x = ks[0].x;
-    for (const k of ks) { if (t < k.t) break; const u = k.dur ? clamp((t - k.t) / k.dur) : 1; if (u > 0 && u < 1) { moving = 1; dir = Math.sign(k.x - x); } x = lerp(x, k.x, k.dur ? (u < 1 ? u : 1) : 1); }
-    return { x, moving, dir };
+    let x = 0, z = 0, moving = 0, dir = 0, walked = 0;
+    const ks = tl.pos && tl.pos.length ? tl.pos : [{ t: 0, x: 0 }]; x = ks[0].x; z = ks[0].z || 0;
+    for (const k of ks) {
+      if (t < k.t) break;
+      const u = k.dur ? clamp((t - k.t) / k.dur) : 1, e = ease(u), x0 = x, z0 = z;
+      x = lerp(x0, k.x, e); z = lerp(z0, k.z == null ? z0 : k.z, e);
+      if (u > 0 && u < 1) { moving = 1; dir = Math.sign(k.x - x0); walked = Math.hypot(x - x0, z - z0); }
+    }
+    return { x, moving, dir, walked };
+  }
+  // facing over time: explicit keys plus walking (face where you walk), each change animated as a quick turn
+  function facingAt(tl, t) {
+    const ev = (tl.facing || []).map((k) => ({ t: k.t, f: k.f }));
+    const ks = tl.pos && tl.pos.length ? tl.pos : [];
+    let x = ks.length ? ks[0].x : 0;
+    for (const k of ks) { if (k.dur && Math.abs(k.x - x) > 0.05) { ev.push({ t: k.t, f: Math.sign(k.x - x), walk: 1 }); ev.push({ t: k.t + k.dur, f: null }); } x = k.x; }
+    ev.sort((a, b) => a.t - b.t);
+    let cur = 0, prev = 0, at = -9, explicit = 0;
+    for (const e of ev) {
+      if (e.t > t) break;
+      const nf = e.f === null ? explicit : e.f;
+      if (!e.walk && e.f !== null) explicit = e.f;
+      if (nf !== cur) { prev = cur; cur = nf; at = e.t; }
+    }
+    const u = clamp((t - at) / 0.28);
+    return { f: u < 0.5 ? prev : cur, turn: u < 1 ? Math.max(0.12, Math.abs(Math.cos(u * Math.PI))) : 1 };
   }
 
   // ---------------- drawing ----------------
@@ -129,7 +155,20 @@
     ctx.arc(x1, y1, w1, a + Math.PI / 2, a - Math.PI / 2, true);
     ctx.lineTo(x0 - nx * w0, y0 - ny * w0);
     ctx.arc(x0, y0, w0, a - Math.PI / 2, a + Math.PI / 2, true);
-    ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = LW; ctx.strokeStyle = LINE; ctx.stroke();
+    ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+    ctx.save(); ctx.clip();
+    const sgn = nx > 0 ? 1 : -1, bx = nx * sgn, by = ny * sgn;     // shadow on the side facing away from the light (screen right)
+    ctx.beginPath();
+    ctx.moveTo(x0 + bx * w0 * 0.25, y0 + by * w0 * 0.25); ctx.lineTo(x1 + bx * w1 * 0.25, y1 + by * w1 * 0.25);
+    ctx.lineTo(x1 + bx * w1 * 2, y1 + by * w1 * 2); ctx.lineTo(x0 + bx * w0 * 2, y0 + by * w0 * 2); ctx.closePath();
+    ctx.fillStyle = 'rgba(42,36,51,0.17)'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x0 - bx * w0 * 0.55, y0 - by * w0 * 0.55); ctx.lineTo(x1 - bx * w1 * 0.55, y1 - by * w1 * 0.55);
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = Math.max(2, w1 * 0.35); ctx.lineCap = 'round'; ctx.stroke();   // highlight
+    ctx.restore();
+    ctx.beginPath(); ctx.moveTo(x0 + nx * w0, y0 + ny * w0); ctx.lineTo(x1 + nx * w1, y1 + ny * w1);
+    ctx.arc(x1, y1, w1, a + Math.PI / 2, a - Math.PI / 2, true); ctx.lineTo(x0 - nx * w0, y0 - ny * w0);
+    ctx.arc(x0, y0, w0, a - Math.PI / 2, a + Math.PI / 2, true); ctx.closePath();
+    ctx.lineWidth = LW; ctx.strokeStyle = LINE; ctx.lineCap = 'butt'; ctx.stroke();
   }
   function circle(ctx, x, y, r, fill, lw = LW) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); if (lw) { ctx.lineWidth = lw; ctx.strokeStyle = LINE; ctx.stroke(); } }
 
@@ -258,8 +297,7 @@
   function solve(kit, tl, t) {
     const { p, fx, shake, wiggle, hop } = poseAt(tl, t);
     const P = posAt(tl, t);
-    const fk2 = lastKey(tl.facing, t); let f = fk2 ? fk2.f : 0;
-    if (P.moving && P.dir) f = P.dir; // walk in profile
+    const FA = facingAt(tl, t), f = FA.f;
     const face = (lastKey(tl.faces, t) || { expr: 'neutral' }).expr;
     let viseme = null, env = 0;
     for (const s of tl.talk || []) if (t >= s.t0 && t < s.t1) { const i = Math.floor((t - s.t0) * 15); env = (s.env || [])[i] || 0; viseme = s.vis ? s.vis[i] || 'M' : env > 0.5 ? 'D' : env > 0.3 ? 'A' : env > 0.12 ? 'S' : 'M'; }
@@ -267,19 +305,23 @@
     const seed = (kit.seed || 1), per = 3.6, ph = ((seed * 7.13) % 1) * per, n = Math.floor((t + ph) / per);
     const bS = n * per - ph + (((seed * 31 + n) * 0.6180339) % 1) * 1.3, blink = t - bS >= 0 && t - bS < 0.12;
     // walk cycle
-    let walk = 0; if (P.moving) walk = t * 2 * Math.PI * 1.7;
+    // walk cycle from the distance walked (not from time), so planted feet don't slide
+    let walk = 0; if (P.moving) walk = (P.walked / CYCLE_M) * 2 * Math.PI;
     const it = lastKey(tl.items, t);
-    return { p, fx, shake, wiggle, hop, x: P.x, moving: P.moving, f, face, viseme, env, blink, walk, t, item: it ? it.item : null };
+    return { p, fx, shake, wiggle, hop, x: P.x, moving: P.moving, f, turn: FA.turn, face, viseme, env, blink, walk, t, item: it ? it.item : null };
   }
 
   function draw(ctx, kit, S) {
     const W = 400, Hh = 600, t = S.t, p = S.p, prof = Math.abs(S.f) > 0.5, dir = S.f >= 0 ? 1 : -1;
     ctx.clearRect(0, 0, W, Hh); S.hands = [];
+    ctx.save();
+    if (S.turn < 1) { ctx.translate(200, 0); ctx.scale(S.turn, 1 + (1 - S.turn) * 0.04); ctx.translate(-200, 0); }   // turning: squash through the middle
     const skin = kit.skin || SKIN, top = kit.top || '#5B7DB1', bottom = kit.bottom || '#3E4A5E', shoes = kit.shoes || '#2B2B2B';
     // breathing + idle sway
-    const breath = Math.sin(t * 2.1 + (kit.seed || 1)) * 1.6, sway = Math.sin(t * 0.8 + (kit.seed || 1)) * 0.015;
+    const breath = Math.sin(t * 2.1 + (kit.seed || 1)) * 2.4, sway = Math.sin(t * 0.8 + (kit.seed || 1)) * 0.018;
+    const shift = S.moving || p.sit ? 0 : Math.sin(t * 0.55 + (kit.seed || 1) * 1.7) * 3.5;   // idle weight shift between the feet
     const walkLift = S.moving ? Math.abs(Math.sin(S.walk)) * -7 : 0;
-    const hipX = 200, hipY = 585 - L.th - L.sh - 8 + (p.drop || 0) + walkLift - S.hop + (p.sit ? 64 : 0);
+    const hipX = 200 + shift, hipY = 585 - L.th - L.sh - 8 + (p.drop || 0) + walkLift - S.hop + (p.sit ? 64 : 0);
     const lean = (p.lean || 0) * (prof ? dir : 0.3) + sway + (S.moving ? dir * 0.08 : 0);
     const chestX = hipX + Math.sin(lean) * L.spine, chestY = hipY - Math.cos(lean) * L.spine - breath;
     const neckX = chestX + Math.sin(lean) * L.neck, neckY = chestY - L.neck;
@@ -302,6 +344,7 @@
       limb(ctx, hx, hy, kx, ky, 16, 13, col); limb(ctx, kx, ky, ax, ay, 11, 9, kit.skirt ? shade(skin.length === 7 ? skin : '#FFE6D6', side.shade) : col);
       const fdir = prof ? side.s : side.s * 0.6;
       ctx.beginPath(); ctx.ellipse(ax + fdir * 10, ay + 2, 17, 9, 0, 0, Math.PI * 2); ctx.fillStyle = shade(shoes, side.shade); ctx.fill(); ctx.lineWidth = LW; ctx.strokeStyle = LINE; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ax + fdir * 10 - 15, ay + 6); ctx.quadraticCurveTo(ax + fdir * 10, ay + 11, ax + fdir * 10 + 15, ay + 6); ctx.strokeStyle = '#F4F1E8'; ctx.lineWidth = 3; ctx.stroke();
     };
     const drawArm = (side, phase) => {
       const arm = p['arm' + side.k];
@@ -317,6 +360,7 @@
       const col = shade(kit.sleeve || top, side.shade);
       limb(ctx, shx, shy, ex, ey, 13, 11, col); limb(ctx, ex, ey, hx, hy, 11, 9, col);
       circle(ctx, hx, hy, L.hand, shade(skin, side.shade));
+      const th = Math.atan2(hy - ey, hx - ex) - fx * 1.1; circle(ctx, hx + Math.cos(th) * L.hand * 0.85, hy + Math.sin(th) * L.hand * 0.85, L.hand * 0.42, shade(skin, side.shade), 2.4);
       S.hands.push([hx, hy]);
       return [hx, hy];
     };
@@ -328,7 +372,13 @@
     ctx.save(); ctx.translate(hipX, hipY); ctx.rotate(lean);
     const tw = prof ? 24 : 34, cw = prof ? 26 : 38;
     ctx.beginPath(); ctx.moveTo(-tw, 4); ctx.quadraticCurveTo(-cw - 2, -L.spine * 0.55, -cw + 4, -L.spine - 4); ctx.quadraticCurveTo(0, -L.spine - 14, cw - 4, -L.spine - 4);
-    ctx.quadraticCurveTo(cw + 2, -L.spine * 0.55, tw, 4); ctx.closePath(); ctx.fillStyle = top; ctx.fill(); ctx.lineWidth = LW; ctx.strokeStyle = LINE; ctx.stroke();
+    ctx.quadraticCurveTo(cw + 2, -L.spine * 0.55, tw, 4); ctx.closePath(); ctx.fillStyle = top; ctx.fill();
+    ctx.save(); ctx.clip(); ctx.fillStyle = 'rgba(42,36,51,0.16)'; ctx.beginPath(); ctx.ellipse(cw * 0.9, -L.spine * 0.5, cw * 0.55, L.spine * 0.75, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(42,36,51,0.18)'; ctx.fillRect(-cw - 4, -L.spine - 16, cw * 2 + 8, 14);   // shadow under the chin
+    ctx.restore();
+    ctx.beginPath(); ctx.moveTo(-tw, 4); ctx.quadraticCurveTo(-cw - 2, -L.spine * 0.55, -cw + 4, -L.spine - 4); ctx.quadraticCurveTo(0, -L.spine - 14, cw - 4, -L.spine - 4);
+    ctx.quadraticCurveTo(cw + 2, -L.spine * 0.55, tw, 4); ctx.closePath(); ctx.lineWidth = LW; ctx.strokeStyle = LINE; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-12, -L.spine - 8); ctx.quadraticCurveTo(0, -L.spine + 4, 12, -L.spine - 8); ctx.strokeStyle = LINE; ctx.lineWidth = 2.4; ctx.stroke();
     if (kit.skirt) { ctx.beginPath(); ctx.moveTo(-tw - 2, -6); ctx.lineTo(tw + 2, -6); ctx.lineTo(tw + 18, 48); ctx.lineTo(-tw - 18, 48); ctx.closePath(); ctx.fillStyle = bottom; ctx.fill(); ctx.stroke(); }
     else { ctx.beginPath(); ctx.moveTo(-tw, -6); ctx.lineTo(tw, -6); ctx.lineTo(tw + 2, 14); ctx.lineTo(-tw - 2, 14); ctx.closePath(); ctx.fillStyle = bottom; ctx.fill(); ctx.stroke(); }
     if (kit.accent) { ctx.beginPath(); ctx.moveTo(-10, -L.spine - 6); ctx.lineTo(0, -L.spine + 10); ctx.lineTo(10, -L.spine - 6); ctx.strokeStyle = kit.accent; ctx.lineWidth = 5; ctx.stroke(); }
@@ -354,6 +404,7 @@
     // action fx
     if (S.fx === 'sneeze') { ctx.save(); ctx.translate(headX + dir * 60, headY + 10); ctx.strokeStyle = LINE; ctx.lineWidth = 4; ctx.lineCap = 'round'; for (const a of [-0.5, -0.2, 0.1, 0.4]) { ctx.beginPath(); ctx.moveTo(Math.cos(a) * 10 * (prof ? dir : 1), Math.sin(a) * 10); ctx.lineTo(Math.cos(a) * 34 * (prof ? dir : 1), Math.sin(a) * 34); ctx.stroke(); } ctx.fillStyle = '#fff'; ctx.font = '900 34px Nunito, sans-serif'; ctx.lineWidth = 7; ctx.strokeText('CHOO!', -60, -40); ctx.fillText('CHOO!', -60, -40); ctx.restore(); }
     if (S.fx === 'knock') { ctx.save(); ctx.translate(chestX + dir * 120, chestY - 30); ctx.strokeStyle = LINE; ctx.lineWidth = 4; ctx.lineCap = 'round'; for (const a of [-0.6, 0, 0.6]) { ctx.beginPath(); ctx.moveTo(Math.cos(a) * 8 * dir, Math.sin(a) * 8); ctx.lineTo(Math.cos(a) * 24 * dir, Math.sin(a) * 24); ctx.stroke(); } ctx.fillStyle = '#fff'; ctx.font = '900 28px Nunito, sans-serif'; ctx.lineWidth = 7; ctx.strokeText('KNOCK', -46, -30); ctx.fillText('KNOCK', -46, -30); ctx.restore(); }
+    ctx.restore();
   }
 
   G.Rig2 = { POSES, ACTIONS, EXPR, solve, draw, L };

@@ -764,7 +764,7 @@
         if (t < k.t) break;
         const u = k.dur ? clamp((t - k.t) / k.dur) : 1;
         if (u > 0 && u < 1) moving = 1;
-        const e = easeMove(u); x = x + (k.x - x) * e; z = z + (k.z - z) * e;
+        const e = a.kit && a.kit.rig === 2 ? ease(u) : easeMove(u); x = x + (k.x - x) * e; z = z + (k.z - z) * e;   // jointed characters: same curve their feet use
       }
       return { x, z, moving };
     }
