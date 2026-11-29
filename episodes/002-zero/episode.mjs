@@ -26,22 +26,24 @@ export default {
   speakers: { narrator: 'Kai', kai: 'Kai', saya: 'Saya', jun: 'Jun', sora: 'Sora' },
   music: {
     part1: [
-      { file: 'Carefree.mp3', from: 'zero', to: 'class', volume: 0.24, fadeIn: 0.6, fadeOut: 1.4 },
-      { file: 'Touching_Moments_Two_-_Higher.mp3', from: 'umbrella', to: 'umbrella', volume: 0.3, fadeIn: 1.0, fadeOut: 1.5, lead: 0.6 },
+      { file: 'Wholesome.mp3', from: 'zero', to: 'class', volume: 0.24, fadeIn: 0.6, fadeOut: 1.4 },
+      { file: 'Bathed_in_the_Light.mp3', from: 'umbrella', to: 'umbrella', volume: 0.3, fadeIn: 1.0, fadeOut: 1.5, lead: 0.6, mediaStart: 4 },
     ],
     part2: [
-      { file: 'Wallpaper.mp3', from: 'chart', to: 'tired', volume: 0.24, fadeIn: 0.6, fadeOut: 1.4 },
-      { file: 'Sincerely.mp3', from: 'sora', to: 'sora', volume: 0.3, fadeIn: 1.0, fadeOut: 1.5, lead: 0.6 },
+      { file: 'Somewhere_Sunny.mp3', from: 'chart', to: 'tired', volume: 0.24, fadeIn: 0.6, fadeOut: 1.4 },
+      { file: 'Gymnopedie_No_1.mp3', from: 'sora', to: 'sora', volume: 0.34, fadeIn: 1.0, fadeOut: 1.5, lead: 0.6, mediaStart: 3 },
     ],
     part3: [
-      { file: 'Dreamer.mp3', from: 'lanterns', to: 'lanterns', volume: 0.26, fadeIn: 0.6, fadeOut: 1.4 },
-      { file: 'Touching_Moments_Two_-_Higher.mp3', from: 'festival', to: 'festival', volume: 0.32, fadeIn: 0.8, fadeOut: 1.5, lead: 0.5 },
+      { file: 'Enchanted_Valley.mp3', from: 'lanterns', to: 'lanterns', volume: 0.3, fadeIn: 0.6, fadeOut: 1.4, mediaStart: 4 },
+      { file: 'Comfortable_Mystery_4.mp3', from: 'festival', to: 'festival', volume: 0.3, fadeIn: 0.8, fadeOut: 1.5, lead: 0.5 },
     ],
     part4: [
-      { file: 'Sincerely.mp3', from: 'stop', to: 'stop', volume: 0.28, fadeIn: 0.8, fadeOut: 1.4 },
-      { file: 'Heartwarming.mp3', from: 'morning', to: 'morning', volume: 0.32, fadeIn: 0.8, fadeOut: 2.0, lead: 0.8 },
+      { file: 'Gymnopedie_No_1.mp3', from: 'stop', to: 'stop', volume: 0.34, fadeIn: 0.8, fadeOut: 1.4, mediaStart: 3 },
+      { file: 'Bathed_in_the_Light.mp3', from: 'morning', to: 'morning', volume: 0.3, fadeIn: 0.8, fadeOut: 2.0, lead: 0.8, mediaStart: 4 },
     ],
   },
+
+
 
   // ───────────────────────── PART 1 · Zero ─────────────────────────
   part1: [
