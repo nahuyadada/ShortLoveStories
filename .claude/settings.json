@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -I tools/youtube_upload.py *)",
+      "Bash(python3 -I ../../../tools/youtube_upload.py *)"
+    ]
+  }
+}
