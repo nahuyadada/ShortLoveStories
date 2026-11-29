@@ -12,7 +12,31 @@ min_score = float(sys.argv[2]) if len(sys.argv) > 2 else 0.8
 manifest = json.load(open(f"{vo_dir}/manifest.json"))
 model = WhisperModel("small.en", device="cpu", compute_type="int8")
 
-NUM = {"seven": "7", "seventeen": "17", "ten": "10", "forty-five": "45", "fortyfive": "45"}
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
+
+
+def numberize(words):
+    """Turn spoken numbers ("three hundred sixty-four") into digits so "364" and words match."""
+    out, cur, active, last = [], 0, False, ""
+    for w in words + [""]:
+        if active and (w in ONES or w in TENS) and last in ONES:
+            out.append(str(cur)); cur, active = 0, False  # "nine eight" is two numbers
+        last = w
+        if w in ONES:
+            cur += ONES.index(w); active = True
+        elif w in TENS:
+            cur += TENS[w]; active = True
+        elif w == "hundred" and active:
+            cur *= 100
+        elif w == "and" and active:
+            continue
+        else:
+            if active:
+                out.append(str(cur)); cur, active = 0, False
+            if w:
+                out.append(w)
+    return out
 
 
 def load16k(path):
@@ -26,7 +50,7 @@ def load16k(path):
 def norm(s):
     s = s.lower().replace("…", " ").replace("-", " ")
     words = re.findall(r"[a-z0-9']+", s)
-    return [NUM.get(w, w) for w in words]
+    return numberize(words)
 
 
 bad = []

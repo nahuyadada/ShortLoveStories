@@ -143,6 +143,7 @@ export default {
         { hold: 0.8, shot: 'close:kai', cut: true, face: { kai: 'crushed' } },
         { say: 'saya', text: 'Everyone says my timer is counting down to Sora.', shot: 'close:saya', cut: true, face: { saya: 'lookaway' } },
         { say: 'saya', text: 'The festival is in two days. My timer ends at the festival.', shot: 'close:saya', face: { saya: 'sad' } },
+        { say: 'narrator', text: 'You checked your own timer. Still zero. Still no help at all.', shot: 'close:kai', cut: true, face: { kai: 'crushed' } },
         { hold: 2.6, shot: 'close:kai', face: { kai: 'stunned' }, endCard: { line: 'Is her soulmate someone else?', next: 'PART 3 →' } },
       ],
     },
@@ -167,6 +168,7 @@ export default {
         { say: 'narrator', text: 'Not meets. Sees.', shot: 'close:kai', cut: true, face: { kai: 'stunned' }, pose: { jun: 'down' } },
         { say: 'narrator', text: 'Your timer hit zero at the bus stop because you saw her. The real her. The tiny strawberry milk face.', shot: 'close:kai', face: { kai: 'hopeful' } },
         { say: 'narrator', text: 'Hers goes up every time she hides.', shot: 'two:kai,saya' },
+        { say: 'narrator', text: "Which meant Sora wasn't the answer. And the festival was tomorrow.", shot: 'close:kai', cut: true, face: { kai: 'determined' } },
       ],
     },
     {
@@ -220,6 +222,7 @@ export default {
         { say: 'kai', text: 'You remembered.', shot: 'close:kai', cut: true, face: { kai: 'happy' } },
         { say: 'jun', text: 'Forty-six years, three hundred sixty-four days. Still relaxed.', shot: 'wide', cut: true, move: { jun: { x: -1.6, z: 1.1, dur: 1.4 } }, timer: { jun: '46y364d' }, face: { jun: 'deadpan' }, pose: { saya: 'down' } },
         { say: 'narrator', text: 'It was still a terrible song. You listened to it all the way to school.', shot: 'two', face: { kai: 'smitten', saya: 'smitten' } },
+        { say: 'narrator', text: 'She also brought you a strawberry milk. As a joke. You drank all of it.', shot: 'close:saya', cut: true, face: { saya: 'grin' }, pose: { saya: 'hold' } },
         { hold: 3.0, shot: 'two', endCard: { line: 'Follow for more "What if" stories', next: 'FOLLOW ♡' } },
       ],
     },

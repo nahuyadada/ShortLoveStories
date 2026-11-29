@@ -144,6 +144,8 @@ the moment your soulmate *truly sees you*. Hiding the real you makes it go **up*
 
 **SAYA:** The festival is in two days. My timer ends at the festival.
 
+**N:** You checked your own timer. Still zero. Still no help at all.
+
 *[END CARD: "Is her soulmate someone else?" · PART 3 →]*
 
 ---
@@ -181,6 +183,8 @@ the moment your soulmate *truly sees you*. Hiding the real you makes it go **up*
 **N:** Your timer hit zero at the bus stop because you saw her. The real her. The tiny strawberry milk face.
 
 **N:** Hers goes up every time she hides.
+
+**N:** Which meant Sora wasn't the answer. And the festival was tomorrow.
 
 *[Kai tries to find Saya · lanterns lit · festival night]*
 
@@ -265,5 +269,7 @@ the moment your soulmate *truly sees you*. Hiding the real you makes it go **up*
 *[Kai and Saya share one earbud · the terrible song]*
 
 **N:** It was still a terrible song. You listened to it all the way to school.
+
+**N:** She also brought you a strawberry milk. As a joke. You drank all of it.
 
 *[END CARD: Follow for more "What if" stories · FOLLOW ♡]*
