@@ -94,14 +94,14 @@
   const lastKey = (keys, t) => { let k = null; for (const e of keys || []) if (e.t <= t) k = e; return k; };
   function poseAt(tl, t) {
     // base pose (blends over 0.35 s, or the key's dur)
-    const keys = tl.poses || [{ t: 0, pose: 'stand' }];
+    const keys = tl.poses && tl.poses.length ? tl.poses : [{ t: 0, pose: 'stand' }];
     let i = 0; for (let j = 0; j < keys.length; j++) if (keys[j].t <= t) i = j;
     let p = POSES[keys[i].pose] || POSES.stand;
     if (i > 0) { const u = ease(clamp((t - keys[i].t) / (keys[i].dur || 0.35))); p = blendPose(POSES[keys[i - 1].pose] || POSES.stand, p, u); }
     else p = blendPose(p, p, 1);
     let fx = null, shake = 0, wiggle = false, hop = 0;
     for (const A of tl.acts || []) {
-      const def = ACTIONS[A.a]; if (!def) continue;
+      const def = ACTIONS[A.a || A.kind]; if (!def) continue;
       const u = t - A.t; if (u < 0 || u > def.dur) continue;
       const st = def.steps; let k = 0; for (let j = 0; j < st.length; j++) if (st[j][0] <= u) k = j;
       const s0 = st[k], s1 = st[Math.min(k + 1, st.length - 1)];
@@ -145,6 +145,7 @@
     ahh: { eyes: 'squeeze', brows: 0.6, mouth: 'o' }, sneeze: { eyes: 'squeeze', brows: -0.5, mouth: 'wide', blush: 1 },
     sweat: { eyes: 'small', brows: 0.3, worried: 1, mouth: 'flat', fx: 'sweat' }, soft: { eyes: 'open', brows: 0.3, mouth: 'smile', blush: 1 },
   };
+  Object.assign(EXPR, { excited: EXPR.grin, hopeful: EXPR.soft, tearyhappy: EXPR.smitten, crushed: EXPR.sad, cry: EXPR.sad, determined: EXPR.annoyed, proud: EXPR.grin, lookaway: EXPR.deadpan, suspicious: EXPR.annoyed, pouty: EXPR.annoyed, tender: EXPR.sleepy, cold: EXPR.deadpan });
   function drawEye(ctx, kind, x, y, s, side) {
     ctx.save(); ctx.translate(x, y); ctx.lineWidth = 3; ctx.strokeStyle = LINE; ctx.lineCap = 'round';
     if (kind === 'happy') { ctx.beginPath(); ctx.moveTo(-7 * s, 3); ctx.quadraticCurveTo(0, -7, 7 * s, 3); ctx.stroke(); }
@@ -253,12 +254,13 @@
     const bS = n * per - ph + (((seed * 31 + n) * 0.6180339) % 1) * 1.3, blink = t - bS >= 0 && t - bS < 0.12;
     // walk cycle
     let walk = 0; if (P.moving) walk = t * 2 * Math.PI * 1.7;
-    return { p, fx, shake, wiggle, hop, x: P.x, moving: P.moving, f, face, viseme, env, blink, walk, t };
+    const it = lastKey(tl.items, t);
+    return { p, fx, shake, wiggle, hop, x: P.x, moving: P.moving, f, face, viseme, env, blink, walk, t, item: it ? it.item : null };
   }
 
   function draw(ctx, kit, S) {
     const W = 400, Hh = 600, t = S.t, p = S.p, prof = Math.abs(S.f) > 0.5, dir = S.f >= 0 ? 1 : -1;
-    ctx.clearRect(0, 0, W, Hh);
+    ctx.clearRect(0, 0, W, Hh); S.hands = [];
     const skin = kit.skin || SKIN, top = kit.top || '#5B7DB1', bottom = kit.bottom || '#3E4A5E', shoes = kit.shoes || '#2B2B2B';
     // breathing + idle sway
     const breath = Math.sin(t * 2.1 + (kit.seed || 1)) * 1.6, sway = Math.sin(t * 0.8 + (kit.seed || 1)) * 0.015;
@@ -301,6 +303,7 @@
       const col = shade(kit.sleeve || top, side.shade);
       limb(ctx, shx, shy, ex, ey, 13, 11, col); limb(ctx, ex, ey, hx, hy, 11, 9, col);
       circle(ctx, hx, hy, L.hand, shade(skin, side.shade));
+      S.hands.push([hx, hy]);
       return [hx, hy];
     };
     drawBackHair(ctx, kit, headX, headY, S.f, hairSwing);
@@ -325,6 +328,15 @@
     const reachesFace = (arm) => arm.ik && arm.ik[1] < 0;
     if (!prof) { if (!reachesFace(p.armF)) drawArm(sides[0], Math.PI); if (!reachesFace(p.armN)) drawArm(sides[1], 0); headDraw(); if (reachesFace(p.armF)) drawArm(sides[0], Math.PI); if (reachesFace(p.armN)) drawArm(sides[1], 0); }
     else { if (!reachesFace(p.armN)) { headDraw(); drawArm(sides[1], 0); } else { headDraw(); drawArm(sides[1], 0); } }
+    // held item (tl.items): drawn at the near hand (or between both hands for a box)
+    if (S.item && S.hands.length) {
+      const [hx2, hy2] = S.hands[S.hands.length - 1], mid = S.hands.length > 1 ? [(S.hands[0][0] + S.hands[1][0]) / 2, (S.hands[0][1] + S.hands[1][1]) / 2] : [hx2, hy2];
+      ctx.save(); ctx.lineWidth = LW; ctx.strokeStyle = LINE;
+      if (S.item === 'box') { ctx.translate(mid[0], mid[1] - 22); ctx.fillStyle = '#C9955E'; ctx.fillRect(-40, -30, 80, 60); ctx.strokeRect(-40, -30, 80, 60); ctx.fillStyle = '#E8D3A8'; ctx.fillRect(-40, -6, 80, 12); ctx.strokeRect(-40, -6, 80, 12); ctx.fillStyle = '#fff'; ctx.fillRect(4, 10, 28, 14); ctx.strokeRect(4, 10, 28, 14); }
+      else if (S.item === 'mug') { ctx.translate(hx2, hy2 - 14); ctx.fillStyle = '#F4F1E8'; ctx.fillRect(-14, -16, 28, 32); ctx.strokeRect(-14, -16, 28, 32); ctx.beginPath(); ctx.arc(16, 0, 8, -1.2, 1.2); ctx.stroke(); }
+      else if (S.item === 'phone') { ctx.translate(hx2, hy2 - 10); ctx.fillStyle = '#2A2433'; ctx.fillRect(-10, -18, 20, 36); ctx.fillStyle = '#BFE3F5'; ctx.fillRect(-7, -14, 14, 26); }
+      ctx.restore();
+    }
     // action fx
     if (S.fx === 'sneeze') { ctx.save(); ctx.translate(headX + dir * 60, headY + 10); ctx.strokeStyle = LINE; ctx.lineWidth = 4; ctx.lineCap = 'round'; for (const a of [-0.5, -0.2, 0.1, 0.4]) { ctx.beginPath(); ctx.moveTo(Math.cos(a) * 10 * (prof ? dir : 1), Math.sin(a) * 10); ctx.lineTo(Math.cos(a) * 34 * (prof ? dir : 1), Math.sin(a) * 34); ctx.stroke(); } ctx.fillStyle = '#fff'; ctx.font = '900 34px Nunito, sans-serif'; ctx.lineWidth = 7; ctx.strokeText('CHOO!', -60, -40); ctx.fillText('CHOO!', -60, -40); ctx.restore(); }
     if (S.fx === 'knock') { ctx.save(); ctx.translate(chestX + dir * 120, chestY - 30); ctx.strokeStyle = LINE; ctx.lineWidth = 4; ctx.lineCap = 'round'; for (const a of [-0.6, 0, 0.6]) { ctx.beginPath(); ctx.moveTo(Math.cos(a) * 8 * dir, Math.sin(a) * 8); ctx.lineTo(Math.cos(a) * 24 * dir, Math.sin(a) * 24); ctx.stroke(); } ctx.fillStyle = '#fff'; ctx.font = '900 28px Nunito, sans-serif'; ctx.lineWidth = 7; ctx.strokeText('KNOCK', -46, -30); ctx.fillText('KNOCK', -46, -30); ctx.restore(); }

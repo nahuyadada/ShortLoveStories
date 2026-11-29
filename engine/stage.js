@@ -18,7 +18,9 @@
   const HEAD_Y = { tall: 1.34, kid: 0.83, cat: 0.75 };
   const OUTLINE = 0x24202b;
   // sitting characters (kit.sit) carry their head about 0.4 lower
-  const headOf = (kit) => (kit && kit.sit ? HEAD_Y.tall - 0.4 : HEAD_Y[(kit || {}).body] || HEAD_Y.tall);
+  const headOf = (kit) => (kit && kit.rig === 2 ? 1.56 : kit && kit.sit ? HEAD_Y.tall - 0.4 : HEAD_Y[(kit || {}).body] || HEAD_Y.tall);
+  // Rig2 (jointed 2D characters, series look): one canvas redrawn every frame; 400 x 600 art, feet at y = 585
+  const R2_H = 2.6, R2_W = R2_H * 400 / 600, R2_RES = 1.6;
 
   const MOODS = {
     day: { sky: 0xBFE3F5, bg: 0xF3E6D2, hemi: [0xffffff, 0xb9a88e, 0.6], sun: [0xfff4e0, 0.7], window: 0xbfe3f5, tint: 0xffffff },
@@ -567,6 +569,50 @@
       else { const sun = new THREE.Mesh(new THREE.CircleGeometry(2.4, 32), basic(M === MOODS.day ? 0xFFF1B8 : 0xFFC27A)); sun.position.set(-9, M === MOODS.day ? 14 : 3, -34); b.g.add(sun); }
       return { shots: { wide: { pos: [0, 1.9, 7.6], at: [0, 1.3, -1.0] } }, update() {} };
     },
+
+    // "Thin Walls": the 4th-floor hallway of an old apartment building, doors 4B (hers) and 4C (his)
+    hallway(b, M, props) {
+      b.box(16, 0.2, 8, 0x8E6A4E, 0, -0.1, 0, { cast: false });
+      b.flat(16, 1.3, 0x9C4A4A, 0, 0.012, 0.3, {});                                   // runner rug
+      b.box(16, 4.2, 0.2, 0xC9B293, 0, 2.1, -1.7, { cast: false, outline: 0 });
+      b.box(16, 0.9, 0.06, 0xB89B78, 0, 0.45, -1.58, { cast: false, outline: 0.012 }); // wainscot
+      b.box(16, 0.08, 0.1, 0x7A5A44, 0, 0.92, -1.56, { outline: 0 });
+      b.box(16, 0.14, 0.16, 0x7A5A44, 0, 0.07, -1.56, { outline: 0 });
+      const doors = {};
+      for (const [id, x] of [['4B', -1.7], ['4C', 1.7]]) {
+        b.box(1.4, 2.5, 0.14, 0x5A4636, x, 1.25, -1.56);                               // frame
+        b.box(1.16, 2.3, 0.06, 0x221A20, x, 1.15, -1.62, { outline: 0, material: basic(0x221A20) }); // dark inside
+        const hinge = new THREE.Group(); hinge.position.set(x - 0.58, 0, -1.5); b.g.add(hinge);
+        const hb = new Builder(hinge);
+        hb.box(1.16, 2.3, 0.07, 0x9C6B48, 0.58, 1.15, 0);
+        hb.box(0.9, 0.9, 0.02, 0x8A5C3C, 0.58, 1.65, 0.045, { outline: 0.008 }); hb.box(0.9, 0.7, 0.02, 0x8A5C3C, 0.58, 0.6, 0.045, { outline: 0.008 });
+        hb.cyl(0.05, 0.08, 0xF2C14E, 1.02, 1.1, 0.07, { rx: Math.PI / 2, outline: 0.006 });
+        const pc = document.createElement('canvas'); pc.width = 128; pc.height = 64; const px = pc.getContext('2d');
+        px.fillStyle = '#F4E9D2'; px.fillRect(0, 0, 128, 64); px.fillStyle = '#2A2433'; px.font = '900 44px Nunito, sans-serif'; px.textAlign = 'center'; px.fillText(id, 64, 48);
+        const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.18), toon(0xffffff, { map: new THREE.CanvasTexture(pc) })); plate.position.set(x, 2.68, -1.48); b.g.add(plate);
+        doors[id] = hinge;
+      }
+      // wall lamps, a fire extinguisher, a window at the end
+      for (const x of [-4.2, 0, 4.2]) { b.box(0.3, 0.2, 0.12, 0xF2E2B8, x, 2.95, -1.55, { outline: 0.01 }); }
+      const lampL = new THREE.PointLight(0xffe2b0, 0.25, 6); lampL.position.set(0, 2.8, -0.6); b.g.add(lampL);
+      b.cyl(0.12, 0.5, 0xC0392B, 3.6, 0.6, -1.5, { outline: 0.012 });
+      b.box(1.2, 1.3, 0.08, 0x5A4636, -4.6, 1.9, -1.58); b.box(1.04, 1.14, 0.04, M.window, -4.6, 1.9, -1.53, { outline: 0, material: basic(M.window) });
+      const dk = props.door || [];
+      return {
+        shots: {
+          wide: { pos: [0, 2.0, 6.6], at: [0, 1.4, -0.6] },
+          door4B: { pos: [-1.2, 1.7, 3.4], at: [-1.6, 1.4, -1.2] },
+          door4C: { pos: [1.2, 1.7, 3.4], at: [1.6, 1.4, -1.2] },
+        },
+        update(t) {
+          for (const [id, hinge] of Object.entries(doors)) {
+            let open = 0;
+            for (const k of dk) if (k.id === id && t >= k.t) { const u = clamp((t - k.t) / k.dur); open = open + (k.open - open) * ease(u); }
+            hinge.rotation.y = open * 1.45;
+          }
+        },
+      };
+    },
   };
 
   // ---------- the stage ----------
@@ -589,7 +635,7 @@
       this.camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 120);
       const M = MOODS[track.mood] || MOODS.day;
       this.mood = M;
-      this.scene.background = new THREE.Color(['classroom', 'train', 'konbini', 'bedroom', 'livingroom', 'cafe'].includes(track.set) ? M.bg : M.sky);
+      this.scene.background = new THREE.Color(['classroom', 'train', 'konbini', 'bedroom', 'livingroom', 'cafe', 'hallway'].includes(track.set) ? M.bg : M.sky);
       const world = new THREE.Group(); this.scene.add(world);
       this.hemi = new THREE.HemisphereLight(M.hemi[0], M.hemi[1], M.hemi[2]); world.add(this.hemi);
       const sun = new THREE.DirectionalLight(M.sun[0], M.sun[1]);
@@ -609,7 +655,13 @@
           const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.04 }); mat.color.setHex(M.tint);
           return { cv, ctx: cv.getContext('2d'), tex, mat, mesh: new THREE.Mesh(new THREE.PlaneGeometry(CARD_W, CARD_H), mat), shown: null };
         };
-        const layers = { back: mkLayer(), body: mkLayer(), head: mkLayer() };
+        let layers;
+        if (a.kit && a.kit.rig === 2) {
+          const cv = document.createElement('canvas'); cv.width = 400 * R2_RES; cv.height = 600 * R2_RES;
+          const tex = new THREE.CanvasTexture(cv); tex.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
+          const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.04 }); mat.color.setHex(M.tint);
+          layers = { body: { cv, ctx: cv.getContext('2d'), tex, mat, mesh: new THREE.Mesh(new THREE.PlaneGeometry(R2_W, R2_H), mat) }, back: { mesh: new THREE.Group(), mat: { color: new THREE.Color() } }, head: { mesh: new THREE.Group(), mat: { color: new THREE.Color() } } };
+        } else layers = { back: mkLayer(), body: mkLayer(), head: mkLayer() };
         const card = new THREE.Group();
         const neckLocal = (0.5 - Rig.neckY(a.kit || {}) / 280) * CARD_H;
         const pivot = new THREE.Group(); pivot.position.y = neckLocal; pivot.userData.y0 = neckLocal;
@@ -677,6 +729,7 @@
     async loadCards() {
       const jobs = [];
       for (const [key, a] of Object.entries(this.actors)) {
+        if (a.kit && a.kit.rig === 2) continue; // drawn live every frame
         // only the (expression, pose, item) combinations that actually occur on this actor's timeline
         const times = [0, ...(a.faces || []).map((k) => k.t), ...(a.poses || []).map((k) => k.t), ...(a.items || []).map((k) => k.t)];
         const combos = new Map();
@@ -807,7 +860,14 @@
         const bStart = n * per - ph + hash(a.seed * 31 + n) * 1.4;
         const blink = t - bStart >= 0 && t - bStart < 0.13;
         const ik = lastKey(a.items, t) || { item: null };
-        for (const layer of ['back', 'body', 'head']) {
+        const R2 = a.kit && a.kit.rig === 2;
+        if (R2) {
+          const S = G.Rig2.solve({ ...a.kit, seed: a.seed }, { pos: a.pos, facing: a.facing, poses: a.poses2 || a.poses, acts: a.acts, faces: a.faces, talk: a.talk, items: a.items }, t);
+          const c2 = a.layers.body.ctx; c2.setTransform(R2_RES, 0, 0, R2_RES, 0, 0);
+          G.Rig2.draw(c2, { ...a.kit, seed: a.seed }, S); a.layers.body.tex.needsUpdate = true;
+          a.r2shake = S.shake;
+        }
+        if (!R2) for (const layer of ['back', 'body', 'head']) {
           const Ly = a.layers[layer], sk = key + ':' + this.layerKey(layer, fk.expr, pk.pose, talk, blink, ik.item);
           if (Ly.shown === sk) continue;
           const img = this.images.get(sk) || this.images.get(key + ':' + this.layerKey(layer, fk.expr, 'down', 0, blink, null));
@@ -820,7 +880,7 @@
         if (since >= 0 && since < 0.45) sy *= 1 + 0.06 * Math.exp(-since * 9) * Math.cos(since * 16);
         if (next && next.t - t < 0.1) sy *= 1 - 0.05 * (1 - (next.t - t) / 0.1);
         const sx = 1 / Math.sqrt(sy);
-        if (moving) y += Math.abs(Math.sin(t * Math.PI * 3.6)) * 0.045;
+        if (moving && !R2) y += Math.abs(Math.sin(t * Math.PI * 3.6)) * 0.045;
         for (const m of a.acts || []) {
           const u = t - m.t; if (u < 0 || u > 0.8) continue;
           if (m.kind === 'hop' && u < 0.36) { y += 0.26 * Math.sin((u / 0.36) * Math.PI); sy *= 1 + 0.08 * Math.sin((u / 0.36) * Math.PI); }
@@ -834,7 +894,7 @@
         }
         a.g.position.set(x, y, z);
         a.card.scale.set(sx * scale, sy * scale, 1);
-        a.card.position.y = (CARD_H / 2) * sy * scale;
+        a.card.position.y = R2 ? (R2_H / 2 - R2_H * 15 / 600) * sy * scale : (CARD_H / 2) * sy * scale;
         a.card.rotation.y = Math.atan2(this.camera.position.x - x, this.camera.position.z - z);
         // body: lean into a walk, lean back just before it starts (anticipation), settle after (follow-through)
         let lean = pk.pose === 'wave' ? Math.sin(t * 13) * 0.035 : 0;
@@ -844,7 +904,7 @@
           else if (u >= 0 && u < 1) lean -= dir * 0.06 * Math.sin(u * Math.PI);
           else if (u >= 1 && u < 1 + 0.5 / k.dur) { const v = (t - k.t - k.dur) / 0.5; lean += dir * 0.04 * Math.exp(-v * 4) * Math.sin(v * 9); }
         }
-        a.card.rotation.z = lean;
+        a.card.rotation.z = R2 ? 0 : lean;
         // head: idle sway, talking bob driven by the voice, tilt toward whoever is speaking, jolt on big reactions
         let hz = 0.018 * Math.sin(t * 0.8 + a.seed * 2.1) + 0.008 * Math.sin(t * 1.9 + a.seed);
         let hy = 0;
@@ -856,7 +916,7 @@
         }
         if (since >= 0 && since < 0.6 && ['shocked', 'stunned', 'excited', 'spellbound', 'poofed'].includes(fk.expr)) { hy += 0.035 * Math.exp(-since * 7); hz += 0.05 * Math.exp(-since * 6) * Math.sin(since * 22); }
         for (const m of a.acts || []) { const u = t - m.t; if (m.kind === 'hop' && u > 0.1 && u < 0.7) hz += 0.05 * Math.exp(-(u - 0.1) * 6) * Math.sin((u - 0.1) * 16); }
-        a.pivot.rotation.z = hz; a.pivot.position.y = a.pivot.userData.y0 + hy;
+        if (!R2) { a.pivot.rotation.z = hz; a.pivot.position.y = a.pivot.userData.y0 + hy; }
         if (a.glowObj) {
           const v = glowValue(a.glow, t), G2 = a.glowObj, flick = 1 + 0.06 * Math.sin(t * 9 + a.seed);
           G2.cheeks.visible = G2.halo.visible = v > 0.01;

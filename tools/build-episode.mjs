@@ -20,6 +20,7 @@ copyFileSync(join(ROOT, 'engine/vendor/three.min.js'), join(out, 'assets/lib/thr
 copyFileSync(join(ROOT, 'engine/vendor/gsap.min.js'), join(out, 'assets/lib/gsap.min.js'));
 copyFileSync(join(ROOT, 'engine/rig.js'), join(out, 'assets/lib/rig.js'));
 copyFileSync(join(ROOT, 'engine/stage.js'), join(out, 'assets/lib/stage.js'));
+copyFileSync(join(ROOT, 'engine/rig2.js'), join(out, 'assets/lib/rig2.js'));
 copyFileSync(join(ROOT, 'engine/fonts/PatrickHand.woff2'), join(out, 'assets/fonts/PatrickHand.woff2'));
 
 const PRE = 0.04, POST = 0.16, POST_NARRATOR = 0.24;
@@ -108,6 +109,7 @@ function buildScene(s) {
   // camera emphasis: punch: true | amount (fast push-in), shake: true | amplitude. Shocked faces get a small automatic punch.
   for (const b of s.beats) {
     if (b.punch) track.fx.punch.push({ t: r3(b.start + (b.punchDelay || 0)), amt: b.punch === true ? 0.14 : b.punch });
+    for (const v of Object.values(b.act || {})) if ((typeof v === 'string' ? v : v.kind) === 'sneeze') track.fx.shake.push({ t: r3(b.start + 0.66 + ((typeof v === 'object' && v.delay) || 0)), amp: 0.07, dur: 0.5 });
     if (b.shake) track.fx.shake.push({ t: r3(b.start + (b.shakeDelay || 0)), amp: b.shake === true ? 0.06 : b.shake, dur: 0.5 });
     else if (b.face && Object.values(b.face).some((f) => f === 'shocked') && !b.punch && /^close/.test(b.shot || '')) track.fx.punch.push({ t: r3(b.start), amt: 0.1 });
   }
@@ -116,7 +118,7 @@ function buildScene(s) {
   for (const b of s.beats) if (b.shot && (b.shot !== lastShot || b.cut)) { track.camera.push({ t: r3(b.start), shot: b.shot, cut: !!b.cut || lastShot === null }); lastShot = b.shot; }
   // actors
   for (const [key, p] of Object.entries(s.actors || {})) {
-    const a = { kit: ep.cast[key].kit, pos: [{ t: 0, x: p.x, z: p.z }], faces: [], poses: [], talk: [], hide: [], bus: [], timer: p.timer !== undefined ? [timerKey(0, p.timer)] : [], glow: p.glow ? [{ t: 0, v: p.glow }] : [], items: [], acts: [] };
+    const a = { kit: ep.cast[key].kit, pos: [{ t: 0, x: p.x, z: p.z }], faces: [], poses: [], talk: [], hide: [], bus: [], timer: p.timer !== undefined ? [timerKey(0, p.timer)] : [], glow: p.glow ? [{ t: 0, v: p.glow }] : [], items: [], acts: [], facing: p.facing !== undefined ? [{ t: 0, f: p.facing }] : [] };
     let lastItem = null;
     let lastFace = null, lastPose = null;
     let hiddenFrom = p.hidden ? 0 : null;
@@ -125,8 +127,10 @@ function buildScene(s) {
       if (face && face !== lastFace) { a.faces.push({ t: r3(b.start), expr: face }); lastFace = face; }
       const pose = b.pose && b.pose[key];
       if (pose && pose !== lastPose) { a.poses.push({ t: r3(b.start), pose }); lastPose = pose; }
-      if (b.move && b.move[key]) { const m = b.move[key]; a.pos.push({ t: r3(b.start), x: m.x, z: m.z, dur: m.dur }); }
+      if (b.move && b.move[key]) { const m = b.move[key]; a.pos.push({ t: r3(b.start + (m.delay || 0)), x: m.x, z: m.z, dur: m.dur }); }
       // props in hands (item: { hana: 'can' }, null to put it away) and acting moves (act: { hana: 'hop' | 'shake' | 'nod' | { kind: 'lunge', dx } })
+      // facing (jointed characters): -1 profile left, 0 front, 1 profile right
+      if (b.facing && b.facing[key] !== undefined) a.facing.push({ t: r3(b.start + (b.facingDelay || 0)), f: b.facing[key] });
       if (b.item && b.item[key] !== undefined && b.item[key] !== lastItem) { a.items.push({ t: r3(b.start), item: b.item[key] }); lastItem = b.item[key]; }
       if (b.act && b.act[key]) { const m = typeof b.act[key] === 'string' ? { kind: b.act[key] } : b.act[key]; a.acts.push({ t: r3(b.start + (m.delay || 0)), kind: m.kind, dx: m.dx }); }
       if (b.line && (b.line.speaker === key || ep.cast[key].as === b.line.speaker)) a.talk.push({ t0: r3(b.line.start), t1: r3(b.line.start + b.line.dur), env: b.line.env, vis: b.line.vis });
@@ -155,6 +159,7 @@ function buildScene(s) {
     if (b.candles !== undefined) (track.props.candles = track.props.candles || []).push({ t: at(b.candles), n: typeof b.candles === 'object' ? b.candles.n : b.candles });
     if (b.flash !== undefined) (track.props.flash = track.props.flash || []).push({ t: r3(b.start + (b.flash || 0)) });
     // story 005: latte cup state, rewinds (clock spins back), the cafe song (notes from the speaker)
+    if (b.door) (track.props.door = track.props.door || []).push({ t: r3(b.start + (b.door.delay || 0)), id: b.door.id, open: b.door.open === undefined ? 1 : b.door.open, dur: b.door.dur || 0.45 });
     if (b.cup !== undefined) (track.props.cup = track.props.cup || []).push({ t: at(b.cup), ...(typeof b.cup === 'object' ? b.cup : { s: b.cup }) });
     if (b.rewind) (track.props.rewind = track.props.rewind || []).push([r3(b.start), r3(b.start + REWIND_DUR)]);
     if (b.blanket !== undefined) (track.props.blanket = track.props.blanket || []).push({ t: at(b.blanket), on: typeof b.blanket === 'object' ? !!b.blanket.on : !!b.blanket });
@@ -381,7 +386,9 @@ const probe = (f) => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_e
 let sfx = '', sfxN = 0, songCredit = null;
 const blackAbs = (() => { for (const s of scenes) for (const b of s.beats) if (b.black) return r3(s.at + b.start); return null; })();
 mkdirSync(join(out, 'assets/sfx'), { recursive: true });
-for (const s of scenes) for (const b of s.beats) for (const e of [].concat(b.sfx || [], b.rewind ? [{ name: 'rewind', volume: 0.7 }] : [], b.cup === 'spill' ? [{ name: 'splash', delay: 0.1, volume: 0.7 }] : [])) {
+const ACT_SFX = { knock: [0.42, 0.72, 1.0].map((d) => ({ name: 'knock', delay: d, volume: 0.9 })), flinch: [{ name: 'whoosh', delay: 0.05, volume: 0.5 }], jump: [{ name: 'whoosh', delay: 0.25, volume: 0.5 }], facepalm: [{ name: 'card', delay: 0.33, volume: 0.6 }] };
+const actSfx = (b) => Object.values(b.act || {}).flatMap((v) => { const k = typeof v === 'string' ? v : v.kind, d = (typeof v === 'object' && v.delay) || 0; return (ACT_SFX[k] || []).map((e) => ({ ...e, delay: e.delay + d })); });
+for (const s of scenes) for (const b of s.beats) for (const e of [].concat(b.sfx || [], actSfx(b), b.rewind ? [{ name: 'rewind', volume: 0.7 }] : [], b.cup === 'spill' ? [{ name: 'splash', delay: 0.1, volume: 0.7 }] : [], b.door ? [{ name: 'door', delay: (b.door.delay || 0), volume: 0.6 }] : [])) {
   const c = typeof e === 'string' ? { name: e } : e, src = join(ROOT, 'sfx', c.name + '.m4a');
   if (!existsSync(src)) throw new Error(`unknown sfx "${c.name}" (see sfx/ and tools/make_sfx.py)`);
   copyFileSync(src, join(out, 'assets/sfx', c.name + '.m4a'));
@@ -433,6 +440,7 @@ const index = `<!doctype html>
     <script src="assets/lib/gsap.min.js"></script>
     <script src="assets/lib/three.min.js"></script>
     <script src="assets/lib/rig.js"></script>
+    <script src="assets/lib/rig2.js"></script>
     <script src="assets/lib/stage.js"></script>
     <style> html, body { margin: 0; background: #FDE7EC; } </style>
   </head>
