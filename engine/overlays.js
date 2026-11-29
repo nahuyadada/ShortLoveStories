@@ -93,3 +93,36 @@ export function contract({ glow = false, a = 'Him', b = 'Her', days = 30 } = {})
   ${sparks}
 </svg>`;
 }
+
+// Kai's "crime chart" of Saya's timer (story 002).
+export function chart() {
+  const pts = [[90, 300], [190, 250], [290, 320], [390, 230], [490, 290], [590, 200], [690, 160]];
+  const path = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join('');
+  let grid = ''; for (let y = 120; y <= 360; y += 40) grid += `<path d="M70 ${y}H720" stroke="#B9D3EE" stroke-width="2"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470">
+  <rect x="10" y="10" width="740" height="450" rx="10" fill="#FFFDF4" stroke="${PLUM}" stroke-width="5"/>
+  <text x="380" y="78" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="44" fill="${PLUM}">SAYA'S TIMER (do not show Jun)</text>
+  ${grid}<path d="M70 110V370H720" stroke="${PLUM}" stroke-width="4" fill="none"/>
+  <path d="${path}" stroke="#E0566F" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  ${pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#E0566F" stroke="${PLUM}" stroke-width="3"/>`).join('')}
+  <g font-family="Patrick Hand, cursive" font-size="26" fill="#4A4652">
+    <text x="150" y="410">perfect speech: UP</text><text x="350" y="410">snort laugh: DOWN</text><text x="560" y="410">bad song: DOWN</text>
+  </g>
+</svg>`;
+}
+
+// The library book page with the real timer rule (story 002).
+export function book() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470">
+  <path d="M380 40Q250 20 40 40V440Q250 420 380 440Q510 420 720 440V40Q510 20 380 40Z" fill="#F7EBCF" stroke="${PLUM}" stroke-width="5"/>
+  <path d="M380 40V440" stroke="#D9C49A" stroke-width="4"/>
+  <text x="210" y="100" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="30" fill="${PLUM}">TIMERS:</text>
+  <text x="210" y="136" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="30" fill="${PLUM}">MYTHS &amp; FACTS</text>
+  <g font-family="Patrick Hand, cursive" font-size="27" fill="#6B5A4E"><text x="80" y="200">Chapter 7.</text><text x="80" y="240">Why some timers</text><text x="80" y="280">go up.</text></g>
+  <g font-family="Patrick Hand, cursive" font-size="31" fill="${PLUM}">
+    <text x="420" y="130">A timer does not</text><text x="420" y="170">count to when you</text><text x="420" y="210">meet your soulmate.</text>
+    <text x="420" y="280" fill="#B23A62">It counts to when</text><text x="420" y="320" fill="#B23A62">your soulmate</text><text x="420" y="360" fill="#B23A62">truly sees you.</text>
+  </g>
+  <path d="M410 300Q560 330 700 300" stroke="#F2B92B" stroke-width="16" opacity=".35" fill="none" stroke-linecap="round"/>
+</svg>`;
+}

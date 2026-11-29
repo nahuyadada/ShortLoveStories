@@ -5,7 +5,7 @@
 import { pathToFileURL } from 'node:url';
 import { resolve, join, dirname } from 'node:path';
 import { mkdirSync, writeFileSync, readFileSync, copyFileSync, existsSync } from 'node:fs';
-import { sketchbook, notebook, contract } from '../engine/overlays.js';
+import { sketchbook, notebook, contract, chart, book } from '../engine/overlays.js';
 import { execFileSync } from 'node:child_process';
 
 const [specPath, part = 'part1'] = process.argv.slice(2);
@@ -30,6 +30,19 @@ const SPEAKER_COLORS = { leo: '#2F5D50', mira: '#E0566F', theo: '#C98A12', teach
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const r3 = (v) => Math.round(v * 1000) / 1000;
 const partNo = part.replace(/\D/g, '') || '1';
+// timer values: seconds, or strings like '3d', '2d23h', '47y', '0:00:10', '10s'
+function secs(v) {
+  if (typeof v === 'number') return v;
+  const s = String(v).trim().toLowerCase();
+  if (/^\d+:\d\d:\d\d$/.test(s)) { const [h, m, x] = s.split(':').map(Number); return h * 3600 + m * 60 + x; }
+  let total = 0; const U = { y: 365 * 86400, d: 86400, h: 3600, m: 60, s: 1 };
+  for (const [, n, u] of s.matchAll(/(\d+(?:\.\d+)?)\s*([ydhms])/g)) total += parseFloat(n) * U[u];
+  return total;
+}
+function timerKey(t, v) {
+  if (v && typeof v === 'object') return v.dur ? { t, from: secs(v.from), to: secs(v.to), dur: v.dur } : { t, s: secs(v.s), tick: !!v.tick };
+  return { t, s: secs(v) };
+}
 
 // ---------- consistency: one cast per story, shared by every part ----------
 for (const scene of ep[part]) {
@@ -95,7 +108,7 @@ function buildScene(s) {
   for (const b of s.beats) if (b.shot && (b.shot !== lastShot || b.cut)) { track.camera.push({ t: r3(b.start), shot: b.shot, cut: !!b.cut || lastShot === null }); lastShot = b.shot; }
   // actors
   for (const [key, p] of Object.entries(s.actors || {})) {
-    const a = { kit: ep.cast[key].kit, pos: [{ t: 0, x: p.x, z: p.z }], faces: [], poses: [], talk: [], hide: [], bus: [] };
+    const a = { kit: ep.cast[key].kit, pos: [{ t: 0, x: p.x, z: p.z }], faces: [], poses: [], talk: [], hide: [], bus: [], timer: p.timer !== undefined ? [timerKey(0, p.timer)] : [] };
     let lastFace = null, lastPose = null;
     let hiddenFrom = p.hidden ? 0 : null;
     s.beats.forEach((b, bi) => {
@@ -108,6 +121,7 @@ function buildScene(s) {
       if (hiddenFrom !== null && ((b.show && b.show.includes(key)) || b.onBus === key)) { a.hide.push([r3(hiddenFrom), r3(b.start)]); hiddenFrom = null; }
       if (b.hide && b.hide.includes(key) && hiddenFrom === null) hiddenFrom = b.start;
       if (b.onBus === key) a.bus.push([r3(b.start), r3(end + 1)]);
+      if (b.timer && b.timer[key] !== undefined) a.timer.push(timerKey(r3(b.start + (b.timerDelay || 0)), b.timer[key]));
     });
     if (hiddenFrom !== null) a.hide.push([r3(hiddenFrom), r3(end + 1)]);
     if (!a.faces.length || a.faces[0].t > 0) a.faces.unshift({ t: -9, expr: (a.faces[0] && a.faces[0].t <= 0.01) ? a.faces[0].expr : 'neutral' });
@@ -121,10 +135,11 @@ function buildScene(s) {
     if (b.string !== undefined) (track.props.string = track.props.string || []).push(b.string ? { t: r3(b.start), show: true, a: b.string.a, b: b.string.b, fray: b.string.fray || 0 } : { t: r3(b.start), show: false });
   }
   // counter
-  const ctr = { label: s.counter && s.counter.label, base: s.counter ? s.counter.value : null, show: s.counter ? 0 : null, rolls: [] };
+  const ctr = { label: s.counter && s.counter.label, base: s.counter && s.counter.value !== undefined ? s.counter.value : null, show: s.counter ? 0 : null, rolls: [], texts: s.counter && s.counter.text ? [{ t: 0, text: s.counter.text }] : [] };
   for (const b of s.beats) if (b.counter) {
     if (b.counter.label) ctr.label = b.counter.label;
     if (ctr.show === null) ctr.show = r3(b.start);
+    if (b.counter.text) { ctr.texts.push({ t: r3(b.start + (b.counter.delay || 0)), text: b.counter.text }); continue; }
     if (ctr.base === null) ctr.base = b.counter.from;
     ctr.rolls.push({ t: r3(b.start + 0.25), from: b.counter.from, to: b.counter.to, dur: b.counter.roll || 1.2 });
   }
@@ -157,7 +172,7 @@ function buildScene(s) {
   }
   spans.forEach((o, k) => {
     const id = `${sid}-ov${k}`;
-    const ART = { notebook: () => notebook(), sketchbook: () => sketchbook(), contract: () => contract({ ...(ep.contract || {}), glow: false }), contractGlow: () => contract({ ...(ep.contract || {}), glow: true }) };
+    const ART = { chart: () => chart(), book: () => book(), notebook: () => notebook(), sketchbook: () => sketchbook(), contract: () => contract({ ...(ep.contract || {}), glow: false }), contractGlow: () => contract({ ...(ep.contract || {}), glow: true }) };
     if (!ART[o.kind]) throw new Error(`scene ${sid}: unknown overlay "${o.kind}" (have ${Object.keys(ART).join(', ')})`);
     const art = ART[o.kind]();
     html += `<div id="${id}" class="clip ov" data-start="${r3(o.start)}" data-duration="${r3(o.end - o.start)}" data-track-index="2" data-layout-allow-overflow><div class="ov-in" id="${id}-in">${art}</div></div>\n`;
@@ -187,7 +202,7 @@ function buildScene(s) {
     const c = track.counter;
     const cls = c.show > 0 ? `clip` : '';
     const attrs = c.show > 0 ? ` data-start="${c.show}" data-duration="${r3(end - c.show)}" data-track-index="2"` : '';
-    html += `<div id="${sid}-ctr" class="ctr ${cls}"${attrs}><div class="ctr-in" id="${sid}-ctr-in"><div class="ctr-lbl">${esc(c.label)}</div><div class="ctr-num" id="${sid}-ctrn">${Number(c.base).toLocaleString('en-US')}</div><div class="ctr-tag" data-layout-ignore>${esc(HANDLE)}</div></div></div>\n`;
+    html += `<div id="${sid}-ctr" class="ctr ${cls}"${attrs}><div class="ctr-in" id="${sid}-ctr-in"><div class="ctr-lbl">${esc(c.label)}</div><div class="ctr-num" id="${sid}-ctrn">${c.texts.length ? esc(c.texts[0].text) : Number(c.base).toLocaleString('en-US')}</div><div class="ctr-tag" data-layout-ignore>${esc(HANDLE)}</div></div></div>\n`;
     if (c.show > 0) tweens += `tl.fromTo('#${sid}-ctr-in', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(2)' }, ${c.show});\n`;
     for (const r of c.rolls) tweens += `tl.fromTo('#${sid}-ctrn', { scale: 1 }, { scale: 1.18, duration: 0.18, yoyo: true, repeat: 1, ease: 'sine.inOut' }, ${r3(r.t + r.dur - 0.1)});\n`;
   }
@@ -209,7 +224,7 @@ function buildScene(s) {
   #${sid}-panel .ctr-in { background: #FFF6E8; border: 4px solid ${PLUM}; border-radius: 12px; padding: 10px 18px 6px; box-shadow: 4px 5px 0 ${PLUM}; text-align: center; width: 330px; }
   #${sid}-panel .ctr-lbl { font: 900 28px/1.05 Nunito, sans-serif; color: ${PLUM}; }
   #${sid}-panel .ctr-tag { font: 800 17px/1 Nunito, sans-serif; color: ${PLUM}; opacity: .55; margin-top: 4px; letter-spacing: .04em; }
-  #${sid}-panel .ctr-num { display: block; font: 900 62px/1 Nunito, sans-serif; color: ${PINK}; font-variant-numeric: tabular-nums; }
+  #${sid}-panel .ctr-num { display: block; white-space: nowrap; font: 900 52px/1.05 Nunito, sans-serif; color: ${PINK}; font-variant-numeric: tabular-nums; }
   #${sid}-panel .lab { position: absolute; left: 680px; top: 30px; }
   #${sid}-panel .lab-in { font: 900 30px/1 Nunito, sans-serif; color: #fff; background: ${PINK}; border: 4px solid ${PLUM}; border-radius: 12px; padding: 10px 18px; box-shadow: 4px 5px 0 ${PLUM}; }
   #${sid}-panel .stamp { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
@@ -238,6 +253,7 @@ ${tweens}
   const numEl = document.getElementById(SID + '-ctrn');
   function counterAt(t) {
     const c = TRACK.counter; if (!c || !numEl) return;
+    if (c.texts && c.texts.length) { let tx = c.texts[0].text; for (const k of c.texts) if (k.t <= t) tx = k.text; if (numEl.textContent !== tx) numEl.textContent = tx; return; }
     let v = c.base;
     for (const r of c.rolls) { if (t < r.t) break; const u = Math.min(1, (t - r.t) / r.dur); const e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; v = r.from + (r.to - r.from) * e; }
     numEl.textContent = Math.round(v).toLocaleString('en-US');

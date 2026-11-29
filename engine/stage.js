@@ -38,6 +38,22 @@
     t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t;
   }
   const GRAD = gradTex([0.5, 0.78, 1]);
+  // soulmate-style timers above heads: keys { t, s } | { t, s, tick: true } | { t, from, to, dur }
+  const Y = 365 * 86400;
+  function fmtTimer(sec) {
+    const s = Math.max(0, Math.round(sec));
+    if (s >= Y) { const y = Math.floor(s / Y), d = Math.floor((s % Y) / 86400); return d ? `${y} YEARS ${d} DAYS` : `${y} YEARS`; }
+    if (s >= 86400) { const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600); return h ? `${d} DAYS ${h} HRS` : `${d} DAYS`; }
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+    return `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`;
+  }
+  function timerValue(keys, t) {
+    let k = null; for (const e of keys || []) if (e.t <= t) k = e;
+    if (!k) return null;
+    if (k.dur) { const u = clamp((t - k.t) / k.dur); return k.from + (k.to - k.from) * ease(u); }
+    if (k.tick) return k.s - (t - k.t);
+    return k.s;
+  }
   const toon = (color, extra = {}) => new THREE.MeshToonMaterial({ color, gradientMap: GRAD, ...extra });
 
   class Builder {
@@ -271,7 +287,15 @@
         const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.34, 32), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.2, depthWrite: false }));
         shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.012; shadow.scale.set(1, 0.55, 1);
         g.add(card, shadow); world.add(g);
-        this.actors[key] = { ...a, g, card, shadow, cv, ctx: cv.getContext('2d'), tex, shown: null, seed: Object.keys(this.actors).length + 1 };
+        let timer = null;
+        if (a.timer && a.timer.length) {
+          const tc = document.createElement('canvas'); tc.width = 512; tc.height = 128;
+          const tt = new THREE.CanvasTexture(tc);
+          const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tt, transparent: true, depthWrite: false }));
+          sp.scale.set(0.95, 0.2375, 1); sp.position.y = (HEAD_Y[(a.kit || {}).body] || HEAD_Y.tall) + 0.66;
+          g.add(sp); timer = { sp, tc, ctx: tc.getContext('2d'), tt, text: null };
+        }
+        this.actors[key] = { ...a, g, card, shadow, cv, ctx: cv.getContext('2d'), tex, shown: null, seed: Object.keys(this.actors).length + 1, timerObj: timer };
       }
       this.images = new Map();
       // magic hour: glowing motes drifting upward (positions are a pure function of t)
@@ -414,6 +438,23 @@
         a.card.position.y = (CARD_H / 2) * sy * scale;
         a.card.rotation.y = Math.atan2(this.camera.position.x - x, this.camera.position.z - z);
         a.card.rotation.z = pk.pose === 'wave' ? Math.sin(t * 13) * 0.035 : 0;
+        if (a.timerObj) {
+          const v = timerValue(a.timer, t), T = a.timerObj;
+          T.sp.visible = v !== null;
+          if (v !== null) {
+            const text = fmtTimer(v), zero = Math.round(v) <= 0;
+            if (text !== T.text) {
+              const c = T.ctx; c.clearRect(0, 0, 512, 128);
+              const w = Math.min(500, 90 + text.length * 30);
+              c.fillStyle = zero ? 'rgba(255,214,102,0.95)' : 'rgba(42,36,51,0.82)';
+              c.strokeStyle = zero ? '#FFF4C2' : '#C9B8F2'; c.lineWidth = 8;
+              const x0 = (512 - w) / 2; c.beginPath(); c.roundRect(x0, 20, w, 88, 44); c.fill(); c.stroke();
+              c.fillStyle = zero ? '#2A2433' : '#FFFFFF'; c.font = '900 52px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+              c.fillText(text, 256, 66); T.tt.needsUpdate = true; T.text = text;
+            }
+            T.sp.position.y = (HEAD_Y[(a.kit || {}).body] || HEAD_Y.tall) + 0.66 + Math.sin(t * 2.1 + a.seed) * 0.02;
+          }
+        }
       }
       this.renderer.render(this.scene, this.camera);
     }
