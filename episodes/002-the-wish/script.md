@@ -181,6 +181,16 @@ but never said out loud.
 
 **N:** She got sent to the hallway. She thought about you the whole time. You know. You heard it.
 
+*[Lunch · Hiro eating melon bread · Yuna two tables away]*
+
+**YUNA (thought):** He eats like a hamster. It's cute.
+
+*[Hiro chokes on his bread · Daichi pats his back]*
+
+**DAICHI:** Bread was supposed to help you. Not attack you.
+
+**N:** For the first time in your life, you knew exactly what she thought of you. It was terrifying. It was the best week of your life.
+
 *[Riverside · sunset · they sit together]*
 
 **N:** Then, on day six, by the river, you heard something else.
