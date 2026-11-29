@@ -51,8 +51,8 @@ html = """<!doctype html><html><head><meta charset=utf-8><style>
 html,body{margin:0;width:1080px;height:1920px;background:transparent;font-family:Nunito,sans-serif}
 #pill{position:absolute;top:282px;left:0;width:1080px;display:flex;justify-content:center}
 #pill span{font:900 34px/1 Nunito;color:#fff;background:#E0566F;border:5px solid #2A2433;border-radius:99px;padding:10px 30px 12px;box-shadow:4px 5px 0 #2A2433;letter-spacing:.06em}
-#end{position:absolute;left:0;top:556px;width:1080px;height:608px;background:linear-gradient(180deg,rgba(42,36,51,0) 15%,rgba(42,36,51,.86) 70%);display:flex;align-items:flex-end;justify-content:center}
-#end span{margin-bottom:70px;font:900 34px/1 Nunito;color:#fff;background:#E0566F;border:4px solid #fff;border-radius:99px;padding:12px 28px}
+#end{position:absolute;left:0;top:556px;width:1080px;height:608px;background:linear-gradient(180deg,rgba(42,36,51,0) 15%,rgba(42,36,51,.86) 70%);display:flex;align-items:center;justify-content:center}
+#end span{margin-top:-40px;font:900 34px/1 Nunito;color:#fff;background:#E0566F;border:4px solid #fff;border-radius:99px;padding:12px 28px}
 </style></head><body>__BODY__</body></html>"""
 js = []
 for i in range(len(parts)):
