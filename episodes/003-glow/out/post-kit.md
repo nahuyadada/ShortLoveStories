@@ -79,3 +79,11 @@ The end ♡ Follow for more "What if" stories
 
 🎵 "Sincerely" & "Heartwarming" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 · http://creativecommons.org/licenses/by/4.0/
 ```
+
+
+## YouTube links (uploaded Nov 30, Asia/Manila)
+
+- Part 1 (live now): https://youtube.com/shorts/Be94uz7Lo3Q
+- Part 2 (8:05 AM): https://youtube.com/shorts/ban8SEoD01o
+- Part 3 (8:35 AM): https://youtube.com/shorts/HrOT1bjLais
+- Part 4 (9:05 AM): https://youtube.com/shorts/aEvzRz83MLQ
