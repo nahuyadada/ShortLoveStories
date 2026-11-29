@@ -108,7 +108,8 @@ function buildScene(s) {
   for (const b of s.beats) if (b.shot && (b.shot !== lastShot || b.cut)) { track.camera.push({ t: r3(b.start), shot: b.shot, cut: !!b.cut || lastShot === null }); lastShot = b.shot; }
   // actors
   for (const [key, p] of Object.entries(s.actors || {})) {
-    const a = { kit: ep.cast[key].kit, pos: [{ t: 0, x: p.x, z: p.z }], faces: [], poses: [], talk: [], hide: [], bus: [], timer: p.timer !== undefined ? [timerKey(0, p.timer)] : [], glow: p.glow ? [{ t: 0, v: p.glow }] : [] };
+    const a = { kit: ep.cast[key].kit, pos: [{ t: 0, x: p.x, z: p.z }], faces: [], poses: [], talk: [], hide: [], bus: [], timer: p.timer !== undefined ? [timerKey(0, p.timer)] : [], glow: p.glow ? [{ t: 0, v: p.glow }] : [], items: [], acts: [] };
+    let lastItem = null;
     let lastFace = null, lastPose = null;
     let hiddenFrom = p.hidden ? 0 : null;
     s.beats.forEach((b, bi) => {
@@ -117,7 +118,10 @@ function buildScene(s) {
       const pose = b.pose && b.pose[key];
       if (pose && pose !== lastPose) { a.poses.push({ t: r3(b.start), pose }); lastPose = pose; }
       if (b.move && b.move[key]) { const m = b.move[key]; a.pos.push({ t: r3(b.start), x: m.x, z: m.z, dur: m.dur }); }
-      if (b.line && b.line.speaker === key) a.talk.push({ t0: r3(b.line.start), t1: r3(b.line.start + b.line.dur), env: b.line.env });
+      // props in hands (item: { hana: 'can' }, null to put it away) and acting moves (act: { hana: 'hop' | 'shake' | 'nod' | { kind: 'lunge', dx } })
+      if (b.item && b.item[key] !== undefined && b.item[key] !== lastItem) { a.items.push({ t: r3(b.start), item: b.item[key] }); lastItem = b.item[key]; }
+      if (b.act && b.act[key]) { const m = typeof b.act[key] === 'string' ? { kind: b.act[key] } : b.act[key]; a.acts.push({ t: r3(b.start + (m.delay || 0)), kind: m.kind, dx: m.dx }); }
+      if (b.line && (b.line.speaker === key || ep.cast[key].as === b.line.speaker)) a.talk.push({ t0: r3(b.line.start), t1: r3(b.line.start + b.line.dur), env: b.line.env });
       if (hiddenFrom !== null && ((b.show && b.show.includes(key)) || b.onBus === key)) { a.hide.push([r3(hiddenFrom), r3(b.start)]); hiddenFrom = null; }
       if (b.hide && b.hide.includes(key) && hiddenFrom === null) hiddenFrom = b.start;
       if (b.onBus === key) a.bus.push([r3(b.start), r3(end + 1)]);

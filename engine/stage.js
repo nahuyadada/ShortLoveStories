@@ -503,15 +503,21 @@
       const pieces = gap > 0 ? [pts.slice(0, Math.floor(60 * (0.5 - gap)) + 1), pts.slice(Math.ceil(60 * (0.5 + gap)))] : [pts];
       for (const seg of pieces) if (seg.length > 2) this.stringGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(seg), 40, 0.022 * (1 - fray * 0.4), 8), this.stringMat));
     }
-    stateKey(expr, pose, talk, blink) { return `${expr}|${pose}|${talk ? 1 : 0}|${blink ? 1 : 0}`; }
+    stateKey(expr, pose, talk, blink, item) { return `${expr}|${pose}|${item || ''}|${talk ? 1 : 0}|${blink ? 1 : 0}`; }
     async loadCards() {
       const jobs = [];
       for (const [key, a] of Object.entries(this.actors)) {
-        const exprs = new Set((a.faces || []).map((k) => k.expr)); if (!exprs.size) exprs.add('neutral');
-        const poses = new Set((a.poses || []).map((k) => k.pose)); poses.add('down');
-        for (const e of exprs) for (const p of poses) for (const talk of [0, 1]) for (const blink of [0, 1]) {
-          const sk = key + ':' + this.stateKey(e, p, talk, blink);
-          const svg = Rig.svg(a.kit, Rig.face(e, { talk: !!talk, blink: !!blink, pose: p }));
+        // only the (expression, pose, item) combinations that actually occur on this actor's timeline
+        const times = [0, ...(a.faces || []).map((k) => k.t), ...(a.poses || []).map((k) => k.t), ...(a.items || []).map((k) => k.t)];
+        const combos = new Map();
+        for (const t of times) {
+          const e = (lastKey(a.faces, t) || { expr: 'neutral' }).expr, p = (lastKey(a.poses, t) || { pose: 'down' }).pose, it = (lastKey(a.items, t) || { item: null }).item;
+          combos.set(`${e}|${p}|${it || ''}`, [e, p, it]);
+          combos.set(`${e}|down|`, [e, 'down', null]);
+        }
+        for (const [e, p, it] of combos.values()) for (const talk of [0, 1]) for (const blink of [0, 1]) {
+          const sk = key + ':' + this.stateKey(e, p, talk, blink, it);
+          const svg = Rig.svg(a.kit, Rig.face(e, { talk: !!talk, blink: !!blink, pose: p, item: it }));
           jobs.push(new Promise((res, rej) => {
             const img = new Image();
             img.onload = () => { this.images.set(sk, img); res(); };
@@ -600,9 +606,10 @@
         const per = 3.7, ph = hash(a.seed) * per, n = Math.floor((t + ph) / per);
         const bStart = n * per - ph + hash(a.seed * 31 + n) * 1.4;
         const blink = t - bStart >= 0 && t - bStart < 0.13;
-        const sk = key + ':' + this.stateKey(fk.expr, pk.pose, talk, blink);
+        const ik = lastKey(a.items, t) || { item: null };
+        const sk = key + ':' + this.stateKey(fk.expr, pk.pose, talk, blink, ik.item);
         if (a.shown !== sk) {
-          const img = this.images.get(sk) || this.images.get(key + ':' + this.stateKey(fk.expr, 'down', talk, blink));
+          const img = this.images.get(sk) || this.images.get(key + ':' + this.stateKey(fk.expr, 'down', talk, blink, null));
           if (img) { a.ctx.clearRect(0, 0, 400, 560); a.ctx.drawImage(img, 0, 0, 400, 560); a.tex.needsUpdate = true; }
           a.shown = sk;
         }
@@ -613,6 +620,13 @@
         if (next && next.t - t < 0.1) sy *= 1 - 0.05 * (1 - (next.t - t) / 0.1);
         const sx = 1 / Math.sqrt(sy);
         if (moving) y += Math.abs(Math.sin(t * Math.PI * 3.6)) * 0.045;
+        for (const m of a.acts || []) {
+          const u = t - m.t; if (u < 0 || u > 0.8) continue;
+          if (m.kind === 'hop' && u < 0.36) { y += 0.26 * Math.sin((u / 0.36) * Math.PI); sy *= 1 + 0.08 * Math.sin((u / 0.36) * Math.PI); }
+          if (m.kind === 'shake' && u < 0.7) x += 0.035 * Math.sin(u * 70) * (1 - u / 0.7);
+          if (m.kind === 'lunge' && u < 0.6) x += (m.dx || 0.3) * Math.sin((u / 0.6) * Math.PI);
+          if (m.kind === 'nod' && u < 0.6) y -= 0.04 * Math.abs(Math.sin((u / 0.6) * Math.PI * 2));
+        }
         a.g.position.set(x, y, z);
         a.card.scale.set(sx * scale, sy * scale, 1);
         a.card.position.y = (CARD_H / 2) * sy * scale;

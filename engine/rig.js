@@ -45,6 +45,8 @@
     enchanted: { eyes: 'sparkly', brows: 'up', mouth: 'smile', blush: 2, fx: ['magic'] },
     spellbound: { eyes: 'wide', brows: 'up', mouth: 'o', blush: 1, fx: ['magic'] },
     poofed: { eyes: 'wide', brows: 'up', mouth: 'o', fx: ['poof'] },
+    humming: { eyes: 'happy', brows: 'neutral', mouth: 'o', blush: 1, fx: ['notes'] },
+    humnervous: { eyes: 'small', brows: 'worried', mouth: 'o', blush: 1, fx: ['notes', 'sweat'] },
     sneeze: { eyes: 'squeeze', brows: 'worried', mouth: 'o', blush: 1, fx: ['sweat', 'poof'] },
   };
   const OPEN_MOUTHS = new Set(['toothy', 'open', 'o']);
@@ -57,6 +59,7 @@
     if (opts.talk && !OPEN_MOUTHS.has(fc.mouth)) fc.mouth = fc.mouth === 'frown' || fc.mouth === 'wobble' ? 'talkSmall' : 'talk';
     if (opts.blink && BLINKABLE.has(fc.eyes)) fc.eyes = 'closed';
     fc.pose = opts.pose || 'down';
+    fc.item = opts.item || null;
     return fc;
   }
 
@@ -124,10 +127,19 @@
       if (e === 'sparkle') s += [[-1.2, -0.95, 1], [1.18, -1.1, 0.8]].map(([a, b, z]) => `<path transform="translate(${f(cx + a * r)} ${f(cy + b * r)}) scale(${f(z * k)})" d="M0 -9Q1.2 -1.2 9 0Q1.2 1.2 0 9Q-1.2 1.2 -9 0Q-1.2 -1.2 0 -9Z" fill="#FFC94A" stroke="${LINE}" stroke-width="1.3"/>`).join('');
       if (e === 'magic') s += [[-1.25, -0.7, 1, '#F48FD0'], [1.2, -0.95, 0.85, '#B08CF0'], [-1.05, 0.55, 0.65, '#FFD36B'], [1.15, 0.35, 0.7, '#F48FD0']].map(([a, b, z, c]) => `<path transform="translate(${f(cx + a * r)} ${f(cy + b * r)}) scale(${f(z * k)})" d="M0 -10Q1.4 -1.4 10 0Q1.4 1.4 0 10Q-1.4 1.4 -10 0Q-1.4 -1.4 0 -10Z" fill="${c}" stroke="${LINE}" stroke-width="1.2"/>`).join('') + `<g transform="translate(${f(cx)} ${f(cy - 1.32 * r)}) scale(${f(0.9 * k)})"><path d="${HEART}" fill="#F48FD0" stroke="${LINE}" stroke-width="1.1"/></g>`;
       if (e === 'poof') s += [[-1.25, 1.9, 13], [1.25, 1.75, 15], [-0.95, 3.0, 16], [1.05, 2.95, 14], [0, 3.55, 17]].map(([a, b, rr]) => `<g transform="translate(${f(cx + a * r)} ${f(cy + b * r)}) scale(${f(k)})" fill="#F4F1F8" stroke="${LINE}" stroke-width="1.6"><circle cx="0" cy="0" r="${rr}"/><circle cx="${rr * 0.8}" cy="${-rr * 0.4}" r="${rr * 0.7}"/><circle cx="${-rr * 0.8}" cy="${-rr * 0.3}" r="${rr * 0.65}"/></g>`).join('');
+      if (e === 'notes') s += [[1.25, -0.9, 1, -12], [-1.3, -0.55, 0.8, 10]].map(([a, b, z, rot]) => `<g transform="translate(${f(cx + a * r)} ${f(cy + b * r)}) rotate(${rot}) scale(${f(z * k)})"><path d="M-2 6V-10L8 -13V3" fill="none" stroke="${LINE}" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="-5" cy="6" rx="4.2" ry="3.2" fill="#7A5BB5" stroke="${LINE}" stroke-width="1.6"/><ellipse cx="5" cy="3" rx="4.2" ry="3.2" fill="#7A5BB5" stroke="${LINE}" stroke-width="1.6"/></g>`).join('');
       if (e === 'cloud') s += `<g transform="translate(${f(cx - 0.75 * r)} ${f(cy - 1.55 * r)}) scale(${f(k)})"><g fill="#C9CDE0" stroke="${LINE}" stroke-width="1.4"><circle cx="0" cy="0" r="8"/><circle cx="11" cy="-5" r="10"/><circle cx="22" cy="1" r="7.5"/><rect x="-6" y="0" width="34" height="8" rx="4" stroke="none"/></g><path d="M3 13l-2 6M13 12l-2 6M23 13l-2 6" stroke="#5FA8D3" stroke-width="2" stroke-linecap="round"/></g>`;
     }
     return s;
   }
+
+  const ITEMS = {
+    bread: `<ellipse cx="0" cy="2" rx="15" ry="10" fill="#F2C14E" stroke="${LINE}" stroke-width="2.2"/><path d="M-9 -3L6 9M-2 -7L12 4M-12 4L-1 -7M-4 9L9 -5" stroke="#D99A2B" stroke-width="1.6" fill="none"/>`,
+    can: `<rect x="-8" y="-12" width="16" height="22" rx="3" fill="#F4C542" stroke="${LINE}" stroke-width="2.2"/><rect x="-8" y="-4" width="16" height="7" fill="#E0566F"/><path d="M-4 -16q2 -3 0 -6M2 -16q2 -3 0 -6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
+    phone: `<rect x="-7" y="-13" width="14" height="24" rx="3" fill="#2A2433" stroke="${LINE}" stroke-width="2"/><rect x="-5" y="-10" width="10" height="17" rx="1.5" fill="#BFE3F5"/>`,
+    umbrella: `<path d="M0 -30V20q0 5 -5 5" stroke="${LINE}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-6 -24Q0 -32 6 -24L3 8H-3Z" fill="#E0566F" stroke="${LINE}" stroke-width="2"/>`,
+    patch: `<rect x="-13" y="-9" width="26" height="18" rx="3" fill="#9FD3F2" stroke="${LINE}" stroke-width="2.2"/><path d="M0 -5V5M-4.3 -2.5L4.3 2.5M-4.3 2.5L4.3 -2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
+  };
 
   function hair(kit, cx, cy, r, X, Y, sw) {
     const c = kit.hairColor || '#3B2A22';
@@ -178,7 +190,7 @@
     const X = (v) => f(x + v * R), Y = (v) => f(cy + v * R);
     const hp = headPath(x, cy, R);
     const id = 'r' + (uid++);
-    const out = kit.outfit || '#2F5D50';
+    const out = kit.outfit || '#2F5D50', sleeve = kit.jacket || out;
     const hw = (B.tw / 2) * R;
     let s = '';
     // back hair (behind the body)
@@ -195,7 +207,7 @@
     const arm = (d, ang) => {
       const px = x + d * (hw + 0.04 * R), py = top + 4;
       const rad = (ang * Math.PI) / 180, ex = px - armLen * Math.sin(rad), ey = py + armLen * Math.cos(rad);
-      return `<rect transform="rotate(${ang} ${f(px)} ${f(py)})" x="${f(px - 0.09 * R)}" y="${f(py - 2)}" width="${f(0.18 * R)}" height="${f(armLen)}" rx="${f(0.09 * R)}" fill="${out}" ${sw}/><circle cx="${f(ex)}" cy="${f(ey)}" r="${f(0.1 * R)}" fill="${skin}" ${sw}/>`;
+      return `<rect transform="rotate(${ang} ${f(px)} ${f(py)})" x="${f(px - 0.09 * R)}" y="${f(py - 2)}" width="${f(0.18 * R)}" height="${f(armLen)}" rx="${f(0.09 * R)}" fill="${sleeve}" ${sw}/><circle cx="${f(ex)}" cy="${f(ey)}" r="${f(0.1 * R)}" fill="${skin}" ${sw}/>`;
     };
     const angles = { down: [12, -12], wave: [12, -135], up: [140, -140], hold: [-38, 38], cover: [12, -12] }[pose] || [12, -12];
     const front = pose === 'hold' ? [true, true] : pose === 'wave' ? [false, true] : pose === 'up' ? [true, true] : [false, false];
@@ -203,7 +215,7 @@
     const coverArm = (d) => {
       const px = x + d * (hw + 0.04 * R), py = top + 4, ex = x + d * 0.62 * R, ey = cy + 0.06 * R + 0.34 * R;
       const len = Math.hypot(ex - px, ey - py), ang = (Math.atan2(-(ex - px), ey - py) * 180) / Math.PI;
-      return `<rect transform="rotate(${f(ang)} ${f(px)} ${f(py)})" x="${f(px - 0.09 * R)}" y="${f(py - 2)}" width="${f(0.18 * R)}" height="${f(len)}" rx="${f(0.09 * R)}" fill="${out}" ${sw}/><ellipse cx="${f(ex)}" cy="${f(ey)}" rx="${f(0.17 * R)}" ry="${f(0.2 * R)}" fill="${skin}" ${sw}/>`;
+      return `<rect transform="rotate(${f(ang)} ${f(px)} ${f(py)})" x="${f(px - 0.09 * R)}" y="${f(py - 2)}" width="${f(0.18 * R)}" height="${f(len)}" rx="${f(0.09 * R)}" fill="${sleeve}" ${sw}/><ellipse cx="${f(ex)}" cy="${f(ey)}" rx="${f(0.17 * R)}" ry="${f(0.2 * R)}" fill="${skin}" ${sw}/>`;
     };
     const armsBack = pose === 'cover' ? '' : [-1, 1].map((d, i) => (front[i] ? '' : arm(d, angles[i]))).join('');
     const armsFront = [-1, 1].map((d, i) => (front[i] ? arm(d, angles[i]) : '')).join('');
@@ -221,7 +233,12 @@
     } else {
       s += `<path d="M${f(x - 0.2 * R)} ${f(top + 0.5)}Q${x} ${f(top + 0.22 * R)} ${f(x + 0.2 * R)} ${f(top + 0.5)}" fill="none" stroke="${LINE}" stroke-width="${f(LW * 0.7)}"/>`;
     }
+    if (kit.jacket) for (const d of [-1, 1]) s += `<path d="M${f(x + d * 0.12 * R)} ${f(top - 1)}L${f(x + d * (hw + 0.1 * R))} ${f(top + 1)}L${f(x + d * (hw * 1.18 + 0.1 * R))} ${f(legTop + 0.12 * R)}L${f(x + d * 0.3 * R)} ${f(legTop + 0.12 * R)}Z" fill="${kit.jacket}" ${sw}/>`;
     s += armsFront;
+    if (fc.item && ITEMS[fc.item]) {
+      const hy = pose === 'hold' ? top + 4 + armLen * Math.cos((38 * Math.PI) / 180) : top + 0.9 * R;
+      s += `<g transform="translate(${x} ${f(hy - 0.05 * R)}) scale(${f(R / 34)})">${ITEMS[fc.item]}</g>`;
+    }
     // head
     s += `<path d="${hp}" fill="${skin}"/><path d="${hp}" fill="url(#g${id})"/>`;
     s += `<g clip-path="url(#c${id})">${hair(kit, x, cy, R, X, Y, sw)}`;
