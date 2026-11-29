@@ -220,7 +220,7 @@ export default {
         { say: 'narrator', text: 'The next morning. Seven forty-one. The bus stop.', shot: 'wide', face: { kai: 'happy', saya: 'happy' }, label: '7:41 AM' },
         { say: 'saya', text: 'Coffee. Black. Like an old man.', shot: 'close:saya', cut: true, face: { saya: 'happy' }, pose: { saya: 'hold' } },
         { say: 'kai', text: 'You remembered.', shot: 'close:kai', cut: true, face: { kai: 'happy' } },
-        { say: 'jun', text: 'Forty-six years, three hundred sixty-four days. Still relaxed.', shot: 'wide', cut: true, move: { jun: { x: -1.6, z: 1.1, dur: 1.4 } }, timer: { jun: '46y364d' }, face: { jun: 'deadpan' }, pose: { saya: 'down' } },
+        { say: 'jun', text: 'Forty-six years, three hundred sixty-four days. Still relaxed.', shot: 'wide', cut: true, move: { jun: { x: -1.0, z: 1.1, dur: 1.4 } }, timer: { jun: '46y364d' }, face: { jun: 'deadpan' }, pose: { saya: 'down' } },
         { say: 'narrator', text: 'It was still a terrible song. You listened to it all the way to school.', shot: 'two', face: { kai: 'smitten', saya: 'smitten' } },
         { say: 'narrator', text: 'She also brought you a strawberry milk. As a joke. You drank all of it.', shot: 'close:saya', cut: true, face: { saya: 'grin' }, pose: { saya: 'hold' } },
         { hold: 3.0, shot: 'two', endCard: { line: 'Follow for more "What if" stories', next: 'FOLLOW ♡' } },

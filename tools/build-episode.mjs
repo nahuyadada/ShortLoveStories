@@ -198,11 +198,12 @@ function buildScene(s) {
       tweens += `tl.fromTo('#${id}-in .end-next', { scale: 1 }, { scale: 1.08, duration: 0.35, yoyo: true, repeat: 1, ease: 'sine.inOut' }, ${r3(b.start + 1.3)});\n`;
     }
   });
+  let ctrHtml = '';
   if (track.counter) {
     const c = track.counter;
     const cls = c.show > 0 ? `clip` : '';
     const attrs = c.show > 0 ? ` data-start="${c.show}" data-duration="${r3(end - c.show)}" data-track-index="2"` : '';
-    html += `<div id="${sid}-ctr" class="ctr ${cls}"${attrs}><div class="ctr-in" id="${sid}-ctr-in"><div class="ctr-lbl">${esc(c.label)}</div><div class="ctr-num" id="${sid}-ctrn">${c.texts.length ? esc(c.texts[0].text) : Number(c.base).toLocaleString('en-US')}</div></div></div>\n`;
+    ctrHtml += `<div id="${sid}-ctr" class="ctr ${cls}"${attrs}><div class="ctr-in" id="${sid}-ctr-in"><div class="ctr-lbl">${esc(c.label)}</div><div class="ctr-num" id="${sid}-ctrn">${c.texts.length ? esc(c.texts[0].text) : Number(c.base).toLocaleString('en-US')}</div></div></div>\n`;
     if (c.show > 0) tweens += `tl.fromTo('#${sid}-ctr-in', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(2)' }, ${c.show});\n`;
     for (const r of c.rolls) tweens += `tl.fromTo('#${sid}-ctrn', { scale: 1 }, { scale: 1.18, duration: 0.18, yoyo: true, repeat: 1, ease: 'sine.inOut' }, ${r3(r.t + r.dur - 0.1)});\n`;
   }
@@ -220,11 +221,11 @@ function buildScene(s) {
   #${sid}-panel .cap .txt { font: 900 40px/1.12 Nunito, sans-serif; color: #fff; -webkit-text-stroke: 9px ${PLUM}; paint-order: stroke fill; text-wrap: balance; }
   #${sid}-panel .cap.narr .txt { font-style: italic; color: #FFF3D6; }
   #${sid}-panel .pill { font: 900 28px/1 Nunito, sans-serif; color: #fff; padding: 6px 14px 7px; border-radius: 99px; border: 3px solid ${PLUM}; letter-spacing: .04em; text-transform: uppercase; }
-  #${sid}-panel .ctr { position: absolute; left: 132px; top: 22px; }
-  #${sid}-panel .ctr-in { background: #FFF6E8; border: 4px solid ${PLUM}; border-radius: 12px; padding: 10px 18px 6px; box-shadow: 4px 5px 0 ${PLUM}; text-align: center; width: 330px; }
-  #${sid}-panel .ctr-lbl { font: 900 28px/1.05 Nunito, sans-serif; color: ${PLUM}; }
-  #${sid}-panel .ctr-tag { font: 800 17px/1 Nunito, sans-serif; color: ${PLUM}; opacity: .55; margin-top: 4px; letter-spacing: .04em; }
-  #${sid}-panel .ctr-num { display: block; white-space: nowrap; font: 900 52px/1.05 Nunito, sans-serif; color: ${PINK}; font-variant-numeric: tabular-nums; }
+  #${sid}-ctr { position: absolute; left: 0; width: 1080px; top: ${PANEL_TOP + PANEL_H + 70}px; display: flex; justify-content: center; }
+  #${sid}-ctr .ctr-in { background: #FFF6E8; border: 4px solid ${PLUM}; border-radius: 12px; padding: 10px 18px 6px; box-shadow: 4px 5px 0 ${PLUM}; text-align: center; width: 330px; }
+  #${sid}-ctr .ctr-lbl { font: 900 28px/1.05 Nunito, sans-serif; color: ${PLUM}; }
+  #${sid}-ctr .ctr-tag { font: 800 17px/1 Nunito, sans-serif; color: ${PLUM}; opacity: .55; margin-top: 4px; letter-spacing: .04em; }
+  #${sid}-ctr .ctr-num { display: block; white-space: nowrap; font: 900 52px/1.05 Nunito, sans-serif; color: ${PINK}; font-variant-numeric: tabular-nums; }
   #${sid}-panel .lab { position: absolute; left: 680px; top: 30px; }
   #${sid}-panel .lab-in { font: 900 30px/1 Nunito, sans-serif; color: #fff; background: ${PINK}; border: 4px solid ${PLUM}; border-radius: 12px; padding: 10px 18px; box-shadow: 4px 5px 0 ${PLUM}; }
   #${sid}-panel .stamp { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
@@ -243,7 +244,7 @@ function buildScene(s) {
     <canvas id="${sid}-canvas" width="1080" height="${PANEL_H}"></canvas>
     ${sepia}
 ${html}  </div>
-</div>
+${ctrHtml}</div>
 <script>
 (function () {
   const SID = ${JSON.stringify(sid)}, DUR = ${end};

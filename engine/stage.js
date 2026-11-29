@@ -42,8 +42,9 @@
   const Y = 365 * 86400;
   function fmtTimer(sec) {
     const s = Math.max(0, Math.round(sec));
-    if (s >= Y) { const y = Math.floor(s / Y), d = Math.floor((s % Y) / 86400); return d ? `${y} YEARS ${d} DAYS` : `${y} YEARS`; }
-    if (s >= 86400) { const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600); return h ? `${d} DAYS ${h} HRS` : `${d} DAYS`; }
+    const n = (v, w) => `${v} ${w}${v === 1 ? '' : 'S'}`; // 1 DAY, 2 DAYS
+    if (s >= Y) { const y = Math.floor(s / Y), d = Math.floor((s % Y) / 86400); return d ? `${n(y, 'YEAR')} ${n(d, 'DAY')}` : n(y, 'YEAR'); }
+    if (s >= 86400) { const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600); return h ? `${n(d, 'DAY')} ${h} ${h === 1 ? 'HR' : 'HRS'}` : n(d, 'DAY'); }
     const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
     return `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`;
   }
