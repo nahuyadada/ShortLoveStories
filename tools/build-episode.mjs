@@ -5,7 +5,7 @@
 import { pathToFileURL } from 'node:url';
 import { resolve, join, dirname } from 'node:path';
 import { mkdirSync, writeFileSync, readFileSync, copyFileSync, existsSync } from 'node:fs';
-import { sketchbook, notebook, contract, chart, book } from '../engine/overlays.js';
+import { sketchbook, notebook, contract, chart, book, phone } from '../engine/overlays.js';
 import { execFileSync } from 'node:child_process';
 
 const [specPath, part = 'part1'] = process.argv.slice(2);
@@ -26,7 +26,7 @@ const PRE = 0.04, POST = 0.16, POST_NARRATOR = 0.24;
 const PANEL_TOP = 556, PANEL_H = 608;
 const PLUM = '#2A2433', PINK = '#E0566F';
 const HANDLE = ep.handle || '@ShortyRom';
-const SPEAKER_COLORS = { leo: '#2F5D50', mira: '#E0566F', theo: '#C98A12', teacher: '#5B6F8C', kidleo: '#2F5D50', kidmira: '#E0566F' };
+const SPEAKER_COLORS = { leo: '#2F5D50', mira: '#E0566F', theo: '#C98A12', teacher: '#5B6F8C', kidleo: '#2F5D50', kidmira: '#E0566F', ...(ep.colors || {}) };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const r3 = (v) => Math.round(v * 1000) / 1000;
 const partNo = part.replace(/\D/g, '') || '1';
@@ -108,7 +108,7 @@ function buildScene(s) {
   for (const b of s.beats) if (b.shot && (b.shot !== lastShot || b.cut)) { track.camera.push({ t: r3(b.start), shot: b.shot, cut: !!b.cut || lastShot === null }); lastShot = b.shot; }
   // actors
   for (const [key, p] of Object.entries(s.actors || {})) {
-    const a = { kit: ep.cast[key].kit, pos: [{ t: 0, x: p.x, z: p.z }], faces: [], poses: [], talk: [], hide: [], bus: [], timer: p.timer !== undefined ? [timerKey(0, p.timer)] : [] };
+    const a = { kit: ep.cast[key].kit, pos: [{ t: 0, x: p.x, z: p.z }], faces: [], poses: [], talk: [], hide: [], bus: [], timer: p.timer !== undefined ? [timerKey(0, p.timer)] : [], glow: p.glow ? [{ t: 0, v: p.glow }] : [] };
     let lastFace = null, lastPose = null;
     let hiddenFrom = p.hidden ? 0 : null;
     s.beats.forEach((b, bi) => {
@@ -122,6 +122,8 @@ function buildScene(s) {
       if (b.hide && b.hide.includes(key) && hiddenFrom === null) hiddenFrom = b.start;
       if (b.onBus === key) a.bus.push([r3(b.start), r3(end + 1)]);
       if (b.timer && b.timer[key] !== undefined) a.timer.push(timerKey(r3(b.start + (b.timerDelay || 0)), b.timer[key]));
+      // blush glow: glow: { hana: 1 } or { hana: { v: 3, dur: 0.6, delay: 0.4 } } (0 = off, 1 = glowing, 3+ = lights up the room)
+      if (b.glow && b.glow[key] !== undefined) { const g = typeof b.glow[key] === 'number' ? { v: b.glow[key] } : b.glow[key]; a.glow.push({ t: r3(b.start + (g.delay || 0)), v: g.v, dur: g.dur === undefined ? 0.35 : g.dur }); }
     });
     if (hiddenFrom !== null) a.hide.push([r3(hiddenFrom), r3(end + 1)]);
     if (!a.faces.length || a.faces[0].t > 0) a.faces.unshift({ t: -9, expr: (a.faces[0] && a.faces[0].t <= 0.01) ? a.faces[0].expr : 'neutral' });
@@ -172,7 +174,7 @@ function buildScene(s) {
   }
   spans.forEach((o, k) => {
     const id = `${sid}-ov${k}`;
-    const ART = { chart: () => chart(), book: () => book(), notebook: () => notebook(), sketchbook: () => sketchbook(), contract: () => contract({ ...(ep.contract || {}), glow: false }), contractGlow: () => contract({ ...(ep.contract || {}), glow: true }) };
+    const ART = { chart: () => chart(), book: () => book(), notebook: () => notebook(), sketchbook: () => sketchbook(), contract: () => contract({ ...(ep.contract || {}), glow: false }), contractGlow: () => contract({ ...(ep.contract || {}), glow: true }), phone: () => phone(ep.phone || {}) };
     if (!ART[o.kind]) throw new Error(`scene ${sid}: unknown overlay "${o.kind}" (have ${Object.keys(ART).join(', ')})`);
     const art = ART[o.kind]();
     html += `<div id="${id}" class="clip ov" data-start="${r3(o.start)}" data-duration="${r3(o.end - o.start)}" data-track-index="2" data-layout-allow-overflow><div class="ov-in" id="${id}-in">${art}</div></div>\n`;

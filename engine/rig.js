@@ -3,7 +3,7 @@
  *   Rig.face(expressionName, { talk, blink, pose, look }) -> face params
  *   Rig.EXPRESSIONS -> named expressions used in episode specs
  * kit: { body: 'tall'|'kid', hair: 'messy'|'long'|'buzz', hairColor, outfit, tie, clip,
- *        skirt, glasses, skin, pants }
+ *        skirt, glasses, skin, pants, hat, patch }  poses: down, wave, up, hold, cover (hands on cheeks)
  * Works in the browser (window.Rig) and in Node (globalThis.Rig after import).
  */
 (function (G) {
@@ -197,9 +197,15 @@
       const rad = (ang * Math.PI) / 180, ex = px - armLen * Math.sin(rad), ey = py + armLen * Math.cos(rad);
       return `<rect transform="rotate(${ang} ${f(px)} ${f(py)})" x="${f(px - 0.09 * R)}" y="${f(py - 2)}" width="${f(0.18 * R)}" height="${f(armLen)}" rx="${f(0.09 * R)}" fill="${out}" ${sw}/><circle cx="${f(ex)}" cy="${f(ey)}" r="${f(0.1 * R)}" fill="${skin}" ${sw}/>`;
     };
-    const angles = { down: [12, -12], wave: [12, -135], up: [140, -140], hold: [-38, 38] }[pose] || [12, -12];
+    const angles = { down: [12, -12], wave: [12, -135], up: [140, -140], hold: [-38, 38], cover: [12, -12] }[pose] || [12, -12];
     const front = pose === 'hold' ? [true, true] : pose === 'wave' ? [false, true] : pose === 'up' ? [true, true] : [false, false];
-    const armsBack = [-1, 1].map((d, i) => (front[i] ? '' : arm(d, angles[i]))).join('');
+    // cover: both hands pressed to the cheeks (hiding a blush); arms reach from the shoulders to the cheeks
+    const coverArm = (d) => {
+      const px = x + d * (hw + 0.04 * R), py = top + 4, ex = x + d * 0.62 * R, ey = cy + 0.06 * R + 0.34 * R;
+      const len = Math.hypot(ex - px, ey - py), ang = (Math.atan2(-(ex - px), ey - py) * 180) / Math.PI;
+      return `<rect transform="rotate(${f(ang)} ${f(px)} ${f(py)})" x="${f(px - 0.09 * R)}" y="${f(py - 2)}" width="${f(0.18 * R)}" height="${f(len)}" rx="${f(0.09 * R)}" fill="${out}" ${sw}/><ellipse cx="${f(ex)}" cy="${f(ey)}" rx="${f(0.17 * R)}" ry="${f(0.2 * R)}" fill="${skin}" ${sw}/>`;
+    };
+    const armsBack = pose === 'cover' ? '' : [-1, 1].map((d, i) => (front[i] ? '' : arm(d, angles[i]))).join('');
     const armsFront = [-1, 1].map((d, i) => (front[i] ? arm(d, angles[i]) : '')).join('');
     s += armsBack;
     // neck
@@ -224,6 +230,7 @@
     s += `</g><path d="${hp}" fill="none" ${sw}/>`;
     if (kit.hair === 'messy') s += `<path d="M${X(0.02)} ${Y(-0.97)}Q${X(-0.02)} ${Y(-1.32)} ${X(0.3)} ${Y(-1.3)}" stroke="${LINE}" stroke-width="${f(R * 0.13)}" fill="none" stroke-linecap="round"/><path d="M${X(0.02)} ${Y(-0.97)}Q${X(-0.02)} ${Y(-1.32)} ${X(0.3)} ${Y(-1.3)}" stroke="${kit.hairColor}" stroke-width="${f(R * 0.07)}" fill="none" stroke-linecap="round"/>`;
     if (kit.hat) s += `<path d="M${X(-1.06)} ${Y(-0.3)}Q${X(-1.1)} ${Y(-1.25)} ${X(0)} ${Y(-1.25)}Q${X(1.1)} ${Y(-1.25)} ${X(1.06)} ${Y(-0.3)}Z" fill="${kit.hat}" ${sw}/><rect x="${X(-1.12)}" y="${Y(-0.48)}" width="${f(2.24 * R)}" height="${f(0.3 * R)}" rx="${f(0.12 * R)}" fill="${kit.hat}" ${sw}/><path d="M${X(-0.7)} ${Y(-0.36)}V${Y(-0.46)}M${X(-0.35)} ${Y(-0.36)}V${Y(-0.46)}M${X(0)} ${Y(-0.36)}V${Y(-0.46)}M${X(0.35)} ${Y(-0.36)}V${Y(-0.46)}M${X(0.7)} ${Y(-0.36)}V${Y(-0.46)}" stroke="${LINE}" stroke-width="1.6" opacity=".5"/><circle cx="${X(0)}" cy="${Y(-1.32)}" r="${f(0.2 * R)}" fill="#FFF4E6" ${sw}/>`;
+    if (kit.patch) s += `<rect x="${X(-0.42)}" y="${Y(-0.62)}" width="${f(0.84 * R)}" height="${f(0.36 * R)}" rx="${f(0.1 * R)}" fill="${kit.patch}" stroke="${LINE}" stroke-width="${f(LW * 0.7)}"/><rect x="${X(-0.3)}" y="${Y(-0.54)}" width="${f(0.6 * R)}" height="${f(0.2 * R)}" rx="${f(0.06 * R)}" fill="#9FD3F2" opacity=".7"/>`;
     if (kit.clip) s += `<rect transform="rotate(-24 ${X(0.62)} ${Y(-0.62)})" x="${X(0.44)}" y="${Y(-0.7)}" width="${f(0.4 * R)}" height="${f(0.16 * R)}" rx="${f(0.08 * R)}" fill="${kit.clip}" stroke="${LINE}" stroke-width="${f(LW * 0.7)}"/>`;
     // face
     const look = (fc.look || 0) * R;
@@ -235,6 +242,7 @@
     if (kit.glasses) s += `<g fill="#fff" fill-opacity=".18" stroke="${LINE}" stroke-width="${f(LW * 0.85)}"><circle cx="${ex1}" cy="${f(eyY)}" r="${f(0.25 * R)}"/><circle cx="${ex2}" cy="${f(eyY)}" r="${f(0.25 * R)}"/></g><path d="M${f(ex1 + 0.25 * R)} ${f(eyY)}H${f(ex2 - 0.25 * R)}" stroke="${LINE}" stroke-width="${f(LW * 0.85)}"/>`;
     s += mouth(fc.mouth, f(x + look), f(cy + 0.4 * R), R);
     if ((fc.fx || []).includes('tears')) s += [ex1, ex2].map((ex, i) => `<path d="M${f(ex + (i ? 3 : -3))} ${f(eyY + 7)}Q${f(ex + (i ? 6 : -6))} ${f(eyY + 16)} ${f(ex + (i ? 3 : -3))} ${f(eyY + 25)}" stroke="#8FD0F0" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".9"/>`).join('');
+    if (pose === 'cover') s += coverArm(-1) + coverArm(1);
     s += fx((fc.fx || []).filter((e) => e !== 'gloom' && e !== 'tears'), x, cy, R);
     const defs = `<defs><clipPath id="c${id}"><path d="${hp}"/></clipPath><radialGradient id="g${id}" cx=".42" cy=".38" r=".7"><stop offset=".55" stop-color="#E9A6A6" stop-opacity="0"/><stop offset="1" stop-color="#D98C8C" stop-opacity=".38"/></radialGradient></defs>`;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" width="400" height="560">${defs}${s}</svg>`;

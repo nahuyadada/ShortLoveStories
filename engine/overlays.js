@@ -126,3 +126,27 @@ export function book() {
   <path d="M410 300Q560 330 700 300" stroke="#F2B92B" stroke-width="16" opacity=".35" fill="none" stroke-linecap="round"/>
 </svg>`;
 }
+
+// A phone chat with drafts that were typed and deleted (struck through) and the one message that got sent.
+// opts: { to, drafts: [string], sent }
+export function phone(opts = {}) {
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const wrap = (s, n = 32) => { const out = []; let cur = ''; for (const w of s.split(' ')) { if ((cur + ' ' + w).trim().length > n) { out.push(cur.trim()); cur = w; } else cur += ' ' + w; } if (cur.trim()) out.push(cur.trim()); return out; };
+  let y = 128, body = '';
+  for (const d of (opts.drafts || []).slice(0, 3)) {
+    const ls = wrap(d), h = 22 + ls.length * 30;
+    body += `<g opacity=".6"><rect x="250" y="${y}" width="440" height="${h}" rx="20" fill="#EDE7F3" stroke="${PLUM}" stroke-width="3" stroke-dasharray="10 8"/>`;
+    ls.forEach((l, k) => { body += `<text x="270" y="${y + 36 + k * 30}" font-family="Nunito, sans-serif" font-weight="700" font-size="24" fill="${PLUM}">${esc(l)}</text><path d="M266 ${y + 28 + k * 30}H${276 + l.length * 12}" stroke="#E0566F" stroke-width="4" stroke-linecap="round"/>`; });
+    body += `</g>`;
+    y += h + 12;
+  }
+  body += `<rect x="560" y="${y + 2}" width="130" height="54" rx="24" fill="#4A90E2" stroke="${PLUM}" stroke-width="4"/><text x="625" y="${y + 39}" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="28" fill="#fff">${esc(opts.sent || 'ok')}</text><text x="545" y="${y + 37}" text-anchor="end" font-family="Nunito, sans-serif" font-weight="800" font-size="17" fill="#8A8496">Sent 1:58 AM</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470"><g transform="translate(-86 0)">
+  <rect x="216" y="6" width="500" height="460" rx="40" fill="#2A2433"/>
+  <rect x="230" y="20" width="472" height="432" rx="30" fill="#FBF8FF"/>
+  <path d="M230 50Q230 20 260 20H672Q702 20 702 50V104H230Z" fill="#F1ECF7"/>
+  <circle cx="276" cy="62" r="22" fill="#3A4A6B" stroke="${PLUM}" stroke-width="3"/>
+  <text x="312" y="72" font-family="Nunito, sans-serif" font-weight="900" font-size="28" fill="${PLUM}">${esc(opts.to || '')}</text>
+  ${body}
+</g></svg>`;
+}
