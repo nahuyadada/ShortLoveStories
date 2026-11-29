@@ -53,11 +53,9 @@ profile for the next part.
 - **Part 1 is always intriguing (owner's rule):** hook in the first line, cold open at the strangest
   moment, a mystery by second 10, a surprise every 10-15 s, and the strongest cliffhanger.
 - **Pacing:** no dead air. Voice clips are auto-tightened (`tools/tighten.py`); keep holds short.
-- **Watermark (owner's rule):** every video carries `@ShortyRom` in four layers, all built in by
-  `tools/build-episode.mjs` (handle = `ep.handle` or `@ShortyRom`): a faint tiled pattern over the
-  scene panel, a semi-transparent handle that jumps between panel-edge spots every 3.2 s (hidden
-  on the end card), the handle printed on the counter ticket, and a clear pill under the panel
-  plus on the end card. Don't remove or weaken these.
+- **Watermark (owner's rule):** one small, static, semi-transparent `@ShortyRom` in the top-right
+  corner of the scene panel only (handle = `ep.handle` or `@ShortyRom`). Not over the paper frame,
+  not tiled, not moving, not on the counter or end card. Keep it subtle.
 - **Music:** Kevin MacLeod tracks in `music/kevin-macleod/` (CC BY 4.0). Every post's
   description must carry the credit lines from `out/partN-credits.txt`.
 
