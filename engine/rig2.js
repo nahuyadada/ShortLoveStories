@@ -180,7 +180,14 @@
     if (kit.hair !== 'long' && kit.hair !== 'bob') return;
     const R = L.head, prof = Math.abs(f) > 0.5, dir = f >= 0 ? 1 : -1, hc = kit.hairColor || '#3B2A22';
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(hairSwing * 0.6); ctx.beginPath();
-    const len = kit.hair === 'long' ? 2.0 : 1.15, ox = prof ? -dir * 0.3 * R : 0;
+    const len = kit.hair === 'long' ? 2.0 : 1.15, ox = 0;
+    if (prof) {
+      const d = dir;
+      ctx.moveTo(-d * 0.1 * R, -0.95 * R); ctx.quadraticCurveTo(-d * 1.38 * R, -0.75 * R, -d * 1.22 * R, 0.7 * R);
+      ctx.quadraticCurveTo(-d * 1.15 * R, (len - 0.3) * R, -d * 0.78 * R, len * R); ctx.quadraticCurveTo(-d * 0.42 * R, (len + 0.06) * R, -d * 0.28 * R, (len - 0.35) * R);
+      ctx.quadraticCurveTo(-d * 0.3 * R, 0.75 * R, 0, 0.1 * R); ctx.closePath();
+      ctx.fillStyle = hc; ctx.fill(); ctx.lineWidth = LW; ctx.strokeStyle = LINE; ctx.stroke(); ctx.restore(); return;
+    }
     ctx.moveTo(ox - 1.04 * R, -0.25 * R); ctx.quadraticCurveTo(ox - 1.28 * R, len * 0.55 * R, ox - 0.95 * R, len * R);
     ctx.quadraticCurveTo(ox, (len + 0.14) * R, ox + 0.95 * R, len * R); ctx.quadraticCurveTo(ox + 1.28 * R, len * 0.55 * R, ox + 1.04 * R, -0.25 * R);
     ctx.closePath(); ctx.fillStyle = hc; ctx.fill(); ctx.lineWidth = LW; ctx.strokeStyle = LINE; ctx.stroke(); ctx.restore();
@@ -219,20 +226,27 @@
     // front hair / bangs
     ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, R, R * 1.02, 0, 0, Math.PI * 2); ctx.clip();
     ctx.beginPath();
-    if (kit.hair === 'messy' || kit.hair === 'short') {
+    if (prof) {
+      const d = dir, spiky = kit.hair === 'messy' || kit.hair === 'short';
+      ctx.moveTo(d * 0.86 * R, -0.02 * R);
+      if (spiky) { ctx.lineTo(d * 0.62 * R, -0.32 * R); ctx.lineTo(d * 0.7 * R, -0.12 * R); ctx.lineTo(d * 0.42 * R, -0.42 * R); }
+      else ctx.quadraticCurveTo(d * 0.78 * R, -0.52 * R, d * 0.36 * R, -0.5 * R);
+      ctx.quadraticCurveTo(-d * 0.02 * R, -0.44 * R, -d * 0.3 * R, -0.08 * R);
+      ctx.quadraticCurveTo(-d * 0.42 * R, (spiky ? 0.22 : 0.42) * R, -d * 0.66 * R, (spiky ? 0.48 : 0.8) * R);
+      ctx.lineTo(-d * 1.2 * R, 0.85 * R); ctx.lineTo(-d * 1.2 * R, -1.2 * R); ctx.lineTo(d * 1.2 * R, -1.2 * R); ctx.lineTo(d * 1.2 * R, -0.02 * R);
+    } else if (kit.hair === 'messy' || kit.hair === 'short') {
       ctx.moveTo(-1.1 * R, 0.05 * R); ctx.quadraticCurveTo(-0.7 * R, -0.5 * R, -0.25 * R, -0.18 * R); ctx.quadraticCurveTo(0.1 * R, -0.62 * R, 0.45 * R, -0.22 * R);
       ctx.quadraticCurveTo(0.85 * R, -0.5 * R, 1.1 * R, 0.08 * R); ctx.lineTo(1.1 * R, -1.2 * R); ctx.lineTo(-1.1 * R, -1.2 * R);
     } else {
       ctx.moveTo(-1.1 * R, 0.4 * R); ctx.lineTo(-0.86 * R, 0.3 * R); ctx.quadraticCurveTo(-0.8 * R, -0.2 * R, -0.5 * R, -0.3 * R); ctx.quadraticCurveTo(-0.25 * R, -0.1 * R, 0, -0.36 * R);
       ctx.quadraticCurveTo(0.25 * R, -0.1 * R, 0.5 * R, -0.3 * R); ctx.quadraticCurveTo(0.8 * R, -0.2 * R, 0.86 * R, 0.3 * R); ctx.lineTo(1.1 * R, 0.4 * R); ctx.lineTo(1.1 * R, -1.2 * R); ctx.lineTo(-1.1 * R, -1.2 * R);
     }
-    if (prof) { ctx.translate(-dir * 0.3 * R, 0); }
     ctx.closePath(); ctx.fillStyle = hc; ctx.fill(); ctx.lineWidth = LW; ctx.strokeStyle = LINE; ctx.stroke();
     ctx.beginPath(); ctx.moveTo(-0.6 * R, -0.78 * R); ctx.quadraticCurveTo(-0.1 * R, -1.0 * R, 0.42 * R, -0.86 * R); ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 0.12 * R; ctx.stroke();
     ctx.restore();
     ctx.beginPath(); ctx.ellipse(0, 0, R, R * 1.02, 0, 0, Math.PI * 2); ctx.lineWidth = LW; ctx.strokeStyle = LINE; ctx.stroke();
     if (kit.hair === 'messy') { ctx.beginPath(); ctx.moveTo(0, -0.98 * R); ctx.quadraticCurveTo(-0.05 * R, -1.32 * R, 0.3 * R, -1.3 * R + Math.sin(t * 3) * 2); ctx.lineWidth = 0.13 * R; ctx.strokeStyle = LINE; ctx.stroke(); ctx.lineWidth = 0.07 * R; ctx.strokeStyle = hc; ctx.stroke(); }
-    if (kit.clip) { ctx.save(); ctx.translate(0.6 * R, -0.62 * R); ctx.rotate(-0.42); ctx.fillStyle = kit.clip; ctx.fillRect(-0.2 * R, -0.08 * R, 0.4 * R, 0.16 * R); ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.strokeRect(-0.2 * R, -0.08 * R, 0.4 * R, 0.16 * R); ctx.restore(); }
+    if (kit.clip) { ctx.save(); ctx.translate(prof ? -dir * 0.12 * R : 0.6 * R, prof ? -0.78 * R : -0.62 * R); ctx.rotate(-0.42); ctx.fillStyle = kit.clip; ctx.fillRect(-0.2 * R, -0.08 * R, 0.4 * R, 0.16 * R); ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.strokeRect(-0.2 * R, -0.08 * R, 0.4 * R, 0.16 * R); ctx.restore(); }
     // marks
     if (fc.fx === 'sweat') { ctx.beginPath(); ctx.moveTo(1.05 * R, -0.62 * R); ctx.quadraticCurveTo(1.3 * R, -0.25 * R, 1.05 * R, -0.18 * R); ctx.quadraticCurveTo(0.8 * R, -0.25 * R, 1.05 * R, -0.62 * R); ctx.fillStyle = '#A9DBF5'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = LINE; ctx.stroke(); }
     if (fc.fx === 'exclaim') { ctx.fillStyle = '#E0566F'; ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(1.05 * R, -1.45 * R); ctx.lineTo(1.25 * R, -1.45 * R); ctx.lineTo(1.18 * R, -0.95 * R); ctx.lineTo(1.12 * R, -0.95 * R); ctx.closePath(); ctx.fill(); ctx.stroke(); circle(ctx, 1.15 * R, -0.78 * R, 0.08 * R, '#E0566F', 2); }
