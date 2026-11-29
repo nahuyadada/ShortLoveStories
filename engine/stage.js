@@ -462,7 +462,11 @@
       }
       const blanketKeys = props.blanket || [];
       return {
-        shots: { wide: { pos: [0, 1.35, 5.4], at: [0, 0.8, -0.6] } },
+        shots: {
+          wide: { pos: [0, 1.35, 5.4], at: [0, 0.8, -0.6] },
+          window: { pos: [2.1, 2.05, -0.2], at: [2.4, 2.15, -2.6] },             // rain on the glass
+          candles: { pos: [0.05, 0.62, 2.9], at: [0.0, 0.5, 0.6] },               // low, candles in front, them behind
+        },
         update(t, L) {
           for (const d of drops) { const u = ((d.ph + t * d.sp * 0.6) % 1); d.m.position.y = 2.2 + 0.7 - u * 1.4; }
           const n = L ? L.candles : 0;
@@ -652,7 +656,7 @@
       this.hemi.intensity = M.hemi[2] * lvl + flash * 0.9; this.sun.intensity = M.sun[1] * (power ? 1 : 0.02) + flash * 0.5;
       const warm = power ? null : candles ? [1.0, 0.88, 0.74] : [0.85, 0.88, 1.0];
       this.lighting = { warm, flash };
-      this.renderer.toneMappingExposure = (power ? 1 : 0.16 + candles * 0.3) + flash * 0.8;
+      this.renderer.toneMappingExposure = (power ? 1 : 0.3 + candles * 0.24) + flash * 0.8;
       // set props
       this.set.update && this.set.update(t, L);
       this.drawString(t);
