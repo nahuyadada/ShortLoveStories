@@ -309,7 +309,7 @@ const frame = `<template>
   #frame-part { position: absolute; top: 282px; left: 0; width: 1080px; display: flex; justify-content: center; }
   #frame-pill { font: 900 34px/1 Nunito, sans-serif; color: #fff; background: ${PINK}; border: 5px solid ${PLUM}; border-radius: 99px; padding: 10px 30px 12px; box-shadow: 4px 5px 0 ${PLUM}; letter-spacing: .06em; }
   #frame-title { position: absolute; top: 352px; left: 132px; width: 750px; text-align: center; font: 900 42px/1.1 Nunito, sans-serif; color: #fff; -webkit-text-stroke: 10px ${PLUM}; paint-order: stroke fill; text-transform: uppercase; text-wrap: balance; }
-  #frame-hook { position: absolute; top: 352px; left: 132px; width: 750px; text-align: center; font: 900 40px/1.12 Nunito, sans-serif; color: #fff; -webkit-text-stroke: 10px ${PLUM}; paint-order: stroke fill; text-wrap: balance; }
+  #frame-hook { position: absolute; top: 352px; left: 132px; width: 750px; text-align: center; font: 900 42px/1.1 Nunito, sans-serif; color: #fff; -webkit-text-stroke: 10px ${PLUM}; paint-order: stroke fill; text-transform: uppercase; text-wrap: balance; } /* same look as the title */
   #frame-bar1, #frame-bar2 { position: absolute; left: 0; width: 1080px; height: 7px; background: ${PLUM}; }
   #frame-bar1 { top: ${PANEL_TOP - 7}px; } #frame-bar2 { top: ${PANEL_TOP + PANEL_H}px; }
   #frame-handle { position: absolute; top: ${PANEL_TOP + PANEL_H + 44}px; left: 0; width: 1080px; display: flex; justify-content: center; }

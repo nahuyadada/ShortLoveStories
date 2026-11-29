@@ -16,9 +16,9 @@ export default {
   screenTitle: 'The Rainstorm',
   hooks: {
     part1: "POV: the power goes out and you're stuck in the dark with the friend you've been trying not to kiss all night",
-    part2: 'Part 2: neither of us is actually looking at our cards',
-    part3: 'Part 3: the rain got louder, and we stopped pretending',
-    part4: 'Part 4 (finale): the worst possible timing',
+    part2: 'Neither of us is actually looking at our cards',
+    part3: 'The rain got louder, and we stopped pretending',
+    part4: 'Finale: the worst possible timing',
   },
   captions: 'minimal',
   ambience: { file: 'rain', volume: 0.45 },
