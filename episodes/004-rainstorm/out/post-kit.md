@@ -47,3 +47,9 @@ The end ♡ Follow for more stories
 🎵 "Long Note Two" & "Gymnopedie No 1" & "Gymnopedie No 1" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 · http://creativecommons.org/licenses/by/4.0/
 🌧️ "Rain Ambience" by alex36917 (freesound.org/s/524605) · CC BY 4.0
 ```
+
+
+## YouTube links (scheduled, Asia/Manila)
+
+- Part 1 (Dec 1, 3:00 AM): https://youtube.com/shorts/SWdBNTNWKj4
+- Part 2 (Dec 1, 3:30 AM): https://youtube.com/shorts/UdPAQ-h56Hs
