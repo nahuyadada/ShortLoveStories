@@ -622,8 +622,8 @@
           wide: { pos: [0, 2.0, 6.6], at: [0, 1.4, -0.6] },
           door4B: { pos: [-1.2, 1.7, 3.4], at: [-1.6, 1.4, -1.2] },
           door4C: { pos: [1.2, 1.7, 3.4], at: [1.6, 1.4, -1.2] },
-          room4B: { pos: [-1.4, 1.62, -1.95], at: [-1.7, 1.5, -2.7] },   // inside 4B, just behind the door
-          room4C: { pos: [2.0, 1.62, -1.95], at: [1.7, 1.5, -2.7] },
+          room4B: { pos: [-1.45, 1.45, -1.85], at: [-1.7, 1.3, -3.0] },   // inside 4B, just behind the door
+          room4C: { pos: [1.95, 1.45, -1.85], at: [1.7, 1.3, -3.0] },
         },
         update(t) {
           for (const [id, hinge] of Object.entries(doors)) {
@@ -808,11 +808,11 @@
         if (g.length) {
           const x = g.reduce((s, v) => s + v.p.x, 0) / g.length, z = g.reduce((s, v) => s + v.p.z, 0) / g.length, hy = headY(g[0].a);
           const kind = m ? m[1] : 'top';
-          if (kind === 'ecu') return { pos: [x + 0.06, hy + 0.04, z + 1.0], at: [x, hy - 0.02, z] };
+          if (kind === 'ecu') return { pos: [x + 0.06, hy - 0.12, z + 1.4], at: [x, hy - 0.2, z] };
           if (kind === 'low') return { pos: [x + 0.4, 0.35, z + 1.7], at: [x, hy - 0.05, z] };
           if (kind === 'feet') return { pos: [x + 0.3, 0.5, z + 1.5], at: [x, 0.15, z] };
           const spread = g.length > 1 ? Math.abs(g[0].p.x - g[g.length - 1].p.x) : 0;
-          return { pos: [x + 0.1, hy + 2.3 + spread * 0.5, z + 1.2 + spread * 0.4], at: [x, hy - 0.5, z] };
+          return { pos: [x + 0.1, hy + 1.5 + spread * 0.5, z + 1.6 + spread * 0.4], at: [x, hy - 0.45, z] };
         }
       }
       if (name === 'closeL' || name === 'closeR') { const s = [...vis].sort((u, v) => u.p.x - v.p.x); group = s.length ? [name === 'closeL' ? s[0] : s[s.length - 1]] : []; }
