@@ -1,12 +1,61 @@
 {
   "version": 2,
   "skills": {
+    "adaptation": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/adaptation/SKILL.md",
+      "computedHash": "2941c651a99c8f33e3f9cc80bb1038d14f96a699a0f007cec66ce2933cf97cec"
+    },
+    "chapter-writing": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/chapter-writing/SKILL.md",
+      "computedHash": "948499b8a6dc67d11ce894d8fdd4e836f9bc3b1fd53b63250057d7fdf85a8ec0"
+    },
+    "character-management": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/character-management/SKILL.md",
+      "computedHash": "136ee1a9cc667218dccd8c5de18f2d78c0896a8c622c11e25c0f82c4d56231b5"
+    },
+    "discovery-drafting": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/discovery-drafting/SKILL.md",
+      "computedHash": "65d2c7f57b438dfdaf9d9fd06eaa901e0350a22e01e64a40a2507eb8079c3de7"
+    },
+    "editorial-review": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/editorial-review/SKILL.md",
+      "computedHash": "bd23476af17a6ba530483ce61cd5ed4e9550edb50487ff3227748f3f647621cf"
+    },
+    "feedback-triage": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/feedback-triage/SKILL.md",
+      "computedHash": "08cc17656aa644dcb86f65f40622798331bd0946b8c4f66c47bab43820a7a260"
+    },
     "figma": {
       "source": "heygen-com/hyperframes",
       "commit": "8167a0677680b30ea3afb6054eaa8a5cf86e9070",
       "sourceType": "github",
       "skillPath": "skills/figma/SKILL.md",
       "computedHash": "8b33ef0be9ae3900b94dc6ad05b592bb8be200b1ca2b70ae74b615945f4419b2"
+    },
+    "genre-craft": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/genre-craft/SKILL.md",
+      "computedHash": "ca42f094599d22c3956d41e58e1d96f70504da960a970d3df3da4a6b6b8f1587"
     },
     "hyperframes": {
       "source": "heygen-com/hyperframes",
@@ -29,12 +78,54 @@
       "skillPath": "skills/hyperframes-registry/SKILL.md",
       "computedHash": "6867a66011b2cda40600cc9bff07e89197b756e6aa77861d884285ba7a869361"
     },
+    "interactive-fiction": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/interactive-fiction/SKILL.md",
+      "computedHash": "2874a89fe0d1bd5b4e0d23260550f2fdd1090de96e3e15d614b44c3e2421ef85"
+    },
+    "line-editing": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/line-editing/SKILL.md",
+      "computedHash": "083ab1e7db9aaf55e99a150f135f02740af4f4a39af477ea388a9ad0c83b2b09"
+    },
     "media-use": {
       "source": "heygen-com/hyperframes",
       "commit": "8167a0677680b30ea3afb6054eaa8a5cf86e9070",
       "sourceType": "github",
       "skillPath": "skills/media-use/SKILL.md",
       "computedHash": "792b13481ada03ec83a2be66f6c616ce46ad3fb82cead048019e98350efc8eb0"
+    },
+    "plot-structure": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/plot-structure/SKILL.md",
+      "computedHash": "d7f15ab7db01465d87e4298c1e2cdd5b43bf82cd59213873a4a9f9f1b9f551d4"
+    },
+    "premise-workshop": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/premise-workshop/SKILL.md",
+      "computedHash": "76591a0ca6dc05bddfabd0bad43df903a5a3179f2fc1aa1bff83f9b448e2276a"
+    },
+    "publishing": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/publishing/SKILL.md",
+      "computedHash": "5e47b1d381e4609d66d2ce2e7db7e296c32f41d15c617d891079fc9f30bdf957"
+    },
+    "reader-panel": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/reader-panel/SKILL.md",
+      "computedHash": "87a7954db856521faf081fad3bbdea528a9103d2b409f11959fa2f35275dc5af"
     },
     "remotion-to-hyperframes": {
       "source": "heygen-com/hyperframes",
@@ -43,12 +134,40 @@
       "skillPath": "skills/remotion-to-hyperframes/SKILL.md",
       "computedHash": "9fe6e78f8a3730a6365cf27127e393b75de28b70f1958595fe423f2b5fd2866e"
     },
+    "research": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/research/SKILL.md",
+      "computedHash": "3e42dc0b6754830fc399b7dab1ed26d5b4c9ce4241c8ad81d1face8ad8ab7a65"
+    },
     "reverse-any-video": {
       "source": "heygen-com/hyperframes",
       "commit": "8167a0677680b30ea3afb6054eaa8a5cf86e9070",
       "sourceType": "github",
       "skillPath": "skills/reverse-any-video/SKILL.md",
       "computedHash": "221f106c2b350432e566d8469f91c914978a868becd7fffe72f312ae105d1297"
+    },
+    "revision-continuity": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/revision-continuity/SKILL.md",
+      "computedHash": "44180ef1b63d5528dc1f00af394935d0f83b76365a5765cc502825baaf5426d8"
+    },
+    "scene-craft": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/scene-craft/SKILL.md",
+      "computedHash": "c37fc14637c9572540e8746e509df26f57682b4b81b9679b8cd429114d117119"
+    },
+    "series-continuity": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/series-continuity/SKILL.md",
+      "computedHash": "a5b6599e2a80a591426cbde7fe4623e8bc0368ab99ade70b142a20142dbcc66c"
     },
     "slideshow": {
       "source": "heygen-com/hyperframes",
@@ -57,12 +176,61 @@
       "skillPath": "skills/slideshow/SKILL.md",
       "computedHash": "a7d87591e3b0ff9eaba32df4ca4dc6d46fbb8824751a37f5cede2cda20d434e5"
     },
+    "story-init": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/story-init/SKILL.md",
+      "computedHash": "18cf40e2690167e4066e412b91cb1db5960542de5fe7e2dec97c82355d194c1e"
+    },
+    "story-maintenance": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/story-maintenance/SKILL.md",
+      "computedHash": "589bdeaedcc0a2180a672c9b7647d7bfc6f4464e8542c5096c0d1d160fbc1434"
+    },
     "style-sampling": {
       "source": "heygen-com/hyperframes",
       "commit": "8167a0677680b30ea3afb6054eaa8a5cf86e9070",
       "sourceType": "github",
       "skillPath": "skills/style-sampling/SKILL.md",
       "computedHash": "433d429c44c3e43028f804b4f6a933994d1a7f2c891faef26ec04d42b26cefa2"
+    },
+    "submission": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/submission/SKILL.md",
+      "computedHash": "79c6f6eaf1cacf1d7da54a772e3fffa668f04fc89c99e7a90eb025618af31bcb"
+    },
+    "theme-craft": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/theme-craft/SKILL.md",
+      "computedHash": "38d0af6e26fc98262255c733a6e5718cf9869028e49ce6f455d9a141f43d8509"
+    },
+    "verse-craft": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/verse-craft/SKILL.md",
+      "computedHash": "5ad185f887d7a19d92169abf7bd1d35b05cfa1d14810084043e2e35800248e23"
+    },
+    "voice-style": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/voice-style/SKILL.md",
+      "computedHash": "91137211ea5412378046d44d2503633e1cbf4dcac3336e6f8127e99111d55186"
+    },
+    "worldbuilding": {
+      "source": "danjdewhurst/story-skills",
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "sourceType": "github",
+      "skillPath": "skills/worldbuilding/SKILL.md",
+      "computedHash": "21df58618f4b83e38d8d52698cbd734deb1152fade5989f9f84e5836cd123123"
     }
   }
 }
