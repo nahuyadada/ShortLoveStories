@@ -18,6 +18,7 @@ hand. Never post to TikTok.**
   fit the existing sets.
 
 ## 2. Write it (creative, original)
+Before writing, read `episodes/003-glow/script.md` and `episode.mjs`: the owner's gold-standard story. Match its depth, tiny real moments, running gags and show-don't-tell staging (props, acting moves, outfit swaps), and use new places.
 
 ### Storytelling rules (owner's style)
 - **Magic or fantasy twist, always:** one simple magic rule, explained in a line, that drives

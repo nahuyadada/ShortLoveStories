@@ -53,6 +53,17 @@ profile for the next part.
 - **Storytelling (owner's style):** "you" narration (the viewer is the hero), deadpan short
   sentences, tiny relatable moments, slow burn (no big confession until the end), and at least
   two running gags that the final part calls back. Details in `docs/nightly-episode.md`.
+- **Gold standard (owner's pick): 003 Glow** (`episodes/003-glow/`). Read its `script.md` and `episode.mjs`
+  before writing any new story. Why it works: real, intimate and relatable (a crush, an oblivious guy);
+  one simple magic rule that drives every scene; tiny real moments (deleted texts, a hot can of soup, his jacket);
+  three running gags paid off at the end (watts, the care kit, covering her face); a twist the viewer sees
+  before she does (he glows too); new places each part (train, convenience store, rooftop, bedroom).
+- **Show, don't just tell (owner's rule):** whatever the narrator says happens on screen. Use props in
+  hands (`item`), acting moves (`act`: hop, shake, nod, lunge), walks (`move`), outfit swaps (`hide`/`show`
+  with a cast variant that has `as: '<speaker>'`), fx (glow, notes) and overlays (phone, book). If an action
+  or object can't be shown, rewrite the line.
+- **Vary the places:** don't reuse the same sets story after story. Sets: classroom, riverside, busstop,
+  train, konbini, rooftop, bedroom (build new ones when a story needs them).
 - **Part 1 is always intriguing (owner's rule):** hook in the first line, cold open at the strangest
   moment, a mystery by second 10, a surprise every 10-15 s, and the strongest cliffhanger.
 - **Pacing:** no dead air. Voice clips are auto-tightened (`tools/tighten.py`); keep holds short.

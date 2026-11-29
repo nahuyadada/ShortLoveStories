@@ -228,7 +228,7 @@ function buildScene(s) {
   #${sid}-panel .cap.narr .txt { font-style: italic; color: #FFF3D6; }
   #${sid}-panel .pill { font: 900 28px/1 Nunito, sans-serif; color: #fff; padding: 6px 14px 7px; border-radius: 99px; border: 3px solid ${PLUM}; letter-spacing: .04em; text-transform: uppercase; }
   #${sid}-ctr { position: absolute; left: 0; width: 1080px; top: ${PANEL_TOP + PANEL_H + 70}px; display: flex; justify-content: center; }
-  #${sid}-ctr .ctr-in { background: #FFF6E8; border: 4px solid ${PLUM}; border-radius: 12px; padding: 10px 18px 6px; box-shadow: 4px 5px 0 ${PLUM}; text-align: center; width: 330px; }
+  #${sid}-ctr .ctr-in { background: #FFF6E8; border: 4px solid ${PLUM}; border-radius: 12px; padding: 10px 18px 6px; box-shadow: 4px 5px 0 ${PLUM}; text-align: center; min-width: 330px; box-sizing: border-box; } /* grows to fit long text */
   #${sid}-ctr .ctr-lbl { font: 900 28px/1.05 Nunito, sans-serif; color: ${PLUM}; }
   #${sid}-ctr .ctr-tag { font: 800 17px/1 Nunito, sans-serif; color: ${PLUM}; opacity: .55; margin-top: 4px; letter-spacing: .04em; }
   #${sid}-ctr .ctr-num { display: block; white-space: nowrap; font: 900 52px/1.05 Nunito, sans-serif; color: ${PINK}; font-variant-numeric: tabular-nums; }
