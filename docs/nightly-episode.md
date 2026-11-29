@@ -34,7 +34,14 @@ hand. Never post to TikTok.**
 - **Running gags (at least 2):** a line, object or habit that repeats with a twist each time
   (a growing rules list, "it's for the contract", always picking rock). The final part must
   **call back** to them.
-- **Cold open (recommended):** start Part 1 at a tense moment, then "It started X days ago…".
+- **Part 1 must always be interesting and intriguing (owner's rule):**
+  - **Frame 0 and the first line are a hook:** something strange, funny or wrong is already
+    happening. Never start with setup or introductions.
+  - **Cold open at the strangest moment,** then "It started X days ago…".
+  - **A mystery question by second 10,** and a new surprise every 10-15 seconds.
+  - **Setup only in short, fast flashes.**
+  - **End on the strongest cliffhanger of the whole story,** a reveal that raises a new
+    question rather than answering one.
 
 ### Parts
 - **As many parts as the story needs** (usually 2-4), so it plays out properly. Don't rush

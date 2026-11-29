@@ -50,6 +50,8 @@ profile for the next part.
 - **Storytelling (owner's style):** "you" narration (the viewer is the hero), deadpan short
   sentences, tiny relatable moments, slow burn (no big confession until the end), and at least
   two running gags that the final part calls back. Details in `docs/nightly-episode.md`.
+- **Part 1 is always intriguing (owner's rule):** hook in the first line, cold open at the strangest
+  moment, a mystery by second 10, a surprise every 10-15 s, and the strongest cliffhanger.
 - **Pacing:** no dead air. Voice clips are auto-tightened (`tools/tighten.py`); keep holds short.
 - **Watermark (owner's rule):** every video carries `@ShortyRom` in four layers, all built in by
   `tools/build-episode.mjs` (handle = `ep.handle` or `@ShortyRom`): a faint tiled pattern over the
