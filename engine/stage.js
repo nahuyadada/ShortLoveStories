@@ -200,9 +200,10 @@
     },
 
     busstop(b, M, props, actorsRef) {
-      b.flat(60, 6, 0xCFC8BC, 0, 0, 2.2);
+      // sidewalk and road meet at the curb (no overlap: overlapping planes at the same height flicker)
+      b.flat(60, 5.0, 0xCFC8BC, 0, 0, 2.7);
       b.flat(60, 4.4, 0x4A4E5A, 0, 0, -2.0);
-      for (let i = -8; i <= 8; i++) b.flat(1.2, 0.12, 0xF4F1E8, i * 2.6, 0.012, -2.0, { basic: true });
+      for (let i = -8; i <= 8; i++) b.flat(1.2, 0.12, 0xF4F1E8, i * 2.6, 0.03, -2.0, { basic: true });
       b.box(60, 0.18, 0.3, 0xB7AFA2, 0, 0.09, 0.2, { cast: false });
       // shelter + sign
       b.box(3.2, 0.12, 1.4, 0x5B6F8C, -3.4, 2.5, 1.6);
