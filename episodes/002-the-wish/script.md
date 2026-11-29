@@ -1,268 +1,254 @@
-# 002 · The Wish
+# 002 · Heard
 
-**Inspired by the idea of** a wish that makes someone love you too much (the film *Obsession*).
-Original story, characters and ending; romance, not horror.
-
-**Hook (title):** *What if you wished your crush would be obsessed with you… and it worked too well?*
-**Magic rule:** a wish made at the riverside tree lasts 7 days. While it holds, Yuna's eyes sparkle
-and lavender motes drift around her. Only the person a wish was made *for* can unwish it.
-**Counter:** DAYS LEFT ON THE WISH.
-**Parts:** 4, about 1:30-1:50 each.
+**Hook (title):** *What if your crush could hear every thought you had about her?*
+**Magic rule:** you tie a fortune slip to the riverside tree: "I just want her to notice me."
+The tree answers: *"She will hear you."* For 7 days, Yuna hears every thought you have **about her**.
+Only thoughts about her. You can't turn it off.
+**Counter:** DAYS LEFT ON THE CURSE.
+**Parts:** 4, about 1:20-1:50 each. Thoughts appear as thought-bubble captions in Hiro's voice
+with a soft echo.
 
 ## Cast (same in every part)
 
 | Who | Voice (Kokoro base) | Look |
 |---|---|---|
-| **Hiro** (you, the narrator's "you") | am_adam | messy black hair, navy blazer, red tie |
+| **Hiro** (you; the narrator's "you") | am_adam | messy black hair, navy blazer, red tie |
 | **Yuna** | af_bella | long dark-brown hair, yellow star clip, navy blazer |
 | **Daichi** (blunt best friend) | am_puck | buzz cut, glasses, blazer open |
-| **Mei** (Yuna's friend, book club) | af_nicole | short bob, red clip |
 
-**Narrator** speaks to the viewer as Hiro, in Hiro's voice.
 **Running gags:**
-- **The lunches:** 12, then 40, then 1.
-- **"Good morning, Hiro."** Always at exactly 7:02.
-- **Her humming,** lost under the spell and found again.
-- **Your terrible plans** to make her stop liking you.
+- **Emergency thoughts:** whenever you panic you think about penguins, which never works.
+- **Daichi's advice:** "think about bread."
+- **The thought counter:** "THOUGHTS HEARD: 12 → 300 → 1,000+".
+- **Yuna's tiny reactions** to things you never said out loud.
 
-`[brackets]` are shots, faces and effects.
-
----
-
-# PART 1 · The Wish
-
-**[Classroom · day · empty · close on YUNA in HIRO's chair · sparkling eyes · motes drifting · COUNTER: DAYS LEFT ON THE WISH · 4]**
-
-**N:** It is six in the morning. School starts at eight. There is a girl in your chair.
-
-**N:** She has been there since five.
-
-**YUNA** *[enchanted, too happy]*: Good morning, Hiro.
-
-**N:** Her name is Yuna. Three days ago, she did not know your name.
-
-*[Wide · the desk is covered in lunch boxes · TAG: "LUNCHES: 12"]*
-
-**N:** Now she makes you lunch. Twelve of them. Every day.
-
-**YUNA:** I didn't know which one you'd like. So I made all of them.
-
-**N:** This is your fault. It started three days ago… with a coin.
-
-*[Flash · TAG: "3 DAYS AGO"]*
-
-*[Classroom · Yuna borrows Hiro's eraser without looking at him]*
-
-**HIRO:** You're welcome.
-
-**N:** She was already gone. You said "you're welcome" to nobody. You do that a lot.
-
-**DAICHI** *[deadpan]*: Bro. She doesn't know you exist. You are furniture.
-
-*[Riverside tree · sunset · magic motes · close on Hiro holding a coin]*
-
-**N:** Everybody knows the story about the old tree. One coin. One wish. Seven days.
-
-**HIRO** *[nervous, whispering]*: I wish Yuna would be obsessed with me.
-
-*[The tree glows · motes swirl · then nothing]*
-
-**N:** Nothing happened. You felt stupid. You went home.
-
-*[Bus stop · morning · COUNTER: 6 · Yuna already waiting, sparkling]*
-
-**YUNA:** Good morning, Hiro.
-
-**N:** It was seven oh two. Exactly.
-
-**YUNA:** You like melon bread. And you hate the window seat. And your joke today is about a penguin.
-
-**HIRO** *[shocked]*: I… haven't told the joke yet.
-
-**YUNA** *[laughing]*: It's so funny.
-
-**N:** At first, it was nice. Then it was day three. And she was in your chair at five in the morning.
-
-*[Back to the classroom · Yuna's notebook slips off the desk and flops open]*
-
-**N:** Her notebook fell open.
-
-*[CLOSE-UP INSERT: every line on every page says "Hiro"]*
-
-**N:** Every page said your name. Every line.
-
-*[Last page · a drawing of the wish tree · under it, in her handwriting: "He wished for this."]*
-
-**N:** Except the last page.
-
-*[END CARD: "How does she know?" · PART 2 →]*
+`[brackets]` are shots, faces and effects. **HIRO (thought)** lines are heard by Yuna (and by us)
+but never said out loud.
 
 ---
 
-# PART 2 · Too Much
+# PART 1 · She Heard That
 
-**[Bus stop · morning · COUNTER: 3 · Yuna already there · TAG: "LUNCHES: 40"]**
+**[Classroom · day · close on YUNA turning around in her seat · COUNTER: DAYS LEFT ON THE CURSE · 7]**
 
-**YUNA:** Good morning, Hiro.
+**YUNA** *[blushing]*: Thank you. I think your hair looks nice too.
 
-**N:** Seven oh two. Exactly. She does not know what the notebook says. You checked. Twice.
+**N:** You did not say anything. You did not say anything at all.
 
-**N:** She does not remember writing it.
+**HIRO** *[shocked]*: I… didn't say anything.
 
-*[Montage · Yuna at every stop · in every doorway · sitting in the seat next to Hiro's]*
+**YUNA:** You did. Just now. You said it in your head.
 
-**DAICHI:** Bro. She learned your bus schedule. Even I don't know your bus schedule.
+*[Wide · Hiro frozen · TAG: "THOUGHTS HEARD: 1"]*
 
-**HIRO:** I wanted her to notice me. Not… this.
+**N:** This is Yuna. She sits in front of you. You have liked her for one hundred and twelve days.
 
-**N:** She notices everything. She notices when you blink.
+**N:** You have said eleven words to her. Today she heard number twelve. In your head.
 
-*[Hallway · rain · Yuna holds an umbrella over Hiro; her own shoulder is soaked]*
+*[Flash · TAG: "YESTERDAY" · riverside tree · sunset · magic motes]*
 
-**N:** It rained. She held the umbrella over you the whole way. Her shoulder got soaked. She didn't notice. She was looking at you.
+**N:** Yesterday, you did a stupid thing.
 
-*[Classroom · Yuna's friend Mei stops by]*
+**N:** Everybody ties wishes to the old tree. You wrote one too.
 
-**MEI** *[worried]*: Yuna, you missed book club again. You never miss book club.
+**HIRO** *[nervous, whispering]*: I just want her to notice me.
 
-**YUNA** *[enchanted, not looking away from Hiro]*: Hiro doesn't go to book club.
+*[The tree glows · words appear in the bark: "She will hear you."]*
 
-**N:** Book club was her favourite thing. You took it from her. With one coin.
+**N:** The tree answered. You thought you imagined it.
 
-*[Classroom · quiet · Yuna reading, staring at Hiro over the book]*
+*[Back to the classroom · present]*
 
-**N:** Before the wish, Yuna hummed when she read. Always the same little song.
+**HIRO (thought):** Okay. Test. Yuna, if you can hear this… touch your ear.
 
-**N:** She hasn't hummed in three days. She only reads with her eyes on you.
+*[Yuna touches her ear without looking back · TAG: "THOUGHTS HEARD: 7"]*
 
-**HIRO** *[sad]*: Yuna, do you still like that book?
+**N:** She touched her ear.
 
-**YUNA** *[enchanted]*: I like you.
+**HIRO (thought):** Penguins. Penguins. Think about penguins.
 
-**N:** That was supposed to feel good.
+**YUNA** *[laughing quietly]*: Why penguins?
 
-*[Riverside tree · sunset · Hiro alone with a new coin]*
+*[Lunch · Daichi and Hiro · Yuna two tables away]*
 
-**HIRO:** Take it back. Please. I wish… she'd stop.
+**DAICHI** *[deadpan]*: Easy. Don't think about her. Think about bread.
 
-*[The tree glows · words appear in the bark: "Only the one it was made for can unwish it."]*
+**HIRO (thought):** Bread. Bread. Her hair smells like strawberries. Bread.
 
-**N:** The wish was made for Yuna. Only Yuna can undo it.
+*[Yuna, two tables away, chokes on her juice · TAG: "THOUGHTS HEARD: 12"]*
 
-**N:** And the girl who sends you forty lunches a day… is never going to wish you away.
+**N:** Bread did not work.
 
-*[END CARD: "Only she can break it." · PART 3 →]*
+*[Bus stop · rain · Hiro has no umbrella]*
 
----
+**HIRO (thought):** I forgot my umbrella again.
 
-# PART 3 · Cracks
+*[Yuna appears, holds her umbrella over him without a word]*
 
-**[Classroom · day · COUNTER: 2]**
+**N:** She heard that too. She walked you to the bus. She didn't say why.
 
-**N:** New plan. If she stops liking you, she will unwish it. So you become the worst boyfriend in history.
+*[Classroom · after school · alone · Hiro tries very hard not to think]*
 
-*[TAG: "PLAN 1: BE BORING"]*
+**HIRO (thought):** Don't think it. Don't think it. Don't think it.
 
-**HIRO** *[deadpan]*: Today I counted the ceiling tiles. There are forty.
+**HIRO (thought):** I've liked you since the first day of school.
 
-**YUNA** *[smitten]*: Tell me about every single one.
+*[Yuna stops at the door · slowly turns]*
 
-*[TAG: "PLAN 2: BE RUDE"]*
+**YUNA** *[quiet]*: I know.
 
-**HIRO:** Your lunch is… bad.
+**YUNA:** I heard that one before.
 
-**YUNA** *[sparkly]*: You tasted it!
+**N:** Before. Before the tree. Before yesterday.
 
-*[TAG: "PLAN 3: BE GROSS"]*
-
-**N:** You ate your melon bread with your mouth open.
-
-**N:** She ate hers with her mouth open too. To match.
-
-**DAICHI:** Three plans. Three disasters. Very on brand.
-
-*[Riverside · sunset · they sit apart · the motes around Yuna flicker out for a second]*
-
-**N:** Then, by the river, something happened.
-
-**N:** The sparkle in her eyes went out. Just for a second.
-
-**YUNA** *[real, confused]*: Why am I… holding your sleeve?
-
-*[The motes come back]*
-
-**YUNA** *[enchanted]*: Hiro! Good evening, Hiro!
-
-**N:** It happened again on the bus. And again in class. One second at a time, the real Yuna kept coming back.
-
-*[Classroom · flicker · Yuna real, looking at Hiro, curious, then annoyed]*
-
-**N:** The real Yuna was annoyed with you. You liked her even more.
-
-**HIRO:** Your book. The one with the blue cover. Is it good?
-
-**YUNA** *[real, small smile]*: It's… really good, actually.
-
-**N:** It was the first real smile. It lasted one second. It was the best second of the week.
-
-*[Bus stop · night · flicker · Yuna real, very quiet]*
-
-**YUNA** *[whispering]*: Hiro… why do I remember everything?
-
-*[END CARD: "She was awake the whole time." · PART 4 →]*
+*[END CARD: "How long has she been hearing you?" · PART 2 →]*
 
 ---
 
-# PART 4 · Choose
+# PART 2 · Penguins
 
-**[Riverside tree · sunset · magic · COUNTER: 0]**
+**[Classroom · day · COUNTER: 6 · TAG: "THOUGHTS HEARD: 300"]**
 
-**N:** Day seven. Last sunset. She walked you to the tree. You did not ask her to.
+**N:** She would not explain. She said, "Later." Then she turned back around.
 
-**YUNA** *[real, steady]*: I could see everything. Like watching through a window.
+**N:** So you made a new rule. Never think about Yuna again.
 
-**YUNA:** The lunches. The notebook. Five in the morning.
+**HIRO (thought):** Penguins. Math. Penguins doing math.
 
-**HIRO** *[crushed]*: I'm sorry. I just wanted you to see me.
+**YUNA** *[smiling into her book]*: Penguins can't do math.
 
-**YUNA:** I saw you before the wish, Hiro.
+**DAICHI:** Bro. You're smiling at the back of her head. Even I can hear your thoughts.
 
-**N:** You did not know that.
+*[Hallway · Hiro trips on nothing]*
 
-**YUNA:** You hum when you study. The same song I hum.
+**HIRO (thought):** Great. She saw that. She thinks I'm boring and weird and…
 
-**N:** You didn't know you hummed.
+**YUNA** *[turning, firm]*: You're not boring.
 
-**YUNA:** I learned it from you.
+**N:** She hears the bad thoughts too. All of them.
 
-*[Close on Yuna holding a coin · motes swirl hard around her]*
+*[Classroom · quiet · Yuna looks tired, rubbing her temple]*
 
-**YUNA:** I don't want to be obsessed with you.
+**N:** By day three, she looked tired. You think about her a lot. It turns out… it is very loud.
 
-**YUNA:** I want to choose you.
+**HIRO** *[guilty]*: I'm sorry. I'm trying to stop.
 
-*[Poof · the motes vanish · normal sunset light]*
+**YUNA:** Don't apologise for thinking. It's just… a lot. You think about me more than I do.
 
-**N:** And just like that, it was gone. No sparkle. No motes. Just Yuna.
+*[Riverside tree · sunset · Hiro alone]*
 
-**YUNA** *[shy]*: Hi. I'm Yuna. We should probably meet properly.
+**HIRO:** Take it back. She didn't ask for this.
 
-**HIRO** *[happy]*: Hi. I'm Hiro. I'm furniture.
+*[The tree glows · nothing changes · motes drift]*
 
-*[Next morning · bus stop · day · COUNTER: DAYS SINCE THE WISH · 1]*
+**N:** The tree didn't answer. You walked home in silence. Your head was not silent.
 
-**N:** The next morning, she was at the bus stop.
+*[Hiro's walk · night · suddenly a soft voice that isn't his]*
 
-**N:** At seven thirty. Not five.
+**YUNA (thought):** Please don't stop thinking about me.
 
-*[TAG: "LUNCHES: 1"]*
+**N:** That was not your thought.
 
-**YUNA:** I made one lunch. Don't get used to it.
+*[END CARD: "Now you can hear her too." · PART 3 →]*
 
-**N:** Then she sat next to you. Not because of a wish.
+---
 
-*[She hums · Hiro hums along · hearts]*
+# PART 3 · Two Ways
 
-**N:** And she hummed.
+**[Classroom · day · COUNTER: 4]**
+
+**N:** Now it went both ways. Every thought about you, from her. Every thought about her, from you.
+
+**YUNA (thought):** Good morning.
+
+**HIRO (thought):** Good morning.
+
+**N:** You had a whole conversation. Out loud, you both said nothing.
+
+**DAICHI:** Why are you two just… staring and blushing?
+
+*[Math class · Hiro stuck on a problem]*
+
+**YUNA (thought):** The answer is twelve. And your tie is crooked.
+
+*[Hiro fixes his tie · Yuna hides a smile]*
+
+**N:** She passed you answers without a note. You passed her penguins.
+
+**HIRO (thought):** Penguin.
+
+**YUNA** *[laughing out loud in class]*
+
+**N:** She got sent to the hallway. She thought about you the whole time. You know. You heard it.
+
+*[Riverside · sunset · they sit together]*
+
+**N:** Then, on day six, by the river, you heard something else.
+
+**YUNA (thought):** He only likes me this much because of the curse.
+
+**YUNA (thought):** When it ends… he'll go quiet.
+
+**HIRO** *[out loud, shocked]*: That's not…
+
+*[Motes flicker and go out · COUNTER: 0]*
+
+**N:** And then, mid-sentence, it stopped.
+
+**N:** Silence. No thoughts. Not hers. Not yours.
+
+*[Close · Yuna looks at Hiro · says nothing]*
+
+*[END CARD: "Now you have to say it." · PART 4 →]*
+
+---
+
+# PART 4 · Out Loud
+
+**[Riverside tree · sunset · normal light · COUNTER: DAYS LEFT ON THE CURSE · 0]**
+
+**N:** You had thought it a thousand times. You had never said it once.
+
+**YUNA** *[quiet]*: I can't hear you anymore.
+
+**YUNA:** So you'll have to say it.
+
+**HIRO** *[nervous]*: Penguins.
+
+**YUNA** *[laughing]*: Hiro.
+
+**N:** Okay. Okay. Out loud.
+
+**HIRO:** You asked me how long. It's been one hundred and twelve days.
+
+**HIRO:** Before the tree. Before any magic. I noticed you every single day.
+
+**YUNA:** I know. I told you I heard it before.
+
+**HIRO:** How?
+
+**YUNA:** On the first day of school, you said it out loud. By accident. Then you pretended to cough.
+
+**N:** You did do that. You had blocked it out.
+
+**YUNA:** I've been waiting for you to say it on purpose.
+
+**HIRO:** I like you. Out loud. On purpose.
+
+*[Hearts · Yuna blushes · tearyhappy]*
+
+**YUNA:** Good. Now think it.
+
+**HIRO:** I can't. The curse is over.
+
+**YUNA:** I know. I just wanted to see your face.
+
+*[Next day · classroom · TAG: "THOUGHTS HEARD: 0"]*
+
+**N:** The next day, no magic. Just a note, passed backwards over her shoulder.
+
+*[CLOSE-UP: a note with a tiny drawing of a penguin and "Bread?"]*
+
+**N:** It had a penguin on it.
 
 *[END CARD: Follow for more "What if" stories · FOLLOW ♡]*
