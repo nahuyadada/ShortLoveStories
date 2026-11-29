@@ -45,6 +45,9 @@
     enchanted: { eyes: 'sparkly', brows: 'up', mouth: 'smile', blush: 2, fx: ['magic'] },
     spellbound: { eyes: 'wide', brows: 'up', mouth: 'o', blush: 1, fx: ['magic'] },
     poofed: { eyes: 'wide', brows: 'up', mouth: 'o', fx: ['poof'] },
+    tender: { eyes: 'closed', brows: 'up', mouth: 'smile', blush: 2 },
+    soft: { eyes: 'open', brows: 'up', mouth: 'smile', blush: 1 },
+    laugh: { eyes: 'happy', brows: 'up', mouth: 'open', blush: 1 },
     humming: { eyes: 'happy', brows: 'neutral', mouth: 'o', blush: 1, fx: ['notes'] },
     humnervous: { eyes: 'small', brows: 'worried', mouth: 'o', blush: 1, fx: ['notes', 'sweat'] },
     sneeze: { eyes: 'squeeze', brows: 'worried', mouth: 'o', blush: 1, fx: ['sweat', 'poof'] },
@@ -138,6 +141,7 @@
     can: `<rect x="-8" y="-12" width="16" height="22" rx="3" fill="#F4C542" stroke="${LINE}" stroke-width="2.2"/><rect x="-8" y="-4" width="16" height="7" fill="#E0566F"/><path d="M-4 -16q2 -3 0 -6M2 -16q2 -3 0 -6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
     phone: `<rect x="-7" y="-13" width="14" height="24" rx="3" fill="#2A2433" stroke="${LINE}" stroke-width="2"/><rect x="-5" y="-10" width="10" height="17" rx="1.5" fill="#BFE3F5"/>`,
     umbrella: `<path d="M0 -30V20q0 5 -5 5" stroke="${LINE}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-6 -24Q0 -32 6 -24L3 8H-3Z" fill="#E0566F" stroke="${LINE}" stroke-width="2"/>`,
+    cards: `<g stroke="${LINE}" stroke-width="1.8"><rect x="-14" y="-12" width="13" height="18" rx="2" fill="#fff" transform="rotate(-18)"/><rect x="-6" y="-14" width="13" height="18" rx="2" fill="#fff"/><rect x="2" y="-12" width="13" height="18" rx="2" fill="#fff" transform="rotate(18)"/></g><path d="M0 -9l3 4 -3 4 -3 -4z" fill="#E0566F"/>`,
     patch: `<rect x="-13" y="-9" width="26" height="18" rx="3" fill="#9FD3F2" stroke="${LINE}" stroke-width="2.2"/><path d="M0 -5V5M-4.3 -2.5L4.3 2.5M-4.3 2.5L4.3 -2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
   };
 
@@ -185,19 +189,26 @@
     const B = BODIES[kit.body] || BODIES.tall, R = B.R, x = 100, gy = 274;
     const skin = kit.skin || SKIN;
     const sw = `stroke="${LINE}" stroke-width="${LW}" stroke-linejoin="round"`;
-    const legTop = gy - B.lh * R, top = legTop - B.th * R;
+    const legTop = kit.sit ? gy - 0.5 * R : gy - B.lh * R, top = legTop - B.th * R;
     const cy = f(top - (0.84 + B.neck) * R);
     const X = (v) => f(x + v * R), Y = (v) => f(cy + v * R);
     const hp = headPath(x, cy, R);
     const id = 'r' + (uid++);
-    const out = kit.outfit || '#2F5D50', sleeve = kit.jacket || out;
+    const out = kit.outfit || '#2F5D50', sleeve = kit.jacket || out, hand = kit.mitts ? sleeve : (kit.skin || SKIN);
     const hw = (B.tw / 2) * R;
     let s = '';
     // back hair (behind the body)
     if (kit.hair === 'long') s += `<path d="M${X(-1.04)} ${Y(-0.2)}Q${X(-1.26)} ${Y(1.05)} ${X(-0.98)} ${Y(1.62)}Q${X(-0.66)} ${Y(1.74)} ${X(-0.5)} ${Y(1.4)}H${X(0.5)}Q${X(0.66)} ${Y(1.74)} ${X(0.98)} ${Y(1.62)}Q${X(1.26)} ${Y(1.05)} ${X(1.04)} ${Y(-0.2)}Z" fill="${kit.hairColor}" ${sw}/>`;
     // legs + shoes
     const legFill = kit.skirt ? skin : (kit.pants || '#3A3F46');
-    for (const d of [-1, 1]) {
+    if (kit.sit) {
+      // cross-legged on the floor: two folded legs (shins) crossing in front, socks at the ends
+      for (const d of [-1, 1]) {
+        const y0 = gy - (d < 0 ? 0.3 : 0.2) * R;
+        s += `<rect transform="rotate(${d * 6} ${x} ${f(y0)})" x="${f(x - 0.78 * R)}" y="${f(y0 - 0.14 * R)}" width="${f(1.56 * R)}" height="${f(0.28 * R)}" rx="${f(0.14 * R)}" fill="${kit.pants || legFill}" ${sw}/>`;
+        s += `<ellipse cx="${f(x - d * 0.8 * R)}" cy="${f(y0 + d * 0.06 * R)}" rx="${f(0.13 * R)}" ry="${f(0.12 * R)}" fill="${kit.socks || '#F4F1E8'}" ${sw}/>`;
+      }
+    } else for (const d of [-1, 1]) {
       s += `<rect x="${f(x + d * 0.17 * R - (B.lg * R) / 2)}" y="${f(legTop - 4)}" width="${f(B.lg * R)}" height="${f(B.lh * R + 2)}" rx="${f((B.lg * R) / 3)}" fill="${legFill}" ${sw}/>`;
       s += `<ellipse cx="${f(x + d * 0.2 * R)}" cy="${f(gy - 1)}" rx="${f(0.2 * R)}" ry="${f(0.1 * R)}" fill="#2B2B2B" ${sw}/>`;
     }
@@ -207,17 +218,21 @@
     const arm = (d, ang) => {
       const px = x + d * (hw + 0.04 * R), py = top + 4;
       const rad = (ang * Math.PI) / 180, ex = px - armLen * Math.sin(rad), ey = py + armLen * Math.cos(rad);
-      return `<rect transform="rotate(${ang} ${f(px)} ${f(py)})" x="${f(px - 0.09 * R)}" y="${f(py - 2)}" width="${f(0.18 * R)}" height="${f(armLen)}" rx="${f(0.09 * R)}" fill="${sleeve}" ${sw}/><circle cx="${f(ex)}" cy="${f(ey)}" r="${f(0.1 * R)}" fill="${skin}" ${sw}/>`;
+      return `<rect transform="rotate(${ang} ${f(px)} ${f(py)})" x="${f(px - 0.09 * R)}" y="${f(py - 2)}" width="${f(0.18 * R)}" height="${f(armLen)}" rx="${f(0.09 * R)}" fill="${sleeve}" ${sw}/><circle cx="${f(ex)}" cy="${f(ey)}" r="${f(0.1 * R)}" fill="${hand}" ${sw}/>`;
     };
     const angles = { down: [12, -12], wave: [12, -135], up: [140, -140], hold: [-38, 38], cover: [12, -12] }[pose] || [12, -12];
     const front = pose === 'hold' ? [true, true] : pose === 'wave' ? [false, true] : pose === 'up' ? [true, true] : [false, false];
     // cover: both hands pressed to the cheeks (hiding a blush); arms reach from the shoulders to the cheeks
-    const coverArm = (d) => {
-      const px = x + d * (hw + 0.04 * R), py = top + 4, ex = x + d * 0.62 * R, ey = cy + 0.06 * R + 0.34 * R;
+    const TARGET = {
+      cover: [[-1, -0.62, 0.4], [1, 0.62, 0.4]], eyes: [[-1, -0.36, 0.08], [1, 0.36, 0.08]],
+      chin: [[1, 0.14, 0.92]], reach: [[-1, -1.3, 0.35]], reachR: [[1, 1.3, 0.35]],
+    }[pose];
+    const coverArm = (d, tx = d * 0.62, ty = 0.4) => {
+      const px = x + d * (hw + 0.04 * R), py = top + 4, ex = x + tx * R, ey = cy + ty * R;
       const len = Math.hypot(ex - px, ey - py), ang = (Math.atan2(-(ex - px), ey - py) * 180) / Math.PI;
-      return `<rect transform="rotate(${f(ang)} ${f(px)} ${f(py)})" x="${f(px - 0.09 * R)}" y="${f(py - 2)}" width="${f(0.18 * R)}" height="${f(len)}" rx="${f(0.09 * R)}" fill="${sleeve}" ${sw}/><ellipse cx="${f(ex)}" cy="${f(ey)}" rx="${f(0.17 * R)}" ry="${f(0.2 * R)}" fill="${skin}" ${sw}/>`;
+      return `<rect transform="rotate(${f(ang)} ${f(px)} ${f(py)})" x="${f(px - 0.09 * R)}" y="${f(py - 2)}" width="${f(0.18 * R)}" height="${f(len)}" rx="${f(0.09 * R)}" fill="${sleeve}" ${sw}/><ellipse cx="${f(ex)}" cy="${f(ey)}" rx="${f(0.15 * R)}" ry="${f(0.17 * R)}" fill="${hand}" ${sw}/>`;
     };
-    const armsBack = pose === 'cover' ? '' : [-1, 1].map((d, i) => (front[i] ? '' : arm(d, angles[i]))).join('');
+    const armsBack = [-1, 1].map((d, i) => (TARGET && TARGET.some((tg) => tg[0] === d) ? '' : front[i] ? '' : arm(d, angles[i]))).join('');
     const armsFront = [-1, 1].map((d, i) => (front[i] ? arm(d, angles[i]) : '')).join('');
     s += armsBack;
     // neck
@@ -233,8 +248,10 @@
     } else {
       s += `<path d="M${f(x - 0.2 * R)} ${f(top + 0.5)}Q${x} ${f(top + 0.22 * R)} ${f(x + 0.2 * R)} ${f(top + 0.5)}" fill="none" stroke="${LINE}" stroke-width="${f(LW * 0.7)}"/>`;
     }
+    if (kit.plaid && !kit.skirt) s += `<g stroke="${kit.plaid}" stroke-width="2.2" opacity=".55">${[0.25, 0.5, 0.75].map((u) => `<path d="M${f(x - hw + u * 2 * hw)} ${f(top + 3)}V${f(legTop - 2)}"/><path d="M${f(x - hw + 2)} ${f(top + u * B.th * R)}H${f(x + hw - 2)}"/>`).join('')}</g>`;
     if (kit.jacket) for (const d of [-1, 1]) s += `<path d="M${f(x + d * 0.12 * R)} ${f(top - 1)}L${f(x + d * (hw + 0.1 * R))} ${f(top + 1)}L${f(x + d * (hw * 1.18 + 0.1 * R))} ${f(legTop + 0.12 * R)}L${f(x + d * 0.3 * R)} ${f(legTop + 0.12 * R)}Z" fill="${kit.jacket}" ${sw}/>`;
     s += armsFront;
+    if (kit.blanket) s += `<path d="M${f(x - 0.2 * R)} ${f(top - 2)}Q${f(x - hw - 0.55 * R)} ${f(top - 0.05 * R)} ${f(x - hw - 0.5 * R)} ${f(top + 0.6 * R)}L${f(x - hw - 0.42 * R)} ${f(legTop + 0.05 * R)}Q${x} ${f(legTop + 0.2 * R)} ${f(x + hw + 0.42 * R)} ${f(legTop + 0.05 * R)}L${f(x + hw + 0.5 * R)} ${f(top + 0.6 * R)}Q${f(x + hw + 0.55 * R)} ${f(top - 0.05 * R)} ${f(x + 0.2 * R)} ${f(top - 2)}L${f(x + 0.12 * R)} ${f(legTop - 0.1 * R)}H${f(x - 0.12 * R)}Z" fill="${kit.blanket}" ${sw}/><path d="M${f(x - hw - 0.3 * R)} ${f(top + 0.9 * R)}h${f(0.3 * R)}M${f(x + hw)} ${f(top + 0.9 * R)}h${f(0.3 * R)}" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>`;
     if (fc.item && ITEMS[fc.item]) {
       const hy = pose === 'hold' ? top + 4 + armLen * Math.cos((38 * Math.PI) / 180) : top + 0.9 * R;
       s += `<g transform="translate(${x} ${f(hy - 0.05 * R)}) scale(${f(R / 34)})">${ITEMS[fc.item]}</g>`;
@@ -259,7 +276,7 @@
     if (kit.glasses) s += `<g fill="#fff" fill-opacity=".18" stroke="${LINE}" stroke-width="${f(LW * 0.85)}"><circle cx="${ex1}" cy="${f(eyY)}" r="${f(0.25 * R)}"/><circle cx="${ex2}" cy="${f(eyY)}" r="${f(0.25 * R)}"/></g><path d="M${f(ex1 + 0.25 * R)} ${f(eyY)}H${f(ex2 - 0.25 * R)}" stroke="${LINE}" stroke-width="${f(LW * 0.85)}"/>`;
     s += mouth(fc.mouth, f(x + look), f(cy + 0.4 * R), R);
     if ((fc.fx || []).includes('tears')) s += [ex1, ex2].map((ex, i) => `<path d="M${f(ex + (i ? 3 : -3))} ${f(eyY + 7)}Q${f(ex + (i ? 6 : -6))} ${f(eyY + 16)} ${f(ex + (i ? 3 : -3))} ${f(eyY + 25)}" stroke="#8FD0F0" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".9"/>`).join('');
-    if (pose === 'cover') s += coverArm(-1) + coverArm(1);
+    if (TARGET) s += TARGET.map(([d, tx, ty]) => coverArm(d, tx, ty)).join('');
     s += fx((fc.fx || []).filter((e) => e !== 'gloom' && e !== 'tears'), x, cy, R);
     const defs = `<defs><clipPath id="c${id}"><path d="${hp}"/></clipPath><radialGradient id="g${id}" cx=".42" cy=".38" r=".7"><stop offset=".55" stop-color="#E9A6A6" stop-opacity="0"/><stop offset="1" stop-color="#D98C8C" stop-opacity=".38"/></radialGradient></defs>`;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" width="400" height="560">${defs}${s}</svg>`;

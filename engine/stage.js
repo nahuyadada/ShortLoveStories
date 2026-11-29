@@ -17,6 +17,8 @@
   const CARD_W = 1.57, CARD_H = 2.2;
   const HEAD_Y = { tall: 1.34, kid: 0.83, cat: 0.75 };
   const OUTLINE = 0x24202b;
+  // sitting characters (kit.sit) carry their head about 0.4 lower
+  const headOf = (kit) => (kit && kit.sit ? HEAD_Y.tall - 0.4 : HEAD_Y[(kit || {}).body] || HEAD_Y.tall);
 
   const MOODS = {
     day: { sky: 0xBFE3F5, bg: 0xF3E6D2, hemi: [0xffffff, 0xb9a88e, 0.6], sun: [0xfff4e0, 0.7], window: 0xbfe3f5, tint: 0xffffff },
@@ -413,6 +415,69 @@
       b.box(0.7, 0.9, 0.03, 0xFFD36B, 0.2, 1.7, -2.78, { outline: 0.012 });
       return { shots: { wide: { pos: [0, 2.3, 6.9], at: [0, 1.25, -1.1] } }, update() {} };
     },
+
+    // cozy living room on a stormy night: rug, couch, rainy window, floor lamp, candles on the floor
+    livingroom(b, M, props) {
+      b.box(14, 0.2, 10, 0x7A5A44, 0, -0.1, 0, { cast: false });
+      for (let i = -7; i <= 7; i++) b.box(0.02, 0.01, 10, 0x664a37, i * 0.9, 0.005, 0, { cast: false, outline: 0 });
+      const rug = b.cyl(2.3, 0.03, 0xB8876A, 0, 0.02, 0.2, { outline: 0 }); rug.scale.z = 0.62;
+      const rug2 = b.cyl(1.9, 0.035, 0xC99A7C, 0, 0.025, 0.2, { outline: 0 }); rug2.scale.z = 0.6;
+      b.box(14, 4.0, 0.2, 0xC8B49C, 0, 2.0, -2.7, { cast: false, outline: 0 });
+      b.box(0.2, 4.0, 10, 0xBFA98F, -4.6, 2.0, 0, { cast: false, outline: 0 });
+      b.box(14, 0.14, 0.22, 0x9C7E64, 0, 0.07, -2.58, { outline: 0 });
+      // couch behind them
+      b.box(3.6, 0.42, 1.0, 0x6F7F99, -0.2, 0.32, -1.85);
+      b.box(3.6, 0.8, 0.3, 0x65748C, -0.2, 0.85, -2.25);
+      for (const d of [-1, 1]) b.box(0.32, 0.7, 1.0, 0x65748C, -0.2 + d * 1.95, 0.45, -1.85);
+      for (const d of [-0.85, 0.85]) b.box(1.6, 0.18, 0.9, 0x7C8CA6, -0.2 + d, 0.6, -1.8);
+      b.box(0.5, 0.42, 0.18, 0xE6B8A2, -1.4, 0.85, -2.0);
+      const throwB = b.box(1.1, 0.12, 0.85, 0xE8C9A0, 1.0, 0.75, -1.75); throwB.rotation.z = 0.08;
+      // window with rain + lightning
+      b.box(1.9, 1.7, 0.1, 0x5A4636, 2.4, 2.2, -2.62);
+      const glass = b.box(1.7, 1.5, 0.04, 0x1A2238, 2.4, 2.2, -2.56, { outline: 0, material: basic(0x1A2238) });
+      b.box(0.06, 1.5, 0.06, 0x5A4636, 2.4, 2.2, -2.53, { outline: 0 }); b.box(1.7, 0.06, 0.06, 0x5A4636, 2.4, 2.2, -2.53, { outline: 0 });
+      for (const d of [-1.1, 1.1]) b.box(0.4, 2.1, 0.08, 0x8E5B5B, 2.4 + d, 2.15, -2.5);
+      const drops = [];
+      for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.012, 0.16 + hash(i) * 0.12), basic(0x9FB6D9, { transparent: true, opacity: 0.7 })); m.position.set(2.4 - 0.8 + hash(i + 7) * 1.6, 2.2, -2.535); b.g.add(m); drops.push({ m, ph: hash(i + 31), sp: 1.6 + hash(i + 3) * 1.4 }); }
+      // floor lamp (glows when the power is on)
+      b.cyl(0.18, 0.05, 0x3A3340, 3.4, 0.03, -1.4);
+      b.cyl(0.03, 1.9, 0x3A3340, 3.4, 0.98, -1.4, { outline: 0.012 });
+      const shadeMat = toon(0xF2D7A6, { side: THREE.DoubleSide, emissive: new THREE.Color(0xFFD28A), emissiveIntensity: 0.6 });
+      const shade = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.4, 24, 1, true), shadeMat); shade.position.set(3.4, 2.0, -1.4); b.g.add(shade);
+      // shelf with books + plant
+      b.box(1.4, 0.06, 0.32, 0x6B4E3A, -2.9, 1.7, -2.5); b.box(1.4, 0.06, 0.32, 0x6B4E3A, -2.9, 1.2, -2.5);
+      [0x8E5B5B, 0x6F7F99, 0xC9A27A, 0x7A8C6E, 0xB8876A].forEach((c, i) => b.box(0.16, 0.36, 0.24, c, -3.4 + i * 0.2, 1.38, -2.5, { outline: 0.01 }));
+      b.cyl(0.12, 0.2, 0xB8876A, -2.5, 1.83, -2.5, { outline: 0.012 }); b.blob(0.2, 0x6E8F5E, -2.5, 2.05, -2.5);
+      // playing cards scattered on the rug
+      for (let i = 0; i < 7; i++) { const c = b.box(0.16, 0.012, 0.23, 0xF6F1E7, -0.5 + hash(i + 2) * 1.0, 0.045, 0.5 + hash(i + 9) * 0.35, { outline: 0.006 }); c.rotation.y = hash(i + 4) * 2; }
+      // two pillar candles in the foreground
+      const candles = [];
+      for (const [cx, cz, h] of [[-1.05, 1.05, 0.34], [1.15, 0.95, 0.26]]) {
+        b.cyl(0.085, h, 0xF4ECDD, cx, h / 2, cz, { outline: 0.01 });
+        const flame = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.1, 12), basic(0xFFC266, { toneMapped: false })); flame.position.set(cx, h + 0.06, cz); b.g.add(flame);
+        const halo = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), new THREE.MeshBasicMaterial({ map: radialTex([[0, 'rgba(255,214,140,.85)'], [0.4, 'rgba(255,170,90,.25)'], [1, 'rgba(255,150,80,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+        halo.position.set(cx, h + 0.07, cz + 0.02); b.g.add(halo);
+        const light = new THREE.PointLight(0xffa860, 0, 4, 2); light.position.set(cx, h + 0.25, cz + 0.2); b.g.add(light);
+        candles.push({ flame, halo, light, seed: cx });
+      }
+      const blanketKeys = props.blanket || [];
+      return {
+        shots: { wide: { pos: [0, 1.35, 5.4], at: [0, 0.8, -0.6] } },
+        update(t, L) {
+          for (const d of drops) { const u = ((d.ph + t * d.sp * 0.6) % 1); d.m.position.y = 2.2 + 0.7 - u * 1.4; }
+          const n = L ? L.candles : 0;
+          candles.forEach((c, i) => {
+            const on = i < n, fl = 1 + 0.12 * Math.sin(t * 11 + c.seed * 7) + 0.08 * Math.sin(t * 23 + c.seed);
+            c.flame.visible = c.halo.visible = on; c.flame.scale.set(1, fl, 1);
+            c.light.intensity = on ? 0.75 * fl : 0;
+          });
+          const flash = L ? L.flash : 0;
+          glass.material.color.setHex(flash > 0 ? 0xE8F0FF : 0x1A2238);
+          shadeMat.emissiveIntensity = L && L.power ? 0.9 : 0;
+          const bk = lastKey(blanketKeys, t); throwB.visible = !bk || bk.on;
+        },
+      };
+    },
   };
 
   // ---------- the stage ----------
@@ -429,18 +494,19 @@
       this.renderer.setPixelRatio(1);
       this.renderer.setSize(W, H, false);
       this.renderer.shadowMap.enabled = true;
+      this.renderer.toneMapping = THREE.LinearToneMapping; this.renderer.toneMappingExposure = 1; // exposure dims the whole room when the power goes out
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       this.scene = new THREE.Scene();
       this.camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 120);
       const M = MOODS[track.mood] || MOODS.day;
       this.mood = M;
-      this.scene.background = new THREE.Color(['classroom', 'train', 'konbini', 'bedroom'].includes(track.set) ? M.bg : M.sky);
+      this.scene.background = new THREE.Color(['classroom', 'train', 'konbini', 'bedroom', 'livingroom'].includes(track.set) ? M.bg : M.sky);
       const world = new THREE.Group(); this.scene.add(world);
-      world.add(new THREE.HemisphereLight(M.hemi[0], M.hemi[1], M.hemi[2]));
+      this.hemi = new THREE.HemisphereLight(M.hemi[0], M.hemi[1], M.hemi[2]); world.add(this.hemi);
       const sun = new THREE.DirectionalLight(M.sun[0], M.sun[1]);
       sun.position.set(5, 8, 6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
       Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 30 });
-      sun.shadow.bias = -0.0008; world.add(sun);
+      sun.shadow.bias = -0.0008; world.add(sun); this.sun = sun;
       if (track.mood === 'night') { const lamp = new THREE.PointLight(0xffd59a, 1.0, 10); lamp.position.set(0, 3.4, 1.2); world.add(lamp); }
       this.set = SETS[track.set](new Builder(world), M, track.props || {});
       this.actors = {};
@@ -459,7 +525,7 @@
           const tc = document.createElement('canvas'); tc.width = 512; tc.height = 128;
           const tt = new THREE.CanvasTexture(tc);
           const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tt, transparent: true, depthWrite: false }));
-          sp.scale.set(0.84, 0.21, 1); sp.position.y = (HEAD_Y[(a.kit || {}).body] || HEAD_Y.tall) + 0.54;
+          sp.scale.set(0.84, 0.21, 1); sp.position.y = headOf(a.kit) + 0.54;
           g.add(sp); timer = { sp, tc, ctx: tc.getContext('2d'), tt, text: null };
         }
         // blush glow (story 003): two glowing cheeks + a halo on the card, and a warm light that spills on the set
@@ -495,7 +561,7 @@
       const k = lastKey(keys, t); if (!k || !k.show) return;
       const A = this.actors[k.a], B = this.actors[k.b]; if (!A || !B || this.within(A.hide, t) || this.within(B.hide, t)) return;
       const pa = this.actorPos(A, t), pb = this.actorPos(B, t);
-      const hy = (a) => (HEAD_Y[(a.kit || {}).body] || HEAD_Y.tall) * 0.62;
+      const hy = (a) => headOf(a.kit) * 0.62;
       const p0 = new THREE.Vector3(pa.x + 0.18, hy(A), pa.z + 0.05), p2 = new THREE.Vector3(pb.x - 0.18, hy(B), pb.z + 0.05);
       const mid = p0.clone().lerp(p2, 0.5); mid.y -= 0.28 + Math.sin(t * 1.7) * 0.03; mid.z += 0.25;
       const pts = new THREE.CatmullRomCurve3([p0, mid, p2]).getPoints(60);
@@ -545,7 +611,7 @@
       if (typeof set === 'function') return set(t);
       if (set) return set;
       const vis = Object.entries(this.actors).filter(([, a]) => !this.within(a.hide, t)).map(([k, a]) => ({ k, a, p: this.actorPos(a, t) }));
-      const headY = (a) => HEAD_Y[(a.kit || {}).body] || HEAD_Y.tall;
+      const headY = (a) => headOf(a.kit);
       const pick = (keys) => vis.filter((v) => keys.includes(v.k));
       let group = vis;
       if (name.startsWith('two:')) group = pick(name.slice(4).split(','));
@@ -576,8 +642,19 @@
       pos.lerp(at, 0.05 * clamp(held / 5));                       // slow push-in while a shot holds
       pos.x += Math.sin(t * 0.45) * 0.04; pos.y += Math.sin(t * 0.31 + 1) * 0.02;
       this.camera.position.copy(pos); this.camera.lookAt(at);
+      // power / candles / lightning (props.power [{t,on}], props.candles [{t,n}], props.flash [{t}])
+      const P = tr.props || {}, M = this.mood;
+      const pk = lastKey(P.power, t), power = pk ? pk.on : true;
+      const ck = lastKey(P.candles, t), candles = ck ? ck.n : 0;
+      const fk2 = lastKey(P.flash, t), flash = fk2 && t - fk2.t < 0.16 ? 1 : 0;
+      const L = { power, candles, flash };
+      const lvl = power ? 1 : 0.05 + candles * 0.1;
+      this.hemi.intensity = M.hemi[2] * lvl + flash * 0.9; this.sun.intensity = M.sun[1] * (power ? 1 : 0.02) + flash * 0.5;
+      const warm = power ? null : candles ? [1.0, 0.88, 0.74] : [0.85, 0.88, 1.0];
+      this.lighting = { warm, flash };
+      this.renderer.toneMappingExposure = (power ? 1 : 0.16 + candles * 0.3) + flash * 0.8;
       // set props
-      this.set.update && this.set.update(t);
+      this.set.update && this.set.update(t, L);
       this.drawString(t);
       if (this.motes) {
         const { pts, base, N } = this.motes, arr = pts.geometry.attributes.position.array;
@@ -627,6 +704,10 @@
           if (m.kind === 'lunge' && u < 0.6) x += (m.dx || 0.3) * Math.sin((u / 0.6) * Math.PI);
           if (m.kind === 'nod' && u < 0.6) y -= 0.04 * Math.abs(Math.sin((u / 0.6) * Math.PI * 2));
         }
+        if (this.lighting && (P.power || P.flash)) {
+          const Lg = this.lighting, tc = new THREE.Color(M.tint), w = Lg.warm || [1, 1, 1];
+          a.card.material.color.setRGB(tc.r * w[0], tc.g * w[1], tc.b * w[2]);
+        }
         a.g.position.set(x, y, z);
         a.card.scale.set(sx * scale, sy * scale, 1);
         a.card.position.y = (CARD_H / 2) * sy * scale;
@@ -655,7 +736,7 @@
               c.fillStyle = zero ? '#2A2433' : '#FFFFFF'; c.font = '900 52px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
               c.fillText(text, 256, 66); T.tt.needsUpdate = true; T.text = text;
             }
-            T.sp.position.y = (HEAD_Y[(a.kit || {}).body] || HEAD_Y.tall) + 0.54 + Math.sin(t * 2.1 + a.seed) * 0.02;
+            T.sp.position.y = headOf(a.kit) + 0.54 + Math.sin(t * 2.1 + a.seed) * 0.02;
           }
         }
       }

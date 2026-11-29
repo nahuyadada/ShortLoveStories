@@ -5,7 +5,7 @@
 import { pathToFileURL } from 'node:url';
 import { resolve, join, dirname } from 'node:path';
 import { mkdirSync, writeFileSync, readFileSync, copyFileSync, existsSync } from 'node:fs';
-import { sketchbook, notebook, contract, chart, book, phone } from '../engine/overlays.js';
+import { sketchbook, notebook, contract, chart, book, phone, matchLight, handsTouch, candleOut } from '../engine/overlays.js';
 import { execFileSync } from 'node:child_process';
 
 const [specPath, part = 'part1'] = process.argv.slice(2);
@@ -135,9 +135,16 @@ function buildScene(s) {
   }
   // props
   if (s.props && s.props.bus) track.props.bus = s.props.bus.map((k) => ({ ...k }));
+  for (const k of ['power', 'candles', 'blanket']) if (s.props && s.props[k] !== undefined) track.props[k] = [{ t: 0, ...(k === 'candles' ? { n: s.props[k] } : { on: !!s.props[k] }) }];
   for (const b of s.beats) {
     if (b.busLeaves) (track.props.bus = track.props.bus || []).push({ t: r3(b.start + 0.7), x: -14, dur: 3.2 });
     if (b.board) (track.props.board = track.props.board || []).push({ t: r3(b.start), v: b.board });
+    // room lighting: power: false | { on, delay }, candles: n | { n, delay }, flash: delay (lightning), blanket: { on, delay }
+    const at = (v) => r3(b.start + ((v && typeof v === 'object' && v.delay) || 0));
+    if (b.power !== undefined) (track.props.power = track.props.power || []).push({ t: at(b.power), on: typeof b.power === 'object' ? !!b.power.on : !!b.power });
+    if (b.candles !== undefined) (track.props.candles = track.props.candles || []).push({ t: at(b.candles), n: typeof b.candles === 'object' ? b.candles.n : b.candles });
+    if (b.flash !== undefined) (track.props.flash = track.props.flash || []).push({ t: r3(b.start + (b.flash || 0)) });
+    if (b.blanket !== undefined) (track.props.blanket = track.props.blanket || []).push({ t: at(b.blanket), on: typeof b.blanket === 'object' ? !!b.blanket.on : !!b.blanket });
     if (b.string !== undefined) (track.props.string = track.props.string || []).push(b.string ? { t: r3(b.start), show: true, a: b.string.a, b: b.string.b, fray: b.string.fray || 0 } : { t: r3(b.start), show: false });
   }
   // counter
@@ -164,7 +171,7 @@ function buildScene(s) {
       const d = k === cs.length - 1 ? b.line.start + b.line.dur + 0.25 - t : (b.line.dur * c.length) / total;
       const id = `${sid}-cap${ci++}`;
       const who = b.line.speaker;
-      const pill = who === 'narrator' ? '' : `<span class="pill" style="background:${SPEAKER_COLORS[who] || PLUM}">${esc(ep.speakers[who] || who)}</span>`;
+      const pill = who === 'narrator' || ep.captions === 'minimal' ? '' : `<span class="pill" style="background:${SPEAKER_COLORS[who] || PLUM}">${esc(ep.speakers[who] || who)}</span>`;
       html += `<div id="${id}" class="clip cap${who === 'narrator' ? ' narr' : ''}" data-start="${r3(t)}" data-duration="${r3(d)}" data-track-index="3"><div class="cap-in" id="${id}-in">${pill}<span class="txt">${esc(c)}</span></div></div>\n`;
       tweens += `tl.fromTo('#${id}-in', { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: 'back.out(2)' }, ${r3(t)});\n`;
       t += d;
@@ -178,6 +185,12 @@ function buildScene(s) {
   }
   spans.forEach((o, k) => {
     const id = `${sid}-ov${k}`;
+    const FULL_ART = { matchLight, handsTouch, candleOut };
+    if (FULL_ART[o.kind]) {
+      html += `<div id="${id}" class="clip ov full" data-start="${r3(o.start)}" data-duration="${r3(o.end - o.start)}" data-track-index="2"><div class="ov-in" id="${id}-in">${FULL_ART[o.kind]()}</div></div>\n`;
+      tweens += `tl.fromTo('#${id}-in', { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'none' }, ${r3(o.start)});\n`;
+      return;
+    }
     const ART = { chart: () => chart(), book: () => book(), notebook: () => notebook(), sketchbook: () => sketchbook(), contract: () => contract({ ...(ep.contract || {}), glow: false }), contractGlow: () => contract({ ...(ep.contract || {}), glow: true }), phone: () => phone(ep.phone || {}) };
     if (!ART[o.kind]) throw new Error(`scene ${sid}: unknown overlay "${o.kind}" (have ${Object.keys(ART).join(', ')})`);
     const art = ART[o.kind]();
@@ -187,6 +200,7 @@ function buildScene(s) {
   });
   // labels, title stamps, end card
   s.beats.forEach((b, k) => {
+    if (b.black) html += `<div id="${sid}-blk${b.i}" class="clip blk" data-start="${r3(b.start)}" data-duration="${r3(end - b.start)}" data-track-index="2"></div>\n`;
     if (b.label) {
       const id = `${sid}-lab${k}`;
       html += `<div id="${id}" class="clip lab" data-start="${r3(b.start)}" data-duration="${r3(Math.min(2.4, end - b.start))}" data-track-index="2"><div class="lab-in" id="${id}-in">${esc(b.label)}</div></div>\n`;
@@ -238,8 +252,13 @@ function buildScene(s) {
   #${sid}-panel .stamp-in { font: 900 58px/1.05 Nunito, sans-serif; color: ${PINK}; border: 8px solid ${PINK}; border-radius: 16px; padding: 14px 26px; background: rgba(255,246,232,.9); text-align: center; max-width: 700px; transform-origin: center; }
   #${sid}-panel .ov { position: absolute; inset: 0; background: rgba(42,36,51,.42); display: flex; align-items: flex-start; justify-content: center; padding-top: 22px; z-index: 5; }
   #${sid}-panel .ov-in { width: 640px; }
+  #${sid}-panel .ov.full { background: none; padding: 0; z-index: 4; }
+  #${sid}-panel .ov.full .ov-in { width: 1080px; }
+  #${sid}-panel .ov.full .ov-in svg { filter: none; }
+  #${sid}-panel .blk { position: absolute; inset: 0; background: #000; z-index: 9; }
+  ${ep.captions === 'minimal' ? `#${sid}-panel .cap .txt { font: 800 36px/1.15 Nunito, sans-serif !important; color: #fff !important; -webkit-text-stroke: 0 !important; font-style: normal !important; text-shadow: 0 2px 10px rgba(0,0,0,.85), 0 0 3px rgba(0,0,0,.9); }` : ''}
   #${sid}-panel .ov-in svg { width: 100%; height: auto; display: block; filter: drop-shadow(8px 10px 0 rgba(42,36,51,.5)); }
-  #${sid}-panel .endcard { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,36,51,0) 15%, rgba(42,36,51,.86) 70%); display: flex; align-items: flex-end; justify-content: center; }
+  #${sid}-panel .endcard { position: absolute; inset: 0; z-index: 10; background: linear-gradient(180deg, rgba(42,36,51,0) 15%, rgba(42,36,51,.86) 70%); display: flex; align-items: flex-end; justify-content: center; }
   #${sid}-panel .end-in { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-bottom: 70px; width: 760px; text-align: center; }
   #${sid}-panel .end-line { font: 900 56px/1.08 Nunito, sans-serif; color: #fff; -webkit-text-stroke: 10px ${PLUM}; paint-order: stroke fill; text-wrap: balance; }
   #${sid}-panel .end-handle { font: 900 34px/1 Nunito, sans-serif; color: #fff; -webkit-text-stroke: 7px ${PLUM}; paint-order: stroke fill; }
@@ -281,6 +300,7 @@ ${tweens}
 }
 
 // ---------- frame (paper + title) ----------
+const HOOK = ep.hooks && ep.hooks[part], HOOK_SECS = 4;
 const frame = `<template>
 <style>
   #root { position: absolute; inset: 0; }
@@ -289,6 +309,7 @@ const frame = `<template>
   #frame-part { position: absolute; top: 282px; left: 0; width: 1080px; display: flex; justify-content: center; }
   #frame-pill { font: 900 34px/1 Nunito, sans-serif; color: #fff; background: ${PINK}; border: 5px solid ${PLUM}; border-radius: 99px; padding: 10px 30px 12px; box-shadow: 4px 5px 0 ${PLUM}; letter-spacing: .06em; }
   #frame-title { position: absolute; top: 352px; left: 132px; width: 750px; text-align: center; font: 900 42px/1.1 Nunito, sans-serif; color: #fff; -webkit-text-stroke: 10px ${PLUM}; paint-order: stroke fill; text-transform: uppercase; text-wrap: balance; }
+  #frame-hook { position: absolute; top: 352px; left: 132px; width: 750px; text-align: center; font: 900 40px/1.12 Nunito, sans-serif; color: #fff; -webkit-text-stroke: 10px ${PLUM}; paint-order: stroke fill; text-wrap: balance; }
   #frame-bar1, #frame-bar2 { position: absolute; left: 0; width: 1080px; height: 7px; background: ${PLUM}; }
   #frame-bar1 { top: ${PANEL_TOP - 7}px; } #frame-bar2 { top: ${PANEL_TOP + PANEL_H}px; }
   #frame-handle { position: absolute; top: ${PANEL_TOP + PANEL_H + 44}px; left: 0; width: 1080px; display: flex; justify-content: center; }
@@ -298,12 +319,12 @@ const frame = `<template>
 <div id="root" data-composition-id="frame" data-width="1080" data-height="1920">
   <div id="frame-bg"></div><div id="frame-margin"></div>
   <div id="frame-part"><div id="frame-pill">PART ${partNo}</div></div>
-  <div id="frame-title">${esc(ep.screenTitle || ep.title)}</div>
+  <div id="frame-title">${esc(ep.screenTitle || ep.title)}</div>${HOOK ? `\n  <div id="frame-hook">${esc(HOOK)}</div>` : ''}
   <div id="frame-bar1"></div><div id="frame-bar2"></div><div id="frame-shadow"></div>
 </div>
 <script>
   const tl = gsap.timeline({ paused: true });
-  tl.fromTo('#frame-pill', { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0.4);
+${HOOK ? `  tl.set('#frame-title', { opacity: 0 }, 0); tl.to('#frame-hook', { opacity: 0, duration: 0.4 }, ${HOOK_SECS}); tl.to('#frame-title', { opacity: 1, duration: 0.4 }, ${HOOK_SECS + 0.2});\n` : ''}  tl.fromTo('#frame-pill', { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0.4);
   window.__timelines['frame'] = tl;
 </script>
 </template>
@@ -330,6 +351,24 @@ for (const s of scenes) for (const b of s.beats) if (b.line) {
   copyFileSync(join(epDir, 'build/vo', b.line.file), join(out, 'assets/vo', b.line.file));
   audio += `    <audio id="vo-${b.line.id}" class="clip" src="assets/vo/${b.line.file}" data-start="${r3(s.at + b.line.start)}" data-duration="${r3(b.line.dur)}" data-track-index="2" data-volume="1"></audio>\n`;
 }
+// sound effects (beat sfx: 'click' | { name, delay, volume } | [...]) and an ambience bed (ep.ambience)
+const probe = (f) => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
+let sfx = '', sfxN = 0;
+const blackAbs = (() => { for (const s of scenes) for (const b of s.beats) if (b.black) return r3(s.at + b.start); return null; })();
+mkdirSync(join(out, 'assets/sfx'), { recursive: true });
+for (const s of scenes) for (const b of s.beats) for (const e of [].concat(b.sfx || [])) {
+  const c = typeof e === 'string' ? { name: e } : e, src = join(ROOT, 'sfx', c.name + '.m4a');
+  if (!existsSync(src)) throw new Error(`unknown sfx "${c.name}" (see sfx/ and tools/make_sfx.py)`);
+  copyFileSync(src, join(out, 'assets/sfx', c.name + '.m4a'));
+  const t0 = r3(s.at + b.start + (c.delay || 0)), d = r3(Math.min(probe(src), TOTAL - t0));
+  if (d > 0.05) sfx += `    <audio id="sfx-${sfxN}" class="clip" src="assets/sfx/${c.name}.m4a" data-start="${t0}" data-duration="${d}" data-track-index="${20 + sfxN}" data-volume="${c.volume || 0.8}"></audio>\n`;
+  sfxN++;
+}
+if (ep.ambience) {
+  const src = join(ROOT, 'sfx', ep.ambience.file + '.m4a'); copyFileSync(src, join(out, 'assets/sfx', ep.ambience.file + '.m4a'));
+  const fo = blackAbs !== null ? r3(Math.max(0.4, TOTAL - blackAbs)) : 1.5;
+  sfx += `    <audio id="amb" class="clip" src="assets/sfx/${ep.ambience.file}.m4a" data-start="0" data-duration="${r3(Math.min(TOTAL, probe(src)))}" data-track-index="9" data-volume="${ep.ambience.volume || 0.5}" data-fade-in="0.3" data-fade-out="${fo}"></audio>\n`;
+}
 // background music: loudness-matched copies, placed over scene ranges
 let music = '';
 const credits = [];
@@ -337,8 +376,9 @@ mkdirSync(join(out, 'assets/music'), { recursive: true });
 const creditsDb = JSON.parse(readFileSync(join(ROOT, 'music/kevin-macleod/CREDITS.json'), 'utf8'));
 (((ep.music || {})[part]) || []).forEach((m, k) => {
   const a = scenes.find((s) => s.id === m.from), b = scenes.find((s) => s.id === m.to);
-  const start = Math.max(0, r3(a.at - (m.lead || 0)));
-  const endT = k === ((ep.music[part]).length - 1) ? TOTAL : r3(b.at + b.duration + 0.6);
+  const start = Math.max(0, r3(a.at - (m.lead || 0) + (m.delay || 0)));
+  let endT = m.until !== undefined ? r3(b.at + m.until) : k === ((ep.music[part]).length - 1) ? TOTAL : r3(b.at + b.duration + 0.6);
+  if (m.cutAtBlack && blackAbs !== null) endT = Math.min(endT, blackAbs); // hard cut to black: music stops dead
   const dst = join(out, 'assets/music', m.file.replace(/\.mp3$/, '.m4a'));
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', join(ROOT, 'music/kevin-macleod', m.file), '-vn', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', dst]);
   music += `    <audio id="bgm-${k}" class="clip" src="assets/music/${m.file.replace(/\.mp3$/, '.m4a')}" data-start="${start}" data-duration="${r3(Math.min(endT, TOTAL) - start)}" data-media-start="${m.mediaStart || 0}" data-track-index="${k % 2 ? 6 : 4}" data-volume="${m.volume}" data-fade-in="${m.fadeIn}" data-fade-out="${m.fadeOut}"></audio>\n`;
@@ -361,7 +401,7 @@ const index = `<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="${TOTAL}" data-width="1080" data-height="1920">
     <div id="frame" data-composition-id="frame" data-composition-src="compositions/frame.html" data-start="0" data-duration="${TOTAL}" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
     <div id="mark" data-composition-id="mark" data-composition-src="compositions/mark.html" data-start="0" data-duration="${TOTAL}" data-track-index="5" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 3"></div>
-${hosts}${audio}${music}    </div>
+${hosts}${audio}${music}${sfx}    </div>
     <script>
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = gsap.timeline({ paused: true });

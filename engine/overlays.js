@@ -150,3 +150,31 @@ export function phone(opts = {}) {
   ${body}
 </g></svg>`;
 }
+
+// ---- full-frame close-ups (story 004 The Rainstorm). viewBox matches the scene panel (1080 x 608).
+const FULL = (body, bg = '#1B1512') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 608"><defs><radialGradient id="cg" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#FFB25C" stop-opacity=".55"/><stop offset="1" stop-color="#FFB25C" stop-opacity="0"/></radialGradient></defs><rect width="1080" height="608" fill="${bg}"/>${body}</svg>`;
+const candle = (x, y, h, lit = true) => `<rect x="${x - 48}" y="${y - h}" width="96" height="${h}" rx="10" fill="#F4ECDD" stroke="${PLUM}" stroke-width="5"/><path d="M${x - 48} ${y - h + 14}q48 18 96 0" stroke="#E2D6C2" stroke-width="5" fill="none"/><path d="M${x} ${y - h}v-22" stroke="${PLUM}" stroke-width="4"/>` +
+  (lit ? `<circle cx="${x}" cy="${y - h - 60}" r="150" fill="url(#cg)"/><path d="M${x} ${y - h - 102}Q${x + 22} ${y - h - 50} ${x} ${y - h - 22}Q${x - 22} ${y - h - 50} ${x} ${y - h - 102}Z" fill="#FFC266" stroke="#FF9A3C" stroke-width="3"/><path d="M${x} ${y - h - 70}Q${x + 8} ${y - h - 42} ${x} ${y - h - 30}Q${x - 8} ${y - h - 42} ${x} ${y - h - 70}Z" fill="#FFF4C2"/>`
+       : `<path d="M${x} ${y - h - 24}q-18 -30 4 -60t-6 -70" stroke="#8C8496" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>`);
+
+// ECU: a match lighting the candles
+export function matchLight() {
+  return FULL(`<rect y="470" width="1080" height="138" fill="#3A2A20"/>${candle(380, 540, 230)}${candle(700, 540, 180, false)}
+  <g transform="translate(600 250) rotate(-28)"><rect x="0" y="-9" width="230" height="18" rx="4" fill="#E9C38A" stroke="${PLUM}" stroke-width="4"/><ellipse cx="-4" cy="0" rx="18" ry="14" fill="#B8453A" stroke="${PLUM}" stroke-width="4"/></g>
+  <circle cx="592" cy="244" r="120" fill="url(#cg)"/><path d="M590 160Q630 230 594 262Q556 232 590 160Z" fill="#FFC266" stroke="#FF9A3C" stroke-width="3"/><path d="M590 200Q604 236 592 252Q580 236 590 200Z" fill="#FFF4C2"/>`);
+}
+// ECU: his hand lands on hers on top of the deck
+export function handsTouch() {
+  const card = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-80" y="-112" width="160" height="224" rx="14" fill="#FBF7EE" stroke="${PLUM}" stroke-width="5"/><path d="M-50 -76l14 18 -14 18 -14 -18z" fill="#E0566F"/></g>`;
+  return FULL(`<rect width="1080" height="608" fill="#5A3E2E"/><ellipse cx="540" cy="330" rx="520" ry="300" fill="url(#cg)"/>
+  ${card(440, 360, -14)}${card(560, 330, 4)}${card(660, 380, 22)}
+  <path d="M120 360Q300 330 470 350Q520 356 540 380Q520 410 460 412Q300 420 120 440Z" fill="#F3D2BE" stroke="${PLUM}" stroke-width="6"/>
+  <path d="M120 350Q60 350 0 360V460Q70 450 120 448Z" fill="#C9A27A" stroke="${PLUM}" stroke-width="6"/>
+  <path d="M960 300Q780 290 620 320Q560 332 548 362Q560 392 620 396Q790 404 960 390Z" fill="#EFC6AE" stroke="${PLUM}" stroke-width="6"/>
+  <path d="M960 292Q1020 292 1080 300V400Q1020 396 960 396Z" fill="#7A4A4A" stroke="${PLUM}" stroke-width="6"/><path d="M990 300V396M1040 304V398M960 330H1080M960 366H1080" stroke="${PLUM}" stroke-width="3" opacity=".45"/>
+  <path d="M600 340q20 -6 40 0M610 372q22 -6 44 0" stroke="${PLUM}" stroke-width="4" fill="none" opacity=".5" stroke-linecap="round"/>`);
+}
+// ECU: two candles, a draft blows one out
+export function candleOut() {
+  return FULL(`<rect y="470" width="1080" height="138" fill="#3A2A20"/>${candle(400, 540, 230, false)}${candle(680, 540, 190)}`, '#120E0C');
+}
