@@ -72,6 +72,9 @@ profile for the next part.
   hands (`item`), acting moves (`act`: hop, shake, nod, lunge), walks (`move`), outfit swaps (`hide`/`show`
   with a cast variant that has `as: '<speaker>'`), fx (glow, notes) and overlays (phone, book). If an action
   or object can't be shown, rewrite the line.
+- **Every action needs a sound and a clear visible action (owner's rule, from rejected 005 Redo):** a sneeze,
+  spill, slam or bump must have its own sound effect AND a big readable movement on screen, or it doesn't
+  happen. Fast montages of many attempts confuse viewers; show fewer moments, each one clearly.
 - **Vary the places:** don't reuse the same sets story after story. Sets: classroom, riverside, busstop,
   train, konbini, rooftop, bedroom (build new ones when a story needs them).
 - **Part 1 is always intriguing (owner's rule):** hook in the first line, cold open at the strangest
