@@ -164,6 +164,14 @@ the moment your soulmate *truly sees you*. Hiding the real you makes it go **up*
 
 **N:** But with Sora, her timer didn't move. Not up. Not down. Just… stuck.
 
+*[Sora, alone for a second, stares across the room at the girl from the library club · his timer ticks down fast]*
+
+**N:** And Sora's timer only moved when the quiet girl from the library club walked in.
+
+**SORA** *[nervous, not perfect at all]*: Is my tie straight? Be honest.
+
+**N:** Sora was not perfect either. He was just better at hiding it.
+
 **JUN** *[holding an old library book]*: Bro. I read a book. Don't make it weird.
 
 **JUN:** "A timer doesn't count to when you meet your soulmate. It counts to when your soulmate truly sees you."
