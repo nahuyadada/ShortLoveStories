@@ -16,6 +16,7 @@ and lavender motes drift around her. Only the person a wish was made *for* can u
 | **Hiro** (you, the narrator's "you") | am_adam | messy black hair, navy blazer, red tie |
 | **Yuna** | af_bella | long dark-brown hair, yellow star clip, navy blazer |
 | **Daichi** (blunt best friend) | am_puck | buzz cut, glasses, blazer open |
+| **Mei** (Yuna's friend, book club) | af_nicole | short bob, red clip |
 
 **Narrator** speaks to the viewer as Hiro, in Hiro's voice.
 **Running gags:**
@@ -116,6 +117,18 @@ and lavender motes drift around her. Only the person a wish was made *for* can u
 
 **N:** She notices everything. She notices when you blink.
 
+*[Hallway · rain · Yuna holds an umbrella over Hiro; her own shoulder is soaked]*
+
+**N:** It rained. She held the umbrella over you the whole way. Her shoulder got soaked. She didn't notice. She was looking at you.
+
+*[Classroom · Yuna's friend Mei stops by]*
+
+**MEI** *[worried]*: Yuna, you missed book club again. You never miss book club.
+
+**YUNA** *[enchanted, not looking away from Hiro]*: Hiro doesn't go to book club.
+
+**N:** Book club was her favourite thing. You took it from her. With one coin.
+
 *[Classroom · quiet · Yuna reading, staring at Hiro over the book]*
 
 **N:** Before the wish, Yuna hummed when she read. Always the same little song.
@@ -160,7 +173,13 @@ and lavender motes drift around her. Only the person a wish was made *for* can u
 
 **YUNA** *[sparkly]*: You tasted it!
 
-**DAICHI:** Two plans. Two disasters. Very on brand.
+*[TAG: "PLAN 3: BE GROSS"]*
+
+**N:** You ate your melon bread with your mouth open.
+
+**N:** She ate hers with her mouth open too. To match.
+
+**DAICHI:** Three plans. Three disasters. Very on brand.
 
 *[Riverside · sunset · they sit apart · the motes around Yuna flicker out for a second]*
 
@@ -179,6 +198,12 @@ and lavender motes drift around her. Only the person a wish was made *for* can u
 *[Classroom · flicker · Yuna real, looking at Hiro, curious, then annoyed]*
 
 **N:** The real Yuna was annoyed with you. You liked her even more.
+
+**HIRO:** Your book. The one with the blue cover. Is it good?
+
+**YUNA** *[real, small smile]*: It's… really good, actually.
+
+**N:** It was the first real smile. It lasted one second. It was the best second of the week.
 
 *[Bus stop · night · flicker · Yuna real, very quiet]*
 
