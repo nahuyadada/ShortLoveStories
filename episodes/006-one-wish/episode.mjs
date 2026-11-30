@@ -48,8 +48,8 @@ export default {
       id: 'door', set: 'hallway', mood: 'lamp',
       actors: { kai: { x: 1.7, z: -2.7 }, lily: { x: 0.35, z: 0.2 } },
       beats: [
-        { say: N, text: 'Your crush is standing outside your door. It is six in the morning.', shot: 'door4C', door: { id: '4C', dur: 0.5 }, move: { kai: { x: 1.45, z: -0.2, dur: 1.1, delay: 0.3 } }, face: { kai: 'shocked', lily: 'stare' }, pose: { lily: 'hold' }, item: { lily: 'coffee' }, label: '6:02 AM', sfx: { name: 'steps', delay: 0.3, volume: 0.5 } },
-        { say: 'lily', text: 'Good morning, Kai.', shot: 'close:lily', cut: true, face: { lily: 'stare' } },
+        { say: N, text: 'Your crush is standing outside your door. It is six in the morning.', shot: 'door4C', door: { id: '4C', dur: 0.5 }, move: { kai: { x: 1.45, z: -0.2, dur: 1.1, delay: 0.3 } }, face: { kai: 'shocked', lily: 'fixed' }, pose: { lily: 'hold' }, item: { lily: 'coffee' }, label: '6:02 AM', sfx: { name: 'steps', delay: 0.3, volume: 0.5 } },
+        { say: 'lily', text: 'Good morning, Kai.', shot: 'close:lily', cut: true, face: { lily: 'fixed' } },
         { say: N, text: 'Oat milk. Two sugars. You have never told anyone your coffee order.', shot: 'ecu:lily', cut: true, pop: { text: 'OAT MILK · 2 SUGARS', x: 560, y: 70 } },
         { say: N, text: 'Lily has never said more than four words to you.', shot: 'close:kai', cut: true, face: { kai: 'nervous' } },
         { say: N, text: 'Yesterday, she did not know your name.', shot: 'close:kai', cut: true, punch: true, face: { kai: 'stunned' } },
@@ -81,7 +81,7 @@ export default {
       id: 'class1', set: 'classroom', mood: 'day',
       actors: { kai: { x: -0.4, z: 0.55 }, lily: { x: 0.6, z: 0.5 }, jun: { x: -1.5, z: 0.75 } },
       beats: [
-        { say: N, text: 'Now it is lunch. She is sitting next to you. Again.', shot: 'two:kai,lily', cut: true, face: { kai: 'nervous', lily: 'stare', jun: 'suspicious' }, label: '12:30 PM' },
+        { say: N, text: 'Now it is lunch. She is sitting next to you. Again.', shot: 'two:kai,lily', cut: true, face: { kai: 'nervous', lily: 'fixed', jun: 'suspicious' }, label: '12:30 PM' },
         { say: N, text: 'Your friend Jun asks why Lily is staring at you.', shot: 'close:jun', cut: true, face: { jun: 'suspicious' } },
         { say: N, text: 'You say you do not know.', shot: 'close:kai', cut: true, face: { kai: 'nervous' }, act: { kai: 'shake' } },
         { say: N, text: 'You do know.', shot: 'ecu:kai', cut: true, face: { kai: 'deadpan' } },
@@ -89,7 +89,7 @@ export default {
         { say: N, text: 'She wipes it off. With her sleeve. Very gently.', shot: 'close:kai', cut: true, face: { kai: 'smitten' } },
         { say: N, text: 'There was no rice.', shot: 'ecu:kai', cut: true, face: { kai: 'stunned' }, pose: { lily: 'down' } },
         { say: N, text: 'Jun has been counting. Zero blinks since second period.', shot: 'close:jun', cut: true, face: { jun: 'deadpan' }, pop: { text: 'STILL 0 BLINKS', x: 600, y: 70 } },
-        { say: N, text: 'It was sweet. For about one day.', shot: 'wide', cut: true, face: { kai: 'nervous', lily: 'stare' } },
+        { say: N, text: 'It was sweet. For about one day.', shot: 'wide', cut: true, face: { kai: 'nervous', lily: 'fixed' } },
       ],
     },
     // ── day two: she knows too much (part 1 cliffhanger)
@@ -97,7 +97,7 @@ export default {
       id: 'cafe', set: 'cafe', mood: 'sunset',
       actors: { kai: { x: -0.5, z: 0.5 }, lily: { x: 0.6, z: 0.5 } },
       beats: [
-        { say: N, text: 'Day two. She ordered for you before you sat down.', shot: 'two', cut: true, pose: { lily: 'hold' }, item: { lily: 'coffee' }, face: { lily: 'stare', kai: 'nervous' }, label: 'DAY 2' },
+        { say: N, text: 'Day two. She ordered for you before you sat down.', shot: 'two', cut: true, pose: { lily: 'hold' }, item: { lily: 'coffee' }, face: { lily: 'fixed', kai: 'nervous' }, label: 'DAY 2' },
         { say: N, text: 'Oat milk. Two sugars. Like always. She says like always.', shot: 'close:lily', cut: true, act: { lily: { kind: 'lunge', dx: -0.2 } } },
         { say: N, text: 'You tell a bad joke about penguins. She laughs for nine seconds.', shot: 'close:lily', cut: true, face: { lily: 'laugh' }, pose: { lily: 'down' }, item: { lily: null } },
         { say: N, text: 'Then she stops. All at once. And keeps smiling.', shot: 'close:lily', cut: true, dutch: 6, face: { lily: 'stare' } },

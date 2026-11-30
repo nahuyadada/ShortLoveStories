@@ -47,6 +47,7 @@
     poofed: { eyes: 'wide', brows: 'up', mouth: 'o', fx: ['poof'] },
     tender: { eyes: 'closed', brows: 'up', mouth: 'smile', blush: 2 },
     soft: { eyes: 'open', brows: 'up', mouth: 'smile', blush: 1 },
+    fixed: { eyes: 'fixed', brows: 'up', mouth: 'smile', blush: 1 },     // looks normal and sweet, but never blinks (the early hint)
     stare: { eyes: 'stare', brows: 'up', mouth: 'grinwide', blush: 2, fx: ['gloom'] },   // under a spell: crazy wide stare, tiny pupils, never blinks
     starecold: { eyes: 'stare', brows: 'neutral', mouth: 'flat', fx: ['gloom'] },
     laugh: { eyes: 'happy', brows: 'up', mouth: 'open', blush: 1 },
@@ -87,7 +88,7 @@
         `<path d="M${f(x - 7.8 * k)} ${f(y - 5.6 * k)}Q${x} ${f(y - 12.4 * k)} ${f(x + 7.8 * k)} ${f(y - 5.6 * k)}" stroke="${LINE}" stroke-width="${f(LW * 1.3)}" fill="none" stroke-linecap="round"/>` + lash(y - 5.6 * k) +
         `<path d="M${f(x - 5 * k)} ${f(y + 11 * k)}Q${x} ${f(y + 12.5 * k)} ${f(x + 5 * k)} ${f(y + 11 * k)}" stroke="#8C6BA8" stroke-opacity=".6" stroke-width="${f(1.4 * k)}" fill="none" stroke-linecap="round"/>`;
     }
-    if (state === 'open' || state === 'sparkly' || state === 'down' || !state) {
+    if (state === 'open' || state === 'fixed' || state === 'sparkly' || state === 'down' || !state) {
       const cy = state === 'down' ? y + 2 * k : y;
       return `<ellipse cx="${x}" cy="${f(cy)}" rx="${f(6.4 * k)}" ry="${f(8.2 * k)}" fill="${col}" stroke="${LINE}" stroke-width="${f(LW * 0.8)}"/>` +
         `<ellipse cx="${x}" cy="${f(cy + 1 * k)}" rx="${f(3.4 * k)}" ry="${f(4.8 * k)}" fill="${LINE}"/>` +
