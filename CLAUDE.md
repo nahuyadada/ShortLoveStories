@@ -92,6 +92,9 @@ profile for the next part.
   review -> post files -> upload to YouTube -> send the MP4s and the post kit to the owner.
 - **YouTube is uploaded automatically** by the nightly run (owner's instruction): Part 1 public
   right away, each later part scheduled +3 h after the previous, linking Part 1 (`tools/youtube_upload.py`).
+- **"Schedule" means here in Claude, never YouTube (owner's rule, Nov 30).** When the owner says "schedule" or "okay"
+  to a time, set a reminder in this session (send_later) that sends the MP4s and captions. Only upload to YouTube when
+  the owner explicitly says "upload to YT"; a yes to a suggested YouTube time is not enough.
 - **TikTok is posted by the owner by hand.** Never post to TikTok. The nightly run sends
   `out/post-kit.md` with TikTok descriptions and the YouTube titles, descriptions and links.
 - Schedule: the nightly run starts 3:43 AM Asia/Manila (scheduled task "Nightly love story",
