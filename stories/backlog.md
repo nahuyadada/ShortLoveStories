@@ -35,3 +35,4 @@ contract close-up (`contract` / `contractGlow` overlays).
 - [ ] Moving away + frozen clock · *What if your best friend had 7 days before moving… and you found a clock that could stop time, once?* · DAYS UNTIL SHE MOVES · Part 1 ends: you stop time, and she's still moving, because she has the other clock.
 - [ ] Time loop · *What if you relived the day she confessed… until you finally said yes?* · LOOP NUMBER · Part 1 ends: loop 47, she says "Wait. You remember too?"
 - [x] Love wish gone too far (owner's idea) · *What if your wish made her love you… too much?* · BLINKS: 0 · Part 1 ends: she recites page one of your diary. "I only see you, Kai." → `006-one-wish`
+- [x] Fake tutor (owner's pick, new long format) · *What if you had to secretly tutor your rich crush… but you fail math too?* · DAYS UNTIL FINALS · Part 1 ends: her mother asks your score. "Thirty one." → `007-fake-tutor`
