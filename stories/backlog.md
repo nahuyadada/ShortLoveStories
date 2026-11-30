@@ -34,3 +34,4 @@ contract close-up (`contract` / `contractGlow` overlays).
 - [ ] Speaker accident + echo curse · *What if your accidental confession on the school speakers kept echoing every day at noon… until she answered?* · DAYS OF ECHOES · Part 1 ends: the speakers crackle at noon, and it's her voice answering.
 - [ ] Moving away + frozen clock · *What if your best friend had 7 days before moving… and you found a clock that could stop time, once?* · DAYS UNTIL SHE MOVES · Part 1 ends: you stop time, and she's still moving, because she has the other clock.
 - [ ] Time loop · *What if you relived the day she confessed… until you finally said yes?* · LOOP NUMBER · Part 1 ends: loop 47, she says "Wait. You remember too?"
+- [x] Love wish gone too far (owner's idea) · *What if your wish made her love you… too much?* · BLINKS: 0 · Part 1 ends: she recites page one of your diary. "I only see you, Kai." → `006-one-wish`

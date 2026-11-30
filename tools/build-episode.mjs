@@ -5,7 +5,7 @@
 import { pathToFileURL } from 'node:url';
 import { resolve, join, dirname } from 'node:path';
 import { mkdirSync, writeFileSync, readFileSync, copyFileSync, existsSync } from 'node:fs';
-import { sketchbook, notebook, contract, chart, book, phone, matchLight, handsTouch, candleOut } from '../engine/overlays.js';
+import { sketchbook, notebook, contract, chart, book, phone, matchLight, handsTouch, candleOut, page } from '../engine/overlays.js';
 import { execFileSync } from 'node:child_process';
 
 const [specPath, part = 'part1'] = process.argv.slice(2);
@@ -236,7 +236,7 @@ function buildScene(s) {
       tweens += `tl.fromTo('#${id}-in', { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'none' }, ${r3(o.start)});\n`;
       return;
     }
-    const ART = { chart: () => chart(), book: () => book(), notebook: () => notebook(), sketchbook: () => sketchbook(), contract: () => contract({ ...(ep.contract || {}), glow: false }), contractGlow: () => contract({ ...(ep.contract || {}), glow: true }), phone: () => phone(ep.phone || {}) };
+    const ART = { chart: () => chart(), book: () => book(), notebook: () => notebook(), sketchbook: () => sketchbook(), contract: () => contract({ ...(ep.contract || {}), glow: false }), contractGlow: () => contract({ ...(ep.contract || {}), glow: true }), phone: () => phone(ep.phone || {}), ...Object.fromEntries(Object.entries(ep.pages || {}).map(([k, v]) => [k, () => page(v)])) };
     if (!ART[o.kind]) throw new Error(`scene ${sid}: unknown overlay "${o.kind}" (have ${Object.keys(ART).join(', ')})`);
     const art = ART[o.kind]();
     html += `<div id="${id}" class="clip ov" data-start="${r3(o.start)}" data-duration="${r3(o.end - o.start)}" data-track-index="2" data-layout-allow-overflow><div class="ov-in" id="${id}-in">${art}</div></div>\n`;

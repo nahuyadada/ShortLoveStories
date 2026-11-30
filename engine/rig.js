@@ -47,6 +47,8 @@
     poofed: { eyes: 'wide', brows: 'up', mouth: 'o', fx: ['poof'] },
     tender: { eyes: 'closed', brows: 'up', mouth: 'smile', blush: 2 },
     soft: { eyes: 'open', brows: 'up', mouth: 'smile', blush: 1 },
+    stare: { eyes: 'stare', brows: 'up', mouth: 'grinwide', blush: 2, fx: ['gloom'] },   // under a spell: crazy wide stare, tiny pupils, never blinks
+    starecold: { eyes: 'stare', brows: 'neutral', mouth: 'flat', fx: ['gloom'] },
     laugh: { eyes: 'happy', brows: 'up', mouth: 'open', blush: 1 },
     humming: { eyes: 'happy', brows: 'neutral', mouth: 'o', blush: 1, fx: ['notes'] },
     humnervous: { eyes: 'small', brows: 'worried', mouth: 'o', blush: 1, fx: ['notes', 'sweat'] },
@@ -72,6 +74,29 @@
 
   function headPath(cx, cy, r) {
     return `M${f(cx - r)} ${cy}A${r} ${r} 0 1 0 ${f(cx + r)} ${cy}A${r} ${r} 0 1 0 ${f(cx - r)} ${cy}Z`;
+  }
+
+  // kit.pretty: big coloured irises with two highlights and a lash flick at the outer corner (owner: "super pretty")
+  function prettyEye(state, x, y, r, s, col) {
+    const k = r / 34, ox = s; // s = -1 left eye, 1 right eye: the flick points outward
+    const lash = (yy) => `<path d="M${f(x + ox * 5.2 * k)} ${f(yy)}Q${f(x + ox * 8.4 * k)} ${f(yy - 1.2 * k)} ${f(x + ox * 9.6 * k)} ${f(yy - 4.2 * k)}" stroke="${LINE}" stroke-width="${f(LW * 0.9)}" fill="none" stroke-linecap="round"/>`;
+    if (state === 'stare') {               // crazy stare: big pale eye, a ring of colour, a pin-prick pupil, no shine
+      return `<ellipse cx="${x}" cy="${y}" rx="${f(7.2 * k)}" ry="${f(8.8 * k)}" fill="#fff" stroke="${LINE}" stroke-width="${f(LW * 0.9)}"/>` +
+        `<circle cx="${x}" cy="${f(y + 0.6 * k)}" r="${f(3.6 * k)}" fill="none" stroke="${col}" stroke-width="${f(1.6 * k)}"/>` +
+        `<circle cx="${x}" cy="${f(y + 0.6 * k)}" r="${f(1.3 * k)}" fill="${LINE}"/>` +
+        `<path d="M${f(x - 7.8 * k)} ${f(y - 5.6 * k)}Q${x} ${f(y - 12.4 * k)} ${f(x + 7.8 * k)} ${f(y - 5.6 * k)}" stroke="${LINE}" stroke-width="${f(LW * 1.3)}" fill="none" stroke-linecap="round"/>` + lash(y - 5.6 * k) +
+        `<path d="M${f(x - 5 * k)} ${f(y + 11 * k)}Q${x} ${f(y + 12.5 * k)} ${f(x + 5 * k)} ${f(y + 11 * k)}" stroke="#8C6BA8" stroke-opacity=".6" stroke-width="${f(1.4 * k)}" fill="none" stroke-linecap="round"/>`;
+    }
+    if (state === 'open' || state === 'sparkly' || state === 'down' || !state) {
+      const cy = state === 'down' ? y + 2 * k : y;
+      return `<ellipse cx="${x}" cy="${f(cy)}" rx="${f(6.4 * k)}" ry="${f(8.2 * k)}" fill="${col}" stroke="${LINE}" stroke-width="${f(LW * 0.8)}"/>` +
+        `<ellipse cx="${x}" cy="${f(cy + 1 * k)}" rx="${f(3.4 * k)}" ry="${f(4.8 * k)}" fill="${LINE}"/>` +
+        `<path d="M${f(x - 7.2 * k)} ${f(cy - 5.4 * k)}Q${x} ${f(cy - 11.4 * k)} ${f(x + 7.2 * k)} ${f(cy - 5.4 * k)}" stroke="${LINE}" stroke-width="${f(LW * 1.3)}" fill="none" stroke-linecap="round"/>` + lash(cy - 5 * k) +
+        `<circle cx="${f(x + 2 * k)}" cy="${f(cy - 2.6 * k)}" r="${f(2.1 * k)}" fill="#fff"/><circle cx="${f(x - 2 * k)}" cy="${f(cy + 3 * k)}" r="${f(1 * k)}" fill="#fff"/>` +
+        `<path d="M${f(x - 3.6 * k)} ${f(cy + 5 * k)}Q${x} ${f(cy + 6.6 * k)} ${f(x + 3.6 * k)} ${f(cy + 5 * k)}" stroke="#fff" stroke-opacity=".55" stroke-width="${f(1.2 * k)}" fill="none" stroke-linecap="round"/>`;
+    }
+    if (state === 'happy' || state === 'closed') return eye(state, x, y, r, s) + lash(y + (state === 'happy' ? 1.6 : -1) * k);
+    return eye(state, x, y, r, s);
   }
 
   function eye(state, x, y, r, s) {
@@ -118,6 +143,7 @@
       case 'talkSmall': return `<ellipse cx="${x}" cy="${f(y + 2 * k)}" rx="${f(3.4 * k)}" ry="${f(2.8 * k)}" fill="${MOUTH_IN}" ${sw}/>`;
       case 'o': return `<ellipse cx="${x}" cy="${f(y + 3 * k)}" rx="${f(4 * k)}" ry="${f(5.6 * k)}" fill="${MOUTH_IN}" ${sw}/>`;
       case 'wobble': return `<path d="M${f(x - 7 * k)} ${f(y + 1 * k)}q${f(1.75 * k)} ${f(-3 * k)} ${f(3.5 * k)} 0t${f(3.5 * k)} 0t${f(3.5 * k)} 0t${f(3.5 * k)} 0" fill="none" ${sw}/>`;
+      case 'grinwide': return `<path d="M${f(x - 8 * k)} ${f(y - 1 * k)}Q${x} ${f(y + 9 * k)} ${f(x + 8 * k)} ${f(y - 1 * k)}Q${x} ${f(y + 2.5 * k)} ${f(x - 8 * k)} ${f(y - 1 * k)}Z" fill="${MOUTH_IN}" ${sw}/><path d="M${f(x - 6.4 * k)} ${f(y + 0.6 * k)}Q${x} ${f(y + 3.4 * k)} ${f(x + 6.4 * k)} ${f(y + 0.6 * k)}" stroke="#fff" stroke-width="${f(1.8 * k)}" fill="none" stroke-linecap="round"/>`;
       case 'flat': return `<path d="M${f(x - 4 * k)} ${f(y + 1 * k)}H${f(x + 4 * k)}" fill="none" ${sw}/>`;
       case 'pout': return `<path d="M${f(x - 4 * k)} ${f(y + 3 * k)}Q${x} ${f(y - 1 * k)} ${f(x + 4 * k)} ${f(y + 3 * k)}" fill="none" ${sw}/>`;
       case 'frown': return `<path d="M${f(x - 5.5 * k)} ${f(y + 4 * k)}Q${x} ${f(y - 1.5 * k)} ${f(x + 5.5 * k)} ${f(y + 4 * k)}" fill="none" ${sw}/>`;
@@ -142,6 +168,10 @@
   }
 
   const ITEMS = {
+    charm: `<rect x="-9" y="-10" width="18" height="24" rx="4" fill="#F28CA8" stroke="${LINE}" stroke-width="2.2"/><path d="M-9 -3H9" stroke="#FFD36B" stroke-width="2.4"/><path d="M0 -10Q-4 -18 0 -20Q4 -18 0 -10" fill="none" stroke="#FFD36B" stroke-width="2.4"/><path d="M-3 3H3M0 0V8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
+    coffee: `<path d="M-9 -10H9L7 14H-7Z" fill="#FFF6E8" stroke="${LINE}" stroke-width="2.2" stroke-linejoin="round"/><rect x="-11" y="-15" width="22" height="6" rx="2" fill="#8B5E3C" stroke="${LINE}" stroke-width="2.2"/><rect x="-8" y="-1" width="16" height="7" fill="#C9A27A"/>`,
+    diary: `<rect x="-15" y="-12" width="30" height="24" rx="3" fill="#6B8FD0" stroke="${LINE}" stroke-width="2.2"/><path d="M0 -12V12" stroke="${LINE}" stroke-width="2"/><path d="M-11 -6H-4M-11 -1H-5M4 -6H11M5 -1H11" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
+    note: `<path d="M-12 -10H12V12H-12Z" fill="#FFF8E0" stroke="${LINE}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-12 -10L0 1L12 -10" fill="none" stroke="${LINE}" stroke-width="2"/><path d="M0 6c0-3-4-3-4 0c0 2 4 4 4 5c0-1 4-3 4-5c0-3-4-3-4 0Z" fill="#E0566F"/>`,
     bread: `<ellipse cx="0" cy="2" rx="15" ry="10" fill="#F2C14E" stroke="${LINE}" stroke-width="2.2"/><path d="M-9 -3L6 9M-2 -7L12 4M-12 4L-1 -7M-4 9L9 -5" stroke="#D99A2B" stroke-width="1.6" fill="none"/>`,
     can: `<rect x="-8" y="-12" width="16" height="22" rx="3" fill="#F4C542" stroke="${LINE}" stroke-width="2.2"/><rect x="-8" y="-4" width="16" height="7" fill="#E0566F"/><path d="M-4 -16q2 -3 0 -6M2 -16q2 -3 0 -6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
     phone: `<rect x="-7" y="-13" width="14" height="24" rx="3" fill="#2A2433" stroke="${LINE}" stroke-width="2"/><rect x="-5" y="-10" width="10" height="17" rx="1.5" fill="#BFE3F5"/>`,
@@ -177,7 +207,7 @@
     if (kit.clip) s += `<rect transform="rotate(-24 ${f(x + 0.62 * R)} ${f(cy - 0.62 * R)})" x="${f(x + 0.44 * R)}" y="${f(cy - 0.7 * R)}" width="${f(0.4 * R)}" height="${f(0.16 * R)}" rx="${f(0.08 * R)}" fill="${kit.clip}" stroke="${LINE}" stroke-width="${f(LW * 0.7)}"/>`;
     const look = (fc.look || 0) * R, eyY = cy + 0.02 * R, ex1 = f(x - 0.36 * R + look), ex2 = f(x + 0.36 * R + look);
     const bl = fc.blush || 0;
-    if (bl) for (const bx of [x - 0.6 * R, x + 0.6 * R]) s += `<ellipse cx="${f(bx + look * 0.7)}" cy="${f(eyY + 0.3 * R)}" rx="${f(0.2 * R)}" ry="${f(0.11 * R)}" fill="${BLUSH}" opacity="${bl >= 2 ? 0.95 : 0.65}"/>`;
+    if (bl) for (const bx of [x - 0.6 * R, x + 0.6 * R]) s += `<ellipse cx="${f(bx + look * 0.7)}" cy="${f(eyY + 0.3 * R)}" rx="${f(0.2 * R)}" ry="${f(0.11 * R)}" fill="${BLUSH}" opacity="${bl >= 2 ? 0.95 : bl < 1 ? 0.4 : 0.65}"/>`;
     s += eye(fc.eyes, ex1, eyY, R, -1) + eye(fc.eyes, ex2, eyY, R, 1);
     s += brow(fc.brows, ex1, eyY, R, -1, false) + brow(fc.brows, ex2, eyY, R, 1, false);
     s += `<path d="M${f(x - 4)} ${f(cy + 0.24 * R)}h8l-4 4z" fill="#E86A8A" stroke="${LINE}" stroke-width="1.4" stroke-linejoin="round"/>`;
@@ -266,19 +296,21 @@
     // head
     s += `<path d="${hp}" fill="${skin}"/><path d="${hp}" fill="url(#g${id})"/>`;
     s += `<g clip-path="url(#c${id})">${hair(kit, x, cy, R, X, Y, sw)}`;
-    s += `<path d="M${X(-0.62)} ${Y(-0.8)}Q${X(-0.1)} ${Y(-1.02)} ${X(0.42)} ${Y(-0.88)}" stroke="#fff" stroke-opacity=".35" stroke-width="${f(R * 0.12)}" fill="none" stroke-linecap="round"/>`;
+    s += `<path d="M${X(-0.62)} ${Y(-0.8)}Q${X(-0.1)} ${Y(-1.02)} ${X(0.42)} ${Y(-0.88)}" stroke="#fff" stroke-opacity="${kit.pretty ? '.5' : '.35'}" stroke-width="${f(R * 0.12)}" fill="none" stroke-linecap="round"/>`;
     if ((fc.fx || []).includes('gloom')) s += `<g stroke="#8C93B8" stroke-width="2.4" stroke-linecap="round" opacity=".85"><path d="M${X(-0.55)} ${Y(-0.55)}V${Y(-0.1)}M${X(-0.3)} ${Y(-0.62)}V${Y(-0.22)}M${X(-0.05)} ${Y(-0.65)}V${Y(-0.3)}"/></g>`;
     s += `</g><path d="${hp}" fill="none" ${sw}/>`;
     if (kit.hair === 'messy') s += `<path d="M${X(0.02)} ${Y(-0.97)}Q${X(-0.02)} ${Y(-1.32)} ${X(0.3)} ${Y(-1.3)}" stroke="${LINE}" stroke-width="${f(R * 0.13)}" fill="none" stroke-linecap="round"/><path d="M${X(0.02)} ${Y(-0.97)}Q${X(-0.02)} ${Y(-1.32)} ${X(0.3)} ${Y(-1.3)}" stroke="${kit.hairColor}" stroke-width="${f(R * 0.07)}" fill="none" stroke-linecap="round"/>`;
     if (kit.hat) s += `<path d="M${X(-1.06)} ${Y(-0.3)}Q${X(-1.1)} ${Y(-1.25)} ${X(0)} ${Y(-1.25)}Q${X(1.1)} ${Y(-1.25)} ${X(1.06)} ${Y(-0.3)}Z" fill="${kit.hat}" ${sw}/><rect x="${X(-1.12)}" y="${Y(-0.48)}" width="${f(2.24 * R)}" height="${f(0.3 * R)}" rx="${f(0.12 * R)}" fill="${kit.hat}" ${sw}/><path d="M${X(-0.7)} ${Y(-0.36)}V${Y(-0.46)}M${X(-0.35)} ${Y(-0.36)}V${Y(-0.46)}M${X(0)} ${Y(-0.36)}V${Y(-0.46)}M${X(0.35)} ${Y(-0.36)}V${Y(-0.46)}M${X(0.7)} ${Y(-0.36)}V${Y(-0.46)}" stroke="${LINE}" stroke-width="1.6" opacity=".5"/><circle cx="${X(0)}" cy="${Y(-1.32)}" r="${f(0.2 * R)}" fill="#FFF4E6" ${sw}/>`;
     if (kit.patch) s += `<rect x="${X(-0.42)}" y="${Y(-0.62)}" width="${f(0.84 * R)}" height="${f(0.36 * R)}" rx="${f(0.1 * R)}" fill="${kit.patch}" stroke="${LINE}" stroke-width="${f(LW * 0.7)}"/><rect x="${X(-0.3)}" y="${Y(-0.54)}" width="${f(0.6 * R)}" height="${f(0.2 * R)}" rx="${f(0.06 * R)}" fill="#9FD3F2" opacity=".7"/>`;
+    if (kit.locks) for (const d of [-1, 1]) s += `<path d="M${X(d * 0.96)} ${Y(-0.25)}Q${X(d * 1.04)} ${Y(0.5)} ${X(d * 0.86)} ${Y(1.0)}Q${X(d * 0.74)} ${Y(1.14)} ${X(d * 0.66)} ${Y(0.96)}Q${X(d * 0.78)} ${Y(0.5)} ${X(d * 0.6)} ${Y(-0.12)}Z" fill="${kit.hairColor}" ${sw}/>`;
+    if (kit.bow) s += `<g transform="translate(${X(0.62)} ${Y(-0.78)}) rotate(-18) scale(${f(R / 38)})"><path d="M0 0L-13 -8Q-16 0 -13 8Z M0 0L13 -8Q16 0 13 8Z" fill="${kit.bow}" stroke="${LINE}" stroke-width="2.2" stroke-linejoin="round"/><circle r="4" fill="${kit.bow}" stroke="${LINE}" stroke-width="2.2"/><path d="M-2 3L-6 13M2 3L6 13" stroke="${kit.bow}" stroke-width="3.4" stroke-linecap="round"/></g>`;
     if (kit.clip) s += `<rect transform="rotate(-24 ${X(0.62)} ${Y(-0.62)})" x="${X(0.44)}" y="${Y(-0.7)}" width="${f(0.4 * R)}" height="${f(0.16 * R)}" rx="${f(0.08 * R)}" fill="${kit.clip}" stroke="${LINE}" stroke-width="${f(LW * 0.7)}"/>`;
     // face
     const look = (fc.look || 0) * R;
     const eyY = cy + 0.06 * R, ex1 = f(x - 0.36 * R + look), ex2 = f(x + 0.36 * R + look);
-    const bl = fc.blush || 0;
+    const bl = fc.blush || (kit.pretty ? 0.5 : 0);
     if (bl) for (const bx of [x - 0.62 * R, x + 0.62 * R]) s += `<ellipse cx="${f(bx + look * 0.7)}" cy="${f(eyY + 0.3 * R)}" rx="${f(0.22 * R)}" ry="${f(0.12 * R)}" fill="${BLUSH}" opacity="${bl >= 2 ? 0.95 : 0.65}"/>`;
-    s += eye(fc.eyes, ex1, eyY, R, -1) + eye(fc.eyes, ex2, eyY, R, 1);
+    s += kit.pretty ? prettyEye(fc.eyes, ex1, eyY, R, -1, kit.eyeColor || '#6B4A8C') + prettyEye(fc.eyes, ex2, eyY, R, 1, kit.eyeColor || '#6B4A8C') : eye(fc.eyes, ex1, eyY, R, -1) + eye(fc.eyes, ex2, eyY, R, 1);
     s += brow(fc.brows, ex1, eyY, R, -1, kit.hair === 'buzz') + brow(fc.brows, ex2, eyY, R, 1, kit.hair === 'buzz');
     if (kit.glasses) s += `<g fill="#fff" fill-opacity=".18" stroke="${LINE}" stroke-width="${f(LW * 0.85)}"><circle cx="${ex1}" cy="${f(eyY)}" r="${f(0.25 * R)}"/><circle cx="${ex2}" cy="${f(eyY)}" r="${f(0.25 * R)}"/></g><path d="M${f(ex1 + 0.25 * R)} ${f(eyY)}H${f(ex2 - 0.25 * R)}" stroke="${LINE}" stroke-width="${f(LW * 0.85)}"/>`;
     s += mouth(fc.mouth, f(x + look), f(cy + 0.4 * R), R);

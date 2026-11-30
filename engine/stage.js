@@ -570,6 +570,44 @@
       return { shots: { wide: { pos: [0, 1.9, 7.6], at: [0, 1.3, -1.0] } }, update() {} };
     },
 
+    // a small hilltop shrine: torii gate, stone path, lanterns, a rack of wish boards, an offering box
+    shrine(b, M) {
+      const night = M === MOODS.night;
+      b.flat(60, 40, 0x7FA866, 0, 0, -6, {});
+      b.flat(2.2, 30, 0xC9BFAF, 0, 0.01, -2, {});                                        // stone path
+      for (let z = 2; z > -14; z -= 0.9) b.box(1.9, 0.05, 0.7, 0xB5AA98, 0, 0.03, z, { outline: 0.006 });
+      // torii
+      for (const x of [-1.6, 1.6]) b.cyl(0.13, 3.4, 0xD2452F, x, 1.7, -2.6, { outline: 0.014 });
+      b.box(4.4, 0.24, 0.32, 0xD2452F, 0, 3.25, -2.6); b.box(4.9, 0.16, 0.38, 0x2A2433, 0, 3.45, -2.6);
+      b.box(3.6, 0.16, 0.22, 0xD2452F, 0, 2.7, -2.6); b.box(0.22, 0.55, 0.24, 0xD2452F, 0, 2.98, -2.6);
+      // shrine hall behind
+      b.box(3.2, 1.6, 1.8, 0xB8432F, 0, 0.8, -7.2); b.box(4.0, 0.25, 2.6, 0x3A3340, 0, 1.75, -7.2);
+      b.box(3.4, 0.7, 2.2, 0x3A3340, 0, 2.15, -7.2, {});
+      b.box(1.2, 0.6, 0.6, 0x8B5E3C, 0, 0.3, -5.9);                                       // offering box
+      // stone lanterns
+      for (const x of [-1.5, 1.5]) {
+        b.box(0.4, 0.12, 0.4, 0x9A9488, x, 0.06, -1.0); b.cyl(0.08, 0.7, 0x9A9488, x, 0.45, -1.0, { outline: 0.01 });
+        b.box(0.44, 0.34, 0.44, night ? 0xFFE08A : 0xD8D2C4, x, 0.97, -1.0, { material: night ? basic(0xFFE08A) : undefined, outline: 0.012 });
+        b.box(0.6, 0.12, 0.6, 0x9A9488, x, 1.2, -1.0);
+        if (night) { const l = new THREE.PointLight(0xffd48a, 0.5, 3.5); l.position.set(x, 1.0, -0.8); b.g.add(l); }
+      }
+      // wish-board rack (ema) on the right
+      b.box(1.8, 0.08, 0.12, 0x5A4636, 2.9, 1.7, -1.6); for (const x of [2.1, 3.7]) b.box(0.1, 1.7, 0.1, 0x5A4636, x, 0.85, -1.6);
+      for (let i = 0; i < 6; i++) b.box(0.22, 0.17, 0.03, 0xE8D3A8, 2.25 + i * 0.27, 1.5 - (i % 2) * 0.05, -1.52, { outline: 0.006 });
+      // trees
+      for (const [x, z, sc] of [[-4.5, -4, 1.4], [4.8, -4.5, 1.5], [-6.5, -8, 1.8], [6.8, -8.5, 1.7], [-3, -10, 1.6], [3.2, -11, 1.5]]) { b.cyl(0.18 * sc, 1.6 * sc, 0x6B4A34, x, 0.8 * sc, z, { r2: 0.13 * sc }); b.blob(1.0 * sc, 0x3F7A45, x, 2.1 * sc, z); b.blob(0.75 * sc, 0x4C8A50, x + 0.5 * sc, 1.8 * sc, z + 0.3); }
+      if (night) starsAndMoon(b);
+      else { const sun = new THREE.Mesh(new THREE.CircleGeometry(2.4, 32), basic(M === MOODS.day ? 0xFFF1B8 : 0xFFC27A)); sun.position.set(-9, M === MOODS.day ? 14 : 3, -34); b.g.add(sun); }
+      return {
+        shots: {
+          wide: { pos: [0, 1.9, 7.2], at: [0, 1.5, -1.5] },
+          torii: { pos: [0, 0.6, 5.0], at: [0, 2.4, -2.6] },
+          ema: { pos: [2.4, 1.5, 0.6], at: [2.9, 1.45, -1.6] },
+        },
+        update() {},
+      };
+    },
+
     // "Thin Walls": the 4th-floor hallway of an old apartment building, doors 4B (hers) and 4C (his)
     hallway(b, M, props) {
       b.box(16, 0.2, 8, 0x8E6A4E, 0, -0.1, 0, { cast: false });

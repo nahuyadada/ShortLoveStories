@@ -34,6 +34,19 @@ export function sketchbook() {
 </svg>`;
 }
 
+// A handwritten page: page({ title, lines, sign, color }) — a diary entry or a note
+export function page({ title = '', lines = [], sign = '', color = '#3A3F8C', paper = '#FFFDF4' } = {}) {
+  let rules = '';
+  for (let y = 120; y < 470; y += 50) rules += `<path d="M30 ${y}H730" stroke="#B9D3EE" stroke-width="2"/>`;
+  const txt = lines.map((l, i) => `<text x="70" y="${110 + i * 50}" font-family="Patrick Hand, cursive" font-size="40" fill="${color}">${l}</text>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500">
+  <rect x="10" y="10" width="740" height="480" rx="10" fill="${paper}" stroke="${PLUM}" stroke-width="5"/>${rules}
+  <rect x="300" y="-2" width="160" height="36" fill="#F7E3A6" opacity=".85" transform="rotate(-3 380 16)"/>
+  <text x="70" y="64" font-family="Patrick Hand, cursive" font-size="34" fill="#8A7F99">${title}</text>${txt}
+  <text x="700" y="462" text-anchor="end" font-family="Patrick Hand, cursive" font-size="42" fill="#E0566F">${sign}</text>
+</svg>`;
+}
+
 export function notebook() {
   let lines = '';
   for (let y = 86; y < 480; y += 34) lines += `<path d="M20 ${y}H740" stroke="#B9D3EE" stroke-width="2"/>`;
