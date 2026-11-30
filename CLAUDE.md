@@ -87,6 +87,7 @@ profile for the next part.
   description must carry the credit lines from `out/partN-credits.txt`.
 
 ## Daily workflow
+- **The nightly run is OFF (owner, Nov 30).** Don't re-enable `trig_0185hB16mEjzJkvh8BcCRzNP` unless the owner asks.
 - A nightly scheduled session follows `docs/nightly-episode.md`: next premise from
   `stories/backlog.md` -> script + spec -> `bash scripts/make-episode.sh episodes/<id>` ->
   review -> post files -> upload to YouTube -> send the MP4s and the post kit to the owner.
