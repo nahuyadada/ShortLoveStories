@@ -10,7 +10,7 @@ const n = (text, o = {}) => ({ say: N, text, ...o });
 const say = (who, text, o = {}) => ({ say: who, text, ...o });
 const day = (label, text, o = {}) => ({ say: N, text, title: label, ...o });
 
-const HINA = { body: 'tall', hair: 'long', hairColor: '#F29BB8', pretty: true, eyeColor: '#B04A7A', bow: '#FFFFFF', outfit: '#FFFFFF', tie: '#7FB2E5', skirt: true };
+const HINA = { body: 'tall', hair: 'long', hairColor: '#F29BB8', pretty: true, eyeColor: '#F4F4F8', bow: '#FFFFFF', outfit: '#FFFFFF', tie: '#7FB2E5', skirt: true };
 const SORA = { body: 'tall', hair: 'messy', hairColor: '#2C2230', outfit: '#3E4A5E', tie: '#F2C14E' };
 const MOM = { body: 'tall', hair: 'long', hairColor: '#4A2E2A', clip: '#F4E9D2', outfit: '#7A2E3A', skirt: true };
 const SAITO = { body: 'tall', hair: 'buzz', hairColor: '#B8B8C0', outfit: '#1E1F24', tie: '#FFFFFF' };
