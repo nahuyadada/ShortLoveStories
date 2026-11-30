@@ -1,6 +1,6 @@
 # 006 · One Wish: post kit
 
-- Part 1: 1:27 (ends on "I only see you, Kai.") · Part 2: 1:39
+- Part 1: 1:28 (ends on "I only see you, Kai.") · Part 2: 1:41
 - YouTube: not uploaded yet (upload only when the owner says).
 
 ## YouTube titles
@@ -9,10 +9,10 @@
 
 ## TikTok
 PART 1
-I wished my crush would only see me… now she's at my door at 6 AM and she won't blink 👁️💜
+You made one wish on your crush. Now she won't stop staring at you 👁️💜
 Part 2 on my page 👀
 #fyp #whatif #crush #lovestory #romance #fantasy #yandere #animation #part1
-🎵 "Carefree" & "Comfortable Mystery 4" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 · http://creativecommons.org/licenses/by/4.0/
+🎵 "Bittersweet" & "Comfortable Mystery 4" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 · http://creativecommons.org/licenses/by/4.0/
 
 PART 2
 There was small print on the wish. Undo it and she forgets everything… including me 💔
