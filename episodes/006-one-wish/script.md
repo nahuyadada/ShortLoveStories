@@ -12,10 +12,10 @@
 
 ### door (hallway, lamp)
 
-**N:** Your crush is standing outside your door. It is six in the morning.
+**N:** You made one wish on your crush. Now she will not stop staring at you.
+**N:** It is six in the morning. She is at your door.
 **LILY:** Good morning, Kai.
 **N:** Oat milk. Two sugars. You have never told anyone your coffee order.
-**N:** Lily has never said more than four words to you.
 **N:** Yesterday, she did not know your name.
 **N:** Also, she has not blinked. In a while.
 
@@ -23,7 +23,7 @@
 
 **N:** It started last night. At the old shrine on the hill.
 **N:** There was a charm on the offering box. Pink. Warm. Like someone just held it.
-**N:** The back said this.
+**N:** The back said. One wish. Write a name. They will only see you.
 
 ### wish (shrine, magic)
 
@@ -57,8 +57,8 @@
 ### room (bedroom, night)
 
 **N:** That night, you read the back of the charm again. Slowly. Twice.
-**N:** There was small print.
-**N:** If you undo it, she forgets everything. The coffee. The lunches. You.
+**N:** There was small print. To undo it, give the charm back to the shrine. She will forget everything.
+**N:** The coffee. The lunches. You. All of it, gone.
 **N:** Your phone buzzes. Forty seven messages. All from Lily. All say goodnight.
 **N:** You think about the real Lily.
 **N:** The one who laughs with her whole face. The one who blinks like a normal person.

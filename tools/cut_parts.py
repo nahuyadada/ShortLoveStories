@@ -56,6 +56,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;font-family
 </style></head><body>__BODY__</body></html>"""
 # striped (reference-style) frame: a white "Part N" pill under the scene instead of the pink one above it
 fj = f"{ep}/build/story/frame.json"
+next_card = json.load(open(fj)).get("nextCard", True) if os.path.exists(fj) else True  # ep.nextCard: false drops the "PART N+1 →" card
 if os.path.exists(fj) and json.load(open(fj)).get("style") == "stripes":
     html = html.replace("</style>", "#pill{top:1210px!important}#pill span{font:800 40px/1 Nunito!important;color:#111!important;background:#fff!important;border:0!important;border-radius:99px;padding:12px 40px!important;box-shadow:0 6px 0 rgba(0,0,0,.25)!important;letter-spacing:0!important}</style>")
     pill_text = "Part {n}"
@@ -76,7 +77,7 @@ cuts_meta = []
 for i, (a, b) in enumerate(parts):
     n, d, last = i + 1, b - a, i == len(parts) - 1
     out = f"{ep}/out/part{n}.mp4"
-    flt = f"[0:v][1:v]overlay=0:0[v1];" + (f"[v1][2:v]overlay=0:0:enable='gte(t,{d - 2.2:.3f})'[v]" if not last else "[v1]null[v]")
+    flt = f"[0:v][1:v]overlay=0:0[v1];" + (f"[v1][2:v]overlay=0:0:enable='gte(t,{d - 2.2:.3f})'[v]" if not last and next_card else "[v1]null[v]")
     afl = f"afade=t=in:d=0.25,afade=t=out:st={max(0, d - 0.45):.3f}:d=0.45" if not last else "afade=t=in:d=0.25"
     cmd = ["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", src, "-i", f"{ov_dir}/pill{n}.png", "-i", f"{ov_dir}/end{n}.png",
            "-filter_complex", flt, "-map", "[v]", "-map", "0:a", "-af", afl, "-c:v", "libx264", "-crf", "18", "-preset", "medium",

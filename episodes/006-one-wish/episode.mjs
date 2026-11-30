@@ -14,6 +14,8 @@ export default {
   id: '006-one-wish',
   title: 'What if your wish made her love you… too much?',
   screenTitle: 'What if your wish made her love you… too much?',
+  hooks: { story: 'You made one wish on your crush. Now she won\'t stop staring at you.' },
+  nextCard: false,   // owner: no "PART 2 →" card at the end of Part 1
   voices: {
     narrator: { kokoro: 'am_liam' },
     kai: { kokoro: 'am_liam' },
@@ -48,10 +50,10 @@ export default {
       id: 'door', set: 'hallway', mood: 'lamp',
       actors: { kai: { x: 1.7, z: -2.7 }, lily: { x: 0.35, z: 0.2 } },
       beats: [
-        { say: N, text: 'Your crush is standing outside your door. It is six in the morning.', shot: 'door4C', door: { id: '4C', dur: 0.5 }, move: { kai: { x: 1.45, z: -0.2, dur: 1.1, delay: 0.3 } }, face: { kai: 'shocked', lily: 'fixed' }, pose: { lily: 'hold' }, item: { lily: 'coffee' }, label: '6:02 AM', sfx: { name: 'steps', delay: 0.3, volume: 0.5 } },
+        { say: N, text: 'You made one wish on your crush. Now she will not stop staring at you.', shot: 'door4C', door: { id: '4C', dur: 0.5 }, move: { kai: { x: 1.45, z: -0.2, dur: 1.1, delay: 0.3 } }, face: { kai: 'shocked', lily: 'fixed' }, pose: { lily: 'hold' }, item: { lily: 'coffee' }, label: '6:02 AM', sfx: { name: 'steps', delay: 0.3, volume: 0.5 } },
+        { say: N, text: 'It is six in the morning. She is at your door.', shot: 'two', cut: true },
         { say: 'lily', text: 'Good morning, Kai.', shot: 'close:lily', cut: true, face: { lily: 'fixed' } },
         { say: N, text: 'Oat milk. Two sugars. You have never told anyone your coffee order.', shot: 'ecu:lily', cut: true, pop: { text: 'OAT MILK · 2 SUGARS', x: 560, y: 70 } },
-        { say: N, text: 'Lily has never said more than four words to you.', shot: 'close:kai', cut: true, face: { kai: 'nervous' } },
         { say: N, text: 'Yesterday, she did not know your name.', shot: 'close:kai', cut: true, punch: true, face: { kai: 'stunned' } },
         { say: N, text: 'Also, she has not blinked. In a while.', shot: 'ecu:lily', cut: true, dutch: -7, label: 'BLINKS: 0' },
       ],
@@ -63,8 +65,7 @@ export default {
       beats: [
         { say: N, text: 'It started last night. At the old shrine on the hill.', shot: 'torii', cut: true, move: { kai: { x: 0, z: -4.6, dur: 3.2 } }, face: { kai: 'neutral' }, label: 'LAST NIGHT', sfx: { name: 'steps', volume: 0.6 } },
         { say: N, text: 'There was a charm on the offering box. Pink. Warm. Like someone just held it.', shot: 'close:kai', cut: true, pose: { kai: 'hold' }, item: { kai: 'charm' }, face: { kai: 'sparkly' }, sfx: { name: 'rustle', volume: 0.6 } },
-        { say: N, text: 'The back said this.', shot: 'close:kai', overlay: 'charm', face: { kai: 'suspicious' } },
-        { hold: 1.4, shot: 'close:kai', overlay: 'charm' },
+        { say: N, text: 'The back said. One wish. Write a name. They will only see you.', shot: 'close:kai', overlay: 'charm', face: { kai: 'suspicious' } },
       ],
     },
     {
@@ -94,7 +95,7 @@ export default {
     },
     // ── day two: she knows too much (part 1 cliffhanger)
     {
-      id: 'cafe', set: 'cafe', mood: 'sunset',
+      id: 'cafe', set: 'cafe', mood: 'sunset', props: { cup: { s: 'up', x: 1.15 } },
       actors: { kai: { x: -0.5, z: 0.5 }, lily: { x: 0.6, z: 0.5 } },
       beats: [
         { say: N, text: 'Day two. She ordered for you before you sat down.', shot: 'two', cut: true, pose: { lily: 'hold' }, item: { lily: 'coffee' }, face: { lily: 'fixed', kai: 'nervous' }, label: 'DAY 2' },
@@ -113,9 +114,8 @@ export default {
       actors: { kai: { x: 0, z: 0.5 } },
       beats: [
         { say: N, text: 'That night, you read the back of the charm again. Slowly. Twice.', shot: 'close:kai', cut: true, pose: { kai: 'hold' }, item: { kai: 'charm' }, face: { kai: 'nervous' }, label: '11:48 PM' },
-        { say: N, text: 'There was small print.', shot: 'close:kai', overlay: 'small', face: { kai: 'stunned' } },
-        { hold: 1.4, shot: 'close:kai', overlay: 'small' },
-        { say: N, text: 'If you undo it, she forgets everything. The coffee. The lunches. You.', shot: 'ecu:kai', cut: true, face: { kai: 'sad' } },
+        { say: N, text: 'There was small print. To undo it, give the charm back to the shrine. She will forget everything.', shot: 'close:kai', overlay: 'small', face: { kai: 'stunned' } },
+        { say: N, text: 'The coffee. The lunches. You. All of it, gone.', shot: 'ecu:kai', cut: true, face: { kai: 'sad' } },
         { say: N, text: 'Your phone buzzes. Forty seven messages. All from Lily. All say goodnight.', shot: 'close:kai', cut: true, item: { kai: 'phone' }, face: { kai: 'shocked' }, sfx: { name: 'phone_buzz', volume: 0.8 }, pop: { text: 'LILY: goodnight 🌙 ×47', x: 520, y: 70 } },
         { say: N, text: 'You think about the real Lily.', shot: 'wide', cut: true, item: { kai: 'charm' }, face: { kai: 'sad' } },
         { say: N, text: 'The one who laughs with her whole face. The one who blinks like a normal person.', shot: 'close:kai', cut: true, face: { kai: 'tender' } },

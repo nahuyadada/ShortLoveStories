@@ -433,7 +433,7 @@ const frameStripes = `<template>
 </template>
 `;
 writeFileSync(join(out, 'compositions', 'frame.html'), STRIPES ? frameStripes : frame);
-writeFileSync(join(out, 'frame.json'), JSON.stringify({ style: STRIPES ? 'stripes' : 'paper' }));
+writeFileSync(join(out, 'frame.json'), JSON.stringify({ style: STRIPES ? 'stripes' : 'paper', nextCard: ep.nextCard !== false }));
 
 const mark = `<template>
 <style>
