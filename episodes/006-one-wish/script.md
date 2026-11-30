@@ -14,7 +14,6 @@
 
 **N:** Your crush is standing outside your door. It is six in the morning.
 **LILY:** Good morning, Kai.
-**N:** She is holding a coffee. Your coffee.
 **N:** Oat milk. Two sugars. You have never told anyone your coffee order.
 **N:** Lily has never said more than four words to you.
 **N:** Yesterday, she did not know your name.
@@ -23,7 +22,6 @@
 ### shrine1 (shrine, night)
 
 **N:** It started last night. At the old shrine on the hill.
-**N:** You only went for the vending machine. It was out of everything.
 **N:** There was a charm on the offering box. Pink. Warm. Like someone just held it.
 **N:** The back said this.
 
@@ -51,8 +49,6 @@
 **N:** Oat milk. Two sugars. Like always. She says like always.
 **N:** You tell a bad joke about penguins. She laughs for nine seconds.
 **N:** Then she stops. All at once. And keeps smiling.
-**N:** She does not look at her phone. Or the menu. Or the window. Only at you.
-**N:** Then she says a sentence. Word for word.
 **N:** Dear diary. Today she said hi to me. I said hi back. Totally normal.
 **N:** That is page one of your diary. From last year. It lives under your bed.
 **N:** You ask her how she knows that.
