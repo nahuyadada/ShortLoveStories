@@ -15,8 +15,8 @@ export default {
   title: 'What if your wish made her love you… too much?',
   screenTitle: 'What if your wish made her love you… too much?',
   voices: {
-    narrator: { kokoro: 'am_adam' },
-    kai: { kokoro: 'am_adam' },
+    narrator: { kokoro: 'am_liam' },
+    kai: { kokoro: 'am_liam' },
     lily: { kokoro: 'af_bella' },
     jun: { kokoro: 'am_fenrir' },
   },
