@@ -23,7 +23,7 @@ export default {
   hooks: { story: 'There are two tutors at her door. One is a genius. The other one is you.' },
   captions: 'both',               // narrator in subtitles, characters in speech bubbles (owner)
   gaps: { pre: 0.02, post: 0.1, narrator: 0.12 },   // the reference pace: no air between lines
-  partLength: [210, 300],         // new long format: parts of about 4-5 minutes (owner)
+  partLength: [180, 320],         // new long format: parts of about 3-5 minutes (owner's refs run 4-5)
   nextCard: false,
   voices: {
     narrator: { kokoro: 'am_liam' },
@@ -233,6 +233,21 @@ export default {
         say('hina', 'It is not easy. But it is not impossible.', { shot: 'close:hina', face: { hina: 'soft' } }),
         n('At eleven, she falls asleep on her textbook. There is a formula printed on her cheek.', { shot: 'close:hina', cut: true, face: { hina: 'tender' }, pose: { hina: 'down' }, item: { hina: null } }),
         n('You do not wake her. You finish her practice page in pencil. Then you erase it. Rule two.', { shot: 'close:sora', cut: true, item: { sora: null }, face: { sora: 'tender' } }),
+      ],
+    },
+    // ── Day 27 · her mother at the window
+    {
+      id: 'window', set: 'konbini', mood: 'night', counter: { label: 'DAYS UNTIL FINALS', text: '3' },
+      actors: { sora: { x: -0.6, z: 0.5 }, hina: { x: 0.6, z: 0.5 }, mom: { x: 3.8, z: -0.8 } },
+      beats: [
+        day('DAY 27 · THE WINDOW', 'Day twenty seven. Three days left. Same counter. Same rice balls.', { shot: 'two', face: { sora: 'determined', hina: 'determined' }, pose: { sora: 'hold', hina: 'hold' }, item: { sora: 'bread', hina: 'diary' } }),
+        n('Tonight the black car is parked outside again. But the back door is open.', { shot: 'wide', cut: true }),
+        n('Someone is standing at the window. Red coat. Very good shoes.', { shot: 'wide', cut: true, move: { mom: { x: 2.8, z: -0.4, dur: 1.4 } }, face: { mom: 'cold' }, sfx: { name: 'steps', volume: 0.5 } }),
+        n('Her mother. Saito drove her here. Saito says nothing. Saito is a traitor.', { shot: 'close:mom', cut: true, face: { mom: 'suspicious' }, label: 'SAITO KNOWS' }),
+        n('Hina does not see her. She is explaining percent to you with a bag of chips.', { shot: 'close:hina', cut: true, face: { hina: 'excited' }, act: { hina: 'hop' } }),
+        n('Her mother watches her daughter laugh at a math problem. She has never seen that.', { shot: 'close:mom', cut: true, face: { mom: 'soft' } }),
+        n('She watches for eleven minutes. Then she gets back in the car. She does not come in.', { shot: 'wide', cut: true, move: { mom: { x: 4.4, z: -1.0, dur: 1.4 } }, sfx: { name: 'steps', volume: 0.5 } }),
+        n('You saw her. You do not tell Hina. Rule one is already dead. Let her have three more days.', { shot: 'ecu:sora', cut: true, face: { sora: 'tender' } }),
       ],
     },
     // ── Day 30 · Finals

@@ -142,6 +142,17 @@
 **N:** At eleven, she falls asleep on her textbook. There is a formula printed on her cheek.
 **N:** You do not wake her. You finish her practice page in pencil. Then you erase it. Rule two.
 
+### window (konbini, night)
+
+**N:** Day twenty seven. Three days left. Same counter. Same rice balls.
+**N:** Tonight the black car is parked outside again. But the back door is open.
+**N:** Someone is standing at the window. Red coat. Very good shoes.
+**N:** Her mother. Saito drove her here. Saito says nothing. Saito is a traitor.
+**N:** Hina does not see her. She is explaining percent to you with a bag of chips.
+**N:** Her mother watches her daughter laugh at a math problem. She has never seen that.
+**N:** She watches for eleven minutes. Then she gets back in the car. She does not come in.
+**N:** You saw her. You do not tell Hina. Rule one is already dead. Let her have three more days.
+
 ### finals (classroom, day)
 
 **N:** Day thirty. Results day.
