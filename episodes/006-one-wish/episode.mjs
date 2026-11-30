@@ -37,7 +37,7 @@ export default {
   },
   music: {
     story: [
-      { file: 'Carefree.mp3', from: 'door', to: 'class1', volume: 0.22, fadeIn: 0.5, fadeOut: 1.2 },
+      { file: 'Bittersweet.mp3', from: 'door', to: 'class1', volume: 0.24, fadeIn: 0.5, fadeOut: 1.2 },   // owner: Part 1 uses the same bed as Part 2
       { file: 'Comfortable_Mystery_4.mp3', from: 'cafe', to: 'cafe', volume: 0.28, fadeIn: 0.8, fadeOut: 1.0, lead: 0.4 },
       { file: 'Bittersweet.mp3', from: 'room', to: 'shrine2', volume: 0.26, fadeIn: 1.0, fadeOut: 1.4 },
       { file: 'Heartwarming.mp3', from: 'class2', to: 'hall2', volume: 0.3, fadeIn: 1.0, fadeOut: 2.0 },
