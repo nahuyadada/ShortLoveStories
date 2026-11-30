@@ -24,7 +24,7 @@ copyFileSync(join(ROOT, 'engine/rig2.js'), join(out, 'assets/lib/rig2.js'));
 copyFileSync(join(ROOT, 'engine/fonts/PatrickHand.woff2'), join(out, 'assets/fonts/PatrickHand.woff2'));
 copyFileSync(join(ROOT, 'engine/fonts/LuckiestGuy.ttf'), join(out, 'assets/fonts/LuckiestGuy.ttf'));
 
-const PRE = 0.04, POST = 0.16, POST_NARRATOR = 0.24;
+const PRE = (ep.gaps || {}).pre ?? 0.04, POST = (ep.gaps || {}).post ?? 0.16, POST_NARRATOR = (ep.gaps || {}).narrator ?? 0.24; // ep.gaps tightens the pace
 const PANEL_TOP = 556, PANEL_H = 608;
 const PLUM = '#2A2433', PINK = '#E0566F';
 const HANDLE = ep.handle || '@ShortyRom';
@@ -208,7 +208,17 @@ function buildScene(s) {
       tweens += `tl.fromTo('#${id}-in', { scale: 1.35, rotation: ${rot * 2} }, { scale: 1, rotation: ${rot}, duration: 0.12, ease: 'back.out(3)' }, ${r3(t0)});\n`;
     });
   }
-  if (!POP) for (const b of s.beats) if (b.line) {
+  const BUBBLES = ep.captions === 'both' || ep.captions === 'bubbles';
+  track.bubbles = [];
+  if (BUBBLES) for (const b of s.beats) if (b.line && b.line.speaker !== 'narrator') {
+    const who = Object.keys(s.actors || {}).find((k) => k === b.line.speaker || (ep.cast[k] || {}).as === b.line.speaker);
+    if (!who) continue;
+    const id = `${sid}-bub${ci++}`, t0 = r3(b.line.start - 0.05), d = r3(b.line.dur + 0.45);
+    track.bubbles.push({ t: t0, dur: d, who, id });
+    html += `<div id="${id}" class="clip bub" data-start="${t0}" data-duration="${d}" data-track-index="3"><div class="bub-in" id="${id}-in">${esc(b.line.text)}</div><div class="bub-tail"></div></div>\n`;
+    tweens += `tl.fromTo('#${id}-in', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: 'back.out(2.4)' }, ${t0});\n`;
+  }
+  if (!POP) for (const b of s.beats) if (b.line && !(BUBBLES && b.line.speaker !== 'narrator' && track.bubbles.length && Object.keys(s.actors || {}).some((k) => k === b.line.speaker || (ep.cast[k] || {}).as === b.line.speaker))) {
     const cs = chunks(b.line.text);
     const total = cs.reduce((n, c) => n + c.length, 0);
     let t = b.line.start;
@@ -307,6 +317,9 @@ function buildScene(s) {
   #${sid}-panel .popw { position: absolute; z-index: 8; left: 0; width: 1080px; top: ${PANEL_H * 0.6 - 60}px; height: 120px; display: flex; align-items: center; justify-content: center; }
   #${sid}-panel .popw-in { font: 400 92px/1 'Luckiest Guy', Nunito, sans-serif; text-transform: uppercase; -webkit-text-stroke: 16px #111; paint-order: stroke fill; letter-spacing: .02em; text-shadow: 0 6px 0 #111; white-space: nowrap; }
   #${sid}-panel .tpop { position: absolute; z-index: 7; }
+  #${sid}-panel .bub { position: absolute; z-index: 8; max-width: 460px; }
+  #${sid}-panel .bub-in { font: 800 30px/1.18 Nunito, sans-serif; color: ${PLUM}; background: #fff; border: 4px solid ${PLUM}; border-radius: 22px; padding: 10px 18px; text-align: center; transform-origin: 50% 100%; box-shadow: 0 5px 0 rgba(42,36,51,.18); text-wrap: balance; }
+  #${sid}-panel .bub-tail { position: absolute; bottom: -14px; left: 40px; width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 16px solid ${PLUM}; }
   #${sid}-panel .tpop-in { font: 400 44px/1 'Luckiest Guy', Nunito, sans-serif; text-transform: uppercase; -webkit-text-stroke: 8px #111; paint-order: stroke fill; white-space: nowrap; }
   #${sid}-panel .inset { position: absolute; z-index: 6; top: 40px; }
   #${sid}-panel .inset.left { left: 40px; } #${sid}-panel .inset.right { right: 40px; }
@@ -433,7 +446,7 @@ const frameStripes = `<template>
 </template>
 `;
 writeFileSync(join(out, 'compositions', 'frame.html'), STRIPES ? frameStripes : frame);
-writeFileSync(join(out, 'frame.json'), JSON.stringify({ style: STRIPES ? 'stripes' : 'paper', nextCard: ep.nextCard !== false }));
+writeFileSync(join(out, 'frame.json'), JSON.stringify({ style: STRIPES ? 'stripes' : 'paper', nextCard: ep.nextCard !== false, partLength: ep.partLength || null }));
 
 const mark = `<template>
 <style>

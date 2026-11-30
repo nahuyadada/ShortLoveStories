@@ -169,6 +169,8 @@
   }
 
   const ITEMS = {
+    cake: `<path d="M-14 8L0 -12L14 8Z" fill="#FFF1D6" stroke="${LINE}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-9 1L9 1" stroke="#F28CA8" stroke-width="3"/><circle cx="0" cy="-10" r="3.2" fill="#E0364F" stroke="${LINE}" stroke-width="1.6"/>`,
+    test: `<rect x="-12" y="-15" width="24" height="30" rx="2" fill="#FFFFFF" stroke="${LINE}" stroke-width="2.2"/><path d="M-8 -6H8M-8 0H6M-8 6H8" stroke="#B9D3EE" stroke-width="2"/><text x="3" y="-7" font-family="Nunito, sans-serif" font-weight="900" font-size="11" fill="#E0364F" text-anchor="middle">31</text><circle cx="3" cy="-11" r="8" fill="none" stroke="#E0364F" stroke-width="1.8"/>`,
     charm: `<rect x="-9" y="-10" width="18" height="24" rx="4" fill="#F28CA8" stroke="${LINE}" stroke-width="2.2"/><path d="M-9 -3H9" stroke="#FFD36B" stroke-width="2.4"/><path d="M0 -10Q-4 -18 0 -20Q4 -18 0 -10" fill="none" stroke="#FFD36B" stroke-width="2.4"/><path d="M-3 3H3M0 0V8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
     coffee: `<path d="M-9 -10H9L7 14H-7Z" fill="#FFF6E8" stroke="${LINE}" stroke-width="2.2" stroke-linejoin="round"/><rect x="-11" y="-15" width="22" height="6" rx="2" fill="#8B5E3C" stroke="${LINE}" stroke-width="2.2"/><rect x="-8" y="-1" width="16" height="7" fill="#C9A27A"/>`,
     diary: `<rect x="-15" y="-12" width="30" height="24" rx="3" fill="#6B8FD0" stroke="${LINE}" stroke-width="2.2"/><path d="M0 -12V12" stroke="${LINE}" stroke-width="2"/><path d="M-11 -6H-4M-11 -1H-5M4 -6H11M5 -1H11" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,

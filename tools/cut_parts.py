@@ -20,6 +20,9 @@ timing = json.load(open(f"{ep}/build/story/timing.json"))
 src = f"{ep}/out/story.mp4"
 total = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src]))
 MIN, MAX, TARGET = 61.0, 90.0, 80.0
+_fj = f"{ep}/build/story/frame.json"
+if os.path.exists(_fj) and json.load(open(_fj)).get("partLength"):  # ep.partLength: [min, max] seconds (new long format: [240, 300])
+    MIN, MAX = map(float, json.load(open(_fj))["partLength"]); TARGET = MIN + (MAX - MIN) * 0.7
 
 cands = []  # (time, score)
 for sc in timing:

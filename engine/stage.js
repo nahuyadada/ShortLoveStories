@@ -570,6 +570,48 @@
       return { shots: { wide: { pos: [0, 1.9, 7.6], at: [0, 1.3, -1.0] } }, update() {} };
     },
 
+    // a rich family's study: tall bookshelves, a huge window with curtains, a chandelier, a desk for two, a whiteboard
+    study(b, M) {
+      const night = M === MOODS.night || M === MOODS.lamp;
+      b.box(14, 0.2, 10, 0x8A5A3C, 0, -0.1, 0, { cast: false });
+      for (let i = -7; i <= 7; i++) b.box(0.02, 0.01, 10, 0x74492F, i * 0.7, 0.005, 0, { cast: false, outline: 0 });
+      b.flat(5.2, 3.0, 0x7A2E3A, 0, 0.012, 0.2, {});                                       // red rug
+      b.flat(4.8, 2.6, 0xA8434F, 0, 0.014, 0.2, {});
+      b.box(14, 4.6, 0.2, 0xEDE3D0, 0, 2.3, -3.0, { cast: false, outline: 0 });              // back wall
+      b.box(14, 0.9, 0.08, 0xD8C8AA, 0, 0.45, -2.88, { cast: false, outline: 0.012 });       // wainscot
+      // bookshelves left and right
+      for (const x of [-4.3, 4.3]) {
+        b.box(2.4, 3.6, 0.5, 0x5A3A26, x, 1.8, -2.65);
+        for (let r = 0; r < 5; r++) {
+          b.box(2.2, 0.06, 0.44, 0x4A2E1E, x, 0.4 + r * 0.7, -2.62, { outline: 0 });
+          for (let c = 0; c < 9; c++) { const col = [0x8C2F39, 0x2E5D7A, 0xC99A3B, 0x3C6E47, 0x6B4A8C][(r * 3 + c + (x > 0 ? 2 : 0)) % 5]; b.box(0.18, 0.5, 0.3, col, x - 0.95 + c * 0.235, 0.68 + r * 0.7, -2.6, { outline: 0.006 }); }
+        }
+      }
+      // big window with curtains
+      b.box(2.8, 2.6, 0.06, 0x6B4A34, 0, 2.2, -2.88);
+      b.box(2.6, 2.4, 0.04, night ? 0x1E2A4A : M.window, 0, 2.2, -2.84, { outline: 0, material: basic(night ? 0x1E2A4A : M.window) });
+      b.box(0.06, 2.4, 0.05, 0x6B4A34, 0, 2.2, -2.82, { outline: 0 }); b.box(2.6, 0.06, 0.05, 0x6B4A34, 0, 2.2, -2.82, { outline: 0 });
+      for (const x of [-1.7, 1.7]) b.box(0.6, 3.2, 0.14, 0xB8434F, x, 2.0, -2.76);
+      // chandelier
+      b.cyl(0.02, 0.8, 0xC9A23B, 0, 4.0, -0.6, { outline: 0 });
+      b.cyl(0.5, 0.12, 0xC9A23B, 0, 3.55, -0.6, { outline: 0.01 });
+      for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), basic(0xFFF1C9)); bulb.position.set(Math.cos(a) * 0.48, 3.66, -0.6 + Math.sin(a) * 0.48); b.g.add(bulb); }
+      const ch = new THREE.PointLight(0xffe7b8, night ? 0.6 : 0.25, 7); ch.position.set(0, 3.3, -0.4); b.g.add(ch);
+      // the study desk (in front of them) and a whiteboard
+      b.box(2.8, 0.1, 0.9, 0x6B4A34, 0, 0.95, 1.1); for (const dx of [-1.3, 1.3]) b.box(0.1, 0.9, 0.8, 0x5A3A26, dx, 0.45, 1.1);
+      b.box(0.5, 0.06, 0.36, 0xFFFDF4, -0.55, 1.03, 1.05, { outline: 0.006 }); b.box(0.5, 0.06, 0.36, 0xFFFDF4, 0.5, 1.03, 1.1, { outline: 0.006 });
+      b.box(1.8, 1.1, 0.06, 0xFFFFFF, 2.2, 2.0, -2.82, { outline: 0.012 }); b.box(1.9, 1.2, 0.04, 0x8C8F96, 2.2, 2.0, -2.86, { outline: 0 });
+      return {
+        shots: {
+          wide: { pos: [0, 2.2, 6.6], at: [0, 1.4, -0.8] },
+          desk: { pos: [0.4, 1.55, 2.6], at: [0, 1.0, 1.0] },
+          window: { pos: [0.3, 2.1, 0.9], at: [0, 2.2, -2.8] },
+          board: { pos: [1.9, 1.9, 0.8], at: [2.2, 2.0, -2.8] },
+        },
+        update() {},
+      };
+    },
+
     // a small hilltop shrine: torii gate, stone path, lanterns, a rack of wish boards, an offering box
     shrine(b, M) {
       const night = M === MOODS.night;
@@ -1026,6 +1068,18 @@
             T.sp.position.y = headOf(a.kit) + 0.54 + Math.sin(t * 2.1 + a.seed) * 0.02;
           }
         }
+      }
+      // speech bubbles (track.bubbles [{ t, dur, who, id }]): the HTML bubble follows the speaker's head on screen
+      for (const bb of tr.bubbles || []) {
+        if (t < bb.t - 0.05 || t >= bb.t + bb.dur + 0.05) continue;
+        const el = document.getElementById(bb.id), a = this.actors[bb.who]; if (!el || !a) continue;
+        const v = new THREE.Vector3(a.g.position.x, a.g.position.y + headOf(a.kit) + 0.42, a.g.position.z).project(this.camera);
+        const W = this.track.width || 1080, H = this.track.height || 608;
+        const bw = el.offsetWidth || 300, bh = el.offsetHeight || 80;
+        const px = Math.max(16, Math.min(W - bw - 16, (v.x * 0.5 + 0.5) * W - bw / 2));
+        const py = Math.max(12, Math.min(H - bh - 140, (-v.y * 0.5 + 0.5) * H - bh));
+        el.style.left = px + 'px'; el.style.top = py + 'px';
+        const tail = el.querySelector('.bub-tail'); if (tail) tail.style.left = Math.max(18, Math.min(bw - 34, (v.x * 0.5 + 0.5) * W - px - 8)) + 'px';
       }
       // inset circle (track.insets [{ t, dur, shot, canvas }]): a second camera's view drawn into a small round canvas
       for (const ins of tr.insets || []) {
