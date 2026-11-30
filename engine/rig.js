@@ -118,14 +118,18 @@
     }
   }
 
-  function brow(type, x, y, r, s, thick) {
-    const k = r / 34, by = y - 10 * k;
+  function brow(type, x, y, r, s, thick, pretty) {
+    const k = r / 34, by = y - (pretty ? 15.5 : 10) * k;
     const inner = x - s * 5 * k, outer = x + s * 6 * k;
     let a, b;
     if (type === 'up') { a = by - 5 * k; b = by - 6 * k; }
     else if (type === 'worried') { a = by; b = by - 5 * k; }
     else if (type === 'angry') { a = by - 5 * k; b = by + 1 * k; }
     else { a = by - 1 * k; b = by - 2 * k; }
+    if (pretty) { // kit.pretty: thin, short, softly curved brows sitting well above the lashes
+      const o2 = x + s * 4.6 * k, i2 = x - s * 3.6 * k, mid = (o2 + i2) / 2;
+      return `<path d="M${f(o2)} ${f(a + 0.6 * k)}Q${f(mid)} ${f(Math.min(a, b) - 1.6 * k)} ${f(i2)} ${f(b)}" stroke="${LINE}" stroke-width="${f(LW * 0.6)}" fill="none" stroke-linecap="round"/>`;
+    }
     return `<path d="M${f(outer)} ${f(a)}L${f(inner)} ${f(b)}" stroke="${LINE}" stroke-width="${f(LW * (thick ? 1.6 : 0.95))}" stroke-linecap="round"/>`;
   }
 
@@ -314,7 +318,7 @@
     const bl = fc.blush || (kit.pretty ? 0.5 : 0);
     if (bl) for (const bx of [x - 0.62 * R, x + 0.62 * R]) s += `<ellipse cx="${f(bx + look * 0.7)}" cy="${f(eyY + 0.3 * R)}" rx="${f(0.22 * R)}" ry="${f(0.12 * R)}" fill="${BLUSH}" opacity="${bl >= 2 ? 0.95 : 0.65}"/>`;
     s += kit.pretty ? prettyEye(fc.eyes, ex1, eyY, R, -1, kit.eyeColor || '#6B4A8C') + prettyEye(fc.eyes, ex2, eyY, R, 1, kit.eyeColor || '#6B4A8C') : eye(fc.eyes, ex1, eyY, R, -1) + eye(fc.eyes, ex2, eyY, R, 1);
-    s += brow(fc.brows, ex1, eyY, R, -1, kit.hair === 'buzz') + brow(fc.brows, ex2, eyY, R, 1, kit.hair === 'buzz');
+    s += brow(fc.brows, ex1, eyY, R, -1, kit.hair === 'buzz', kit.pretty) + brow(fc.brows, ex2, eyY, R, 1, kit.hair === 'buzz', kit.pretty);
     if (kit.glasses) s += `<g fill="#fff" fill-opacity=".18" stroke="${LINE}" stroke-width="${f(LW * 0.85)}"><circle cx="${ex1}" cy="${f(eyY)}" r="${f(0.25 * R)}"/><circle cx="${ex2}" cy="${f(eyY)}" r="${f(0.25 * R)}"/></g><path d="M${f(ex1 + 0.25 * R)} ${f(eyY)}H${f(ex2 - 0.25 * R)}" stroke="${LINE}" stroke-width="${f(LW * 0.85)}"/>`;
     s += mouth(fc.mouth, f(x + look), f(cy + 0.4 * R), R);
     if ((fc.fx || []).includes('tears')) s += [ex1, ex2].map((ex, i) => `<path d="M${f(ex + (i ? 3 : -3))} ${f(eyY + 7)}Q${f(ex + (i ? 6 : -6))} ${f(eyY + 16)} ${f(ex + (i ? 3 : -3))} ${f(eyY + 25)}" stroke="#8FD0F0" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".9"/>`).join('');
