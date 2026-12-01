@@ -25,6 +25,10 @@ export default {
   gaps: { pre: 0.02, post: 0.1, narrator: 0.12 },   // the reference pace: no air between lines
   partLength: [180, 320],         // new long format: parts of about 3-5 minutes (owner's refs run 4-5)
   nextCard: false,
+  post: {
+    hooks: { 1: 'I got hired to tutor the richest girl in school… I got 31 on my last math test 📚💗', 2: 'Her mom found out I failed math. Now I have 17 days to prove it worked 📚💗' },
+    tags: ['#whatif', '#crush', '#lovestory', '#romance', '#richgirl', '#slowburn'],
+  },
   voices: {
     narrator: { kokoro: 'am_liam' },
     sora: { kokoro: 'am_liam' },
