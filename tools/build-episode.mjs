@@ -1,5 +1,6 @@
 // Builds a HyperFrames project for one part of an episode.
 // Usage: node tools/build-episode.mjs episodes/001-the-promise/episode.mjs part1
+//        node tools/build-episode.mjs reels/episodes/<id>/episode.mjs master|part-03   (Love Story Reels)
 // Reads  episodes/<id>/build/vo/manifest.json (from tools/voices.py)
 // Writes episodes/<id>/build/<part>/ (index.html, compositions/, assets/)
 import { pathToFileURL } from 'node:url';
@@ -10,6 +11,12 @@ import { execFileSync } from 'node:child_process';
 
 const [specPath, part = 'part1'] = process.argv.slice(2);
 const ep = (await import(pathToFileURL(resolve(specPath)).href)).default;
+// Love Story Reels episodes (format: 'reels') build a 16:9 master or a 9:16 part: target 'master' | 'part-NN' (tools/lib/reels.mjs)
+if (ep.format === 'reels') {
+  const { buildReels } = await import('./lib/reels.mjs');
+  await buildReels(specPath, ep, part === 'part1' ? 'master' : part);
+  process.exit(0);
+}
 const epDir = dirname(resolve(specPath));
 const voPath = join(epDir, 'build/vo/manifest.json');
 const vo = existsSync(voPath) ? JSON.parse(readFileSync(voPath, 'utf8')) : {};

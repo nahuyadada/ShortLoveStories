@@ -4,6 +4,12 @@ Daily animated "what if" love stories for TikTok and YouTube Shorts. Each video 
 cut at its most gripping moment (roughly the midpoint) so viewers visit the
 profile for the next part.
 
+> **Two channels live in this repo.** Everything below is the **ShortyRom** channel (`episodes/`).
+> The **Love Story Reels** channel ("Open Until 10:15": grounded, serialized, 10-minute 16:9 episodes
+> plus 9:16 parts, made locally on the owner's PC) lives in `reels/` and follows `reels/CLAUDE.md`, whose
+> rules replace the ShortyRom story, length, watermark and upload rules for that channel. Both share
+> `engine/`, `tools/`, `music/` and `sfx/`: keep engine changes backward compatible (ShortyRom builds must not change).
+
 ## Decisions so far
 
 - **Stories:** trope-based originals. Take the moments people love from popular

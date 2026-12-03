@@ -6,3 +6,9 @@ episodes/*/out/work-*/
 episodes/*/out/.*.hf-transaction-*/
 # full-length renders can pass GitHub's 100 MB limit; the cut parts are committed instead
 episodes/*/out/story.mp4
+.local/
+reels/episodes/*/build/
+reels/episodes/*/out/work-*/
+reels/episodes/*/out/.*.hf-transaction-*/
+# Love Story Reels: the 10-minute master passes GitHub's 100 MB limit too; keep it on the PC (out/)
+reels/episodes/*/out/*-full-16x9.mp4

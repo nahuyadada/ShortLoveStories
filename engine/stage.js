@@ -29,6 +29,9 @@
     lamp: { sky: 0x1E2A4A, bg: 0x2a2f4a, hemi: [0xfff1dc, 0x6a5a6a, 0.72], sun: [0xffe6c2, 0.5], window: 0x1E2A4A, tint: 0xfff6ee },
     magic: { sky: 0xB9A2EA, bg: 0xE9D9F6, hemi: [0xf6dcff, 0x6f5a9c, 0.66], sun: [0xffb8e8, 0.7], window: 0xc9b2f2, tint: 0xfbefff, particles: true },
     sepia: { sky: 0xF2C48C, bg: 0xF2C48C, hemi: [0xffe2b8, 0x957556, 0.6], sun: [0xffb36b, 0.72], window: 0xf7c08a, tint: 0xfff0dc },
+    // Love Story Reels presets: warm_10pm (cafe after dark), rainy_night (outdoors in the rain)
+    cafe: { sky: 0x1E2A4A, bg: 0x3A2F38, hemi: [0xffe6c8, 0x5a4a50, 0.72], sun: [0xffd9a8, 0.55], window: 0x1E2A4A, tint: 0xfff3e6 },
+    rainnight: { sky: 0x161D33, bg: 0x161D33, hemi: [0x9aa6d6, 0x2a2440, 0.62], sun: [0xc4ccff, 0.42], window: 0x1E2A4A, tint: 0xd3d8f0, rain: true },
   };
 
   // ---------- small helpers ----------
@@ -148,6 +151,55 @@
       x.fillText('x² + 5x + 6 = 0', 70, 210); x.fillText('(x + 2)(x + 3) = 0', 70, 290);
     }
     const t = new THREE.CanvasTexture(cv); return t;
+  }
+
+
+  // ---------- Love Story Reels helpers: neon sign, wall clock, text boards, rain ----------
+  function canvasTex(w, h, draw) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; draw(cv.getContext('2d'), w, h); const t = new THREE.CanvasTexture(cv); t.anisotropy = 4; return t; }
+  function neonTex(text, on) {
+    return canvasTex(512, 200, (x, w, h) => {
+      x.font = '900 120px Nunito, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.lineJoin = 'round'; x.lineWidth = 16;
+      if (on) { x.shadowColor = '#FF5C93'; x.shadowBlur = 36; x.strokeStyle = '#FF7AA8'; x.strokeText(text, w / 2, h / 2 + 6); x.shadowBlur = 10; x.lineWidth = 6; x.strokeStyle = '#FFE3EE'; x.strokeText(text, w / 2, h / 2 + 6); }
+      else { x.strokeStyle = '#5A4B57'; x.strokeText(text, w / 2, h / 2 + 6); x.lineWidth = 5; x.strokeStyle = '#7B6A77'; x.strokeText(text, w / 2, h / 2 + 6); }
+    });
+  }
+  function boardTex(lines, { bg = '#1B1E27', fg = '#FFC94A', w = 512, h = 160, font = 64 } = {}) {
+    return canvasTex(w, h, (x) => {
+      x.fillStyle = bg; x.fillRect(0, 0, w, h);
+      x.fillStyle = fg; x.font = `800 ${font}px Nunito, system-ui, sans-serif`; x.textBaseline = 'middle';
+      lines.forEach((ln, i) => { x.textAlign = 'center'; x.fillText(ln, w / 2, (h / (lines.length + 1)) * (i + 1)); });
+    });
+  }
+  function drawClock(x, w, time) {
+    const [hh, mm] = String(time || '10:09').split(':').map(Number), c = w / 2, r = w * 0.44;
+    x.clearRect(0, 0, w, w);
+    x.fillStyle = '#FFF8EC'; x.strokeStyle = '#2A2433'; x.lineWidth = w * 0.04; x.beginPath(); x.arc(c, c, r, 0, Math.PI * 2); x.fill(); x.stroke();
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; x.lineWidth = w * (i % 3 ? 0.012 : 0.025); x.beginPath(); x.moveTo(c + Math.sin(a) * r * 0.78, c - Math.cos(a) * r * 0.78); x.lineTo(c + Math.sin(a) * r * 0.9, c - Math.cos(a) * r * 0.9); x.stroke(); }
+    const ha = (((hh % 12) + mm / 60) / 12) * Math.PI * 2, ma = (mm / 60) * Math.PI * 2;
+    x.lineCap = 'round'; x.lineWidth = w * 0.035; x.beginPath(); x.moveTo(c, c); x.lineTo(c + Math.sin(ha) * r * 0.5, c - Math.cos(ha) * r * 0.5); x.stroke();
+    x.lineWidth = w * 0.022; x.beginPath(); x.moveTo(c, c); x.lineTo(c + Math.sin(ma) * r * 0.74, c - Math.cos(ma) * r * 0.74); x.stroke();
+    x.fillStyle = '#E0566F'; x.beginPath(); x.arc(c, c, w * 0.03, 0, Math.PI * 2); x.fill();
+  }
+  // a neon sign with on/off keys (props.sign [{t, on}]); returns update(t)
+  function neonSign(b, text, x, y, z, { w = 1.3, ry = 0, keys = [], light = true } = {}) {
+    const onM = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 0.39), new THREE.MeshBasicMaterial({ map: neonTex(text, true), transparent: true, depthWrite: false, toneMapped: false }));
+    const offM = new THREE.Mesh(onM.geometry, new THREE.MeshBasicMaterial({ map: neonTex(text, false), transparent: true, depthWrite: false }));
+    for (const m of [onM, offM]) { m.position.set(x, y, z); m.rotation.y = ry; b.g.add(m); }
+    const pl = light ? new THREE.PointLight(0xff6f9f, 0, 3.2, 2) : null; if (pl) { pl.position.set(x, y, z + (ry ? 0 : 0.4)); b.g.add(pl); }
+    return (t) => { const k = lastKey(keys, t), on = k ? k.on : true; onM.visible = on; offM.visible = !on; if (pl) pl.intensity = on ? 0.9 + 0.05 * Math.sin(t * 9) : 0; };
+  }
+  // falling rain streaks in a box; positions are a pure function of t
+  function rainField(b, { x0, x1, z0, z1, y0 = 0, y1 = 4.4, n = 240, color = 0xB4C6EC, opacity = 0.5, speed = 7.5 }) {
+    const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false }), geo = new THREE.PlaneGeometry(0.014, 0.38), drops = [];
+    for (let i = 0; i < n; i++) { const m = new THREE.Mesh(geo, mat); m.position.set(x0 + hash(i + 11) * (x1 - x0), 0, z0 + hash(i + 57) * (z1 - z0)); m.rotation.z = 0.07; b.g.add(m); drops.push({ m, ph: hash(i + 101), sp: speed * (0.8 + hash(i + 7) * 0.4) }); }
+    const H = y1 - y0;
+    return (t) => { for (const d of drops) d.m.position.y = y1 - ((d.ph * H + t * d.sp) % H); };
+  }
+  function windowDrops(b, cx, cy, z, w, h, n = 30) {
+    const drops = [];
+    for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.012, 0.14 + hash(i + 3) * 0.12), basic(0x9FB6D9, { transparent: true, opacity: 0.7 })); m.position.set(cx - w / 2 + hash(i + 7) * w, cy, z); b.g.add(m); drops.push({ m, ph: hash(i + 31), sp: 1.6 + hash(i + 3) * 1.4 }); }
+    return (t) => { for (const d of drops) { const u = (d.ph + t * d.sp * 0.6) % 1; d.m.position.y = cy + h / 2 - u * h; } };
   }
 
   // ---------- sets ----------
@@ -714,6 +766,164 @@
         },
       };
     },
+
+    // ===== Love Story Reels sets =====
+    // Tomoshibi cafe at night: corner booth under the clock (left), window with the OPEN sign (middle), counter (right)
+    tomoshibi(b, M, props) {
+      const night = M.window === 0x1E2A4A;
+      b.box(12, 0.2, 10, 0x8A6448, 0, -0.1, 0, { cast: false });
+      for (let i = -7; i <= 7; i++) b.box(0.02, 0.01, 10, 0x74533A, i * 0.8, 0.005, 0, { cast: false, outline: 0 });
+      b.box(12, 4.4, 0.2, 0xE9D8BF, 0, 2.2, -3.1, { cast: false, outline: 0 });
+      b.box(12, 1.0, 0.24, 0x9C6B4A, 0, 0.5, -2.98, { cast: false, outline: 0.02 });
+      b.box(0.2, 4.4, 10, 0xE0CCAE, -5.4, 2.2, 0, { cast: false, outline: 0 });
+      b.box(0.2, 4.4, 10, 0xE0CCAE, 5.4, 2.2, 0, { cast: false, outline: 0 });
+      // window (middle of the back wall) with the night street, rain on the glass and the OPEN sign
+      b.box(2.9, 2.1, 0.12, 0x6B4A36, -1.6, 2.05, -3.02);
+      b.box(2.7, 1.9, 0.04, M.window, -1.6, 2.05, -2.95, { outline: 0, material: basic(night ? 0x1A2238 : M.window) });
+      for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(0.05 + hash(i + 2) * 0.05, 16), basic([0xFFD98A, 0xFFF3D6, 0xF7A1B0][i % 3], { transparent: true, opacity: 0.55 })); m.position.set(-2.8 + hash(i + 5) * 2.4, 1.3 + hash(i + 9) * 0.7, -2.925); b.g.add(m); }
+      b.box(0.06, 1.9, 0.06, 0x6B4A36, -1.6, 2.05, -2.9, { outline: 0 });
+      b.box(2.9, 0.12, 0.4, 0x8E6448, -1.6, 0.98, -2.82);
+      [[-2.6, 0x6E8F5E], [-0.6, 0x7A9C68]].forEach(([px, c]) => { b.cyl(0.12, 0.2, 0xC57B57, px, 1.14, -2.82, { outline: 0.012 }); b.blob(0.17, c, px, 1.34, -2.82); });
+      const signUpd = neonSign(b, 'OPEN', -1.6, 2.45, -2.86, { w: 1.25, keys: props.sign || [] });
+      const dropsUpd = windowDrops(b, -1.6, 2.05, -2.92, 2.6, 1.8, 34);
+      // corner booth under the clock (back left)
+      b.box(1.7, 1.25, 0.32, 0x8E4F4A, -4.5, 0.95, -2.78);
+      b.box(1.7, 0.16, 0.62, 0x9E5C55, -4.5, 0.47, -2.42);
+      b.box(1.7, 0.4, 0.62, 0x6B4A36, -4.5, 0.2, -2.42, { outline: 0.015 });
+      b.box(0.8, 0.06, 0.7, 0xB07A50, -3.25, 0.66, -2.2);
+      b.cyl(0.05, 0.64, 0x4A3A30, -3.25, 0.33, -2.2, { outline: 0.012 });
+      const clockCv = document.createElement('canvas'); clockCv.width = clockCv.height = 256;
+      const clockTex = new THREE.CanvasTexture(clockCv), clockKeys = props.clock || [];
+      const clock = new THREE.Mesh(new THREE.CircleGeometry(0.36, 40), new THREE.MeshBasicMaterial({ map: clockTex, transparent: true }));
+      clock.position.set(-4.5, 2.75, -2.9); b.g.add(clock);
+      b.cyl(0.39, 0.06, 0x6B4A36, -4.5, 2.75, -2.97, { rx: Math.PI / 2, outline: 0.01 });
+      let clockShown = null;
+      // Mr. Sato's table for two by the window
+      b.cyl(0.36, 0.06, 0xB07A50, -1.55, 0.66, -2.1, { outline: 0.015 });
+      b.cyl(0.05, 0.64, 0x4A3A30, -1.55, 0.33, -2.1, { outline: 0.01 });
+      for (const cx of [-2.3, -0.8]) { b.box(0.5, 0.06, 0.46, 0x9C6B4A, cx, 0.44, -2.25); b.box(0.5, 0.6, 0.06, 0x8A5A3B, cx, 0.75, -2.48); for (const dx of [-0.2, 0.2]) b.box(0.05, 0.42, 0.05, 0x4A3A30, cx + dx, 0.21, -2.1, { outline: 0.008 }); }
+      // counter (right) with machine, toaster, cake case, register
+      b.box(4.4, 0.86, 0.6, 0x7A4E36, 2.9, 0.43, -1.75);
+      b.box(4.6, 0.08, 0.74, 0xD9C3A0, 2.9, 0.9, -1.75);
+      b.box(0.55, 0.6, 0.44, 0x9EA3AC, 4.75, 1.24, -1.85);
+      b.box(0.45, 0.1, 0.34, 0x5A5F68, 4.75, 1.55, -1.85, { outline: 0.01 });
+      b.box(0.36, 0.22, 0.28, 0xE8E2D6, 4.15, 1.05, -1.9);
+      b.box(0.5, 0.16, 0.34, 0xF4F1E8, 3.6, 1.0, -1.7);
+      b.box(0.42, 0.26, 0.36, 0x3E4A5E, 1.0, 1.07, -1.85);
+      b.box(0.34, 0.08, 0.06, 0x2A2433, 1.0, 1.0, -1.65, { outline: 0 });
+      b.box(0.22, 0.18, 0.06, 0xFFF3D6, 1.0, 1.23, -1.72, { outline: 0, material: basic(0xFFF3D6) });
+      for (const sx of [0.3, 4.5]) { b.cyl(0.2, 0.08, 0xC9553F, sx, 0.64, -1.0, { outline: 0.012 }); b.cyl(0.04, 0.6, 0x3A3340, sx, 0.3, -1.0, { outline: 0.01 }); }
+      // shelves, Yoko's photo, the menu board behind the counter
+      for (const sy of [2.0, 2.6]) b.box(3.4, 0.06, 0.3, 0x6B4A36, 3.0, sy, -2.92);
+      for (let i = 0; i < 9; i++) b.cyl(0.08, 0.16, [0xF4F1E8, 0xE0566F, 0x9FD3F2, 0xF2C14E][i % 4], 1.6 + i * 0.34, 2.12, -2.9, { outline: 0.008 });
+      for (let i = 0; i < 6; i++) b.cyl(0.1, 0.3, [0xC9A27A, 0xF2C14E, 0x8E5B5B][i % 3], 1.8 + i * 0.5, 2.78, -2.9, { outline: 0.008 });
+      b.box(0.5, 0.62, 0.04, 0x6B4A36, 1.0, 3.3, -2.98, { outline: 0.01 });
+      b.box(0.42, 0.54, 0.02, 0xF2D7A6, 1.0, 3.3, -2.95, { outline: 0, material: basic(0xF2D7A6) });
+      const menu = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.8), new THREE.MeshBasicMaterial({ map: boardTex(['HONEY TOAST', 'COFFEE · COCOA'], { bg: '#2F3A33', fg: '#F4F1E8', font: 46, h: 200 }) }));
+      menu.position.set(3.2, 3.35, -2.97); b.g.add(menu);
+      // pendant lamps
+      for (const [lx, lz] of [[-4.3, -1.7], [-1.6, -1.75], [1.9, -1.6], [3.7, -1.6]]) {
+        b.cyl(0.006, 1.0, 0x2A2433, lx, 3.9, lz, { outline: 0 });
+        const shade = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.3, 20, 1, true), toon(0xE8B85A, { side: THREE.DoubleSide, emissive: new THREE.Color(0xFFC46A), emissiveIntensity: night ? 0.85 : 0.3 }));
+        shade.position.set(lx, 3.3, lz); b.g.add(shade);
+      }
+      for (const [lx, lz] of [[-3.6, -1.2], [2.6, -1.0]]) { const pl = new THREE.PointLight(0xffc98a, night ? 0.7 : 0.25, 6, 2); pl.position.set(lx, 3.0, lz); b.g.add(pl); }
+      // the door (left wall, front)
+      b.box(0.14, 2.5, 1.2, 0x6B4A36, -5.3, 1.25, 0.9);
+      b.box(0.06, 1.2, 0.8, M.window, -5.22, 1.7, 0.9, { outline: 0, material: basic(night ? 0x1A2238 : M.window) });
+      const bell = b.cyl(0.07, 0.1, 0xF2C14E, -5.15, 2.6, 0.4, { outline: 0.01 });
+      return {
+        shots: {
+          wide: { pos: [0, 2.25, 7.3], at: [0, 1.3, -1.6] },
+          counter: { pos: [2.5, 1.7, 2.3], at: [2.5, 1.2, -1.7] },
+          booth: { pos: [-3.7, 1.45, 1.3], at: [-4.2, 1.0, -2.3] },
+          sign: { pos: [-1.6, 2.2, 0.2], at: [-1.6, 2.35, -3.0] },
+          clock: { pos: [-4.5, 2.65, -1.2], at: [-4.5, 2.72, -3.0] },
+          register: { pos: [1.2, 1.6, -0.6], at: [1.0, 1.05, -1.8] },
+          door: { pos: [-2.6, 1.6, 2.8], at: [-5.3, 1.4, 0.8] },
+          table: { pos: [-1.55, 1.5, 1.3], at: [-1.55, 0.95, -2.1] },
+        },
+        update(t) {
+          signUpd(t); dropsUpd(t);
+          const ck = lastKey(clockKeys, t), time = ck ? ck.time : '10:09';
+          if (time !== clockShown) { drawClock(clockCv.getContext('2d'), 256, time); clockTex.needsUpdate = true; clockShown = time; }
+          bell.rotation.z = 0;
+        },
+      };
+    },
+    // the street outside Tomoshibi on a rainy night: cafe front with the OPEN sign, steps, vending machine, streetlamp
+    street(b, M, props) {
+      b.box(16, 0.2, 12, 0x2B2F3A, 0, -0.12, 1.5, { cast: false });
+      b.box(16, 0.16, 3.4, 0x575B68, 0, -0.02, -1.0, { cast: false, outline: 0.015 });
+      for (let i = -4; i <= 4; i++) b.box(0.6, 0.012, 0.1, 0xE8E4DC, i * 1.9, 0.0, 2.4, { cast: false, outline: 0, material: basic(0xB8BCC4) });
+      // puddles that catch the warm window and the pink sign
+      [[-1.4, 0.4, 0xFF8FB3], [1.8, 1.2, 0xFFD59A], [-3.6, 1.6, 0x8FA3D9]].forEach(([px, pz, c], i) => { const m = b.flat(1.2 + i * 0.3, 0.5, c, px, 0.075, pz, { basic: true }); m.material.transparent = true; m.material.opacity = 0.32; });
+      // building with the cafe front
+      b.box(16, 5.0, 0.3, 0x5A4A48, 0, 2.5, -2.7, { cast: false, outline: 0 });
+      b.box(3.4, 2.3, 0.14, 0x3A2A22, -1.1, 1.75, -2.52);
+      b.box(3.2, 2.1, 0.04, 0xFFD59A, -1.1, 1.75, -2.44, { outline: 0, material: basic(0xFFC98A) });
+      for (let i = 0; i < 3; i++) b.box(0.5, 0.9, 0.02, 0xE0A86A, -2.3 + i * 1.2, 1.2, -2.41, { outline: 0, material: basic(0xE7AE72) });
+      b.box(1.2, 2.4, 0.14, 0x3A2A22, 1.55, 1.3, -2.52);
+      b.box(0.8, 1.4, 0.04, 0xFFD59A, 1.55, 1.6, -2.44, { outline: 0, material: basic(0xFFC98A) });
+      b.box(1.6, 0.16, 0.5, 0x6E6A70, 1.55, 0.16, -2.25); b.box(1.6, 0.16, 0.3, 0x6E6A70, 1.55, 0.32, -2.4);
+      const awn = b.box(5.2, 0.12, 1.0, 0x2F5D50, -0.2, 3.15, -2.15); awn.rotation.x = 0.28;
+      const name = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.42), new THREE.MeshBasicMaterial({ map: boardTex(['TOMOSHIBI'], { bg: '#2F5D50', fg: '#FFF3D6', font: 64, h: 112 }) }));
+      name.position.set(-0.2, 3.32, -2.52); b.g.add(name);
+      const signUpd = neonSign(b, 'OPEN', -1.1, 2.4, -2.4, { w: 1.3, keys: props.sign || [] });
+      const warm = new THREE.PointLight(0xffc27a, 0.9, 6, 2); warm.position.set(-0.4, 1.6, -1.2); b.g.add(warm);
+      // vending machine and streetlamp
+      b.box(0.9, 1.9, 0.7, 0xE8E4DC, 4.3, 0.95, -2.1);
+      b.box(0.72, 1.1, 0.04, 0xBFE3F5, 4.3, 1.25, -1.74, { outline: 0, material: basic(0xCFEFFF) });
+      for (let i = 0; i < 6; i++) b.box(0.1, 0.2, 0.02, [0xE0566F, 0xF2C14E, 0x2F5D50][i % 3], 4.05 + (i % 3) * 0.25, 1.5 - Math.floor(i / 3) * 0.4, -1.71, { outline: 0, material: basic([0xE0566F, 0xF2C14E, 0x2F5D50][i % 3]) });
+      const vl = new THREE.PointLight(0xbfe8ff, 0.6, 3, 2); vl.position.set(4.3, 1.3, -1.2); b.g.add(vl);
+      b.cyl(0.06, 4.0, 0x3A3F46, -4.6, 2.0, -1.6, { outline: 0.015 });
+      const lampHead = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 12), basic(0xFFF1C9, { toneMapped: false })); lampHead.position.set(-4.6, 4.0, -1.6); b.g.add(lampHead);
+      const sl = new THREE.PointLight(0xfff1c9, 0.8, 7, 2); sl.position.set(-4.6, 3.8, -1.2); b.g.add(sl);
+      const rainUpd = rainField(b, { x0: -8, x1: 8, z0: -2.2, z1: 4.0, n: 320 });
+      return {
+        shots: {
+          wide: { pos: [0, 1.9, 7.0], at: [0, 1.35, -1.6] },
+          sign: { pos: [-1.1, 2.0, 0.6], at: [-1.1, 2.25, -2.6] },
+          steps: { pos: [1.4, 1.1, 1.5], at: [1.55, 0.55, -2.2] },
+          vending: { pos: [3.4, 1.6, 0.8], at: [4.3, 1.3, -2.0] },
+        },
+        update(t) { signUpd(t); rainUpd(t); },
+      };
+    },
+    // a small commuter platform at night: canopy, bench, departure board for the 10:32, rain over the tracks
+    platform(b, M, props) {
+      b.box(16, 0.4, 4.6, 0x8A8D96, 0, -0.2, 0.4, { cast: false });
+      b.flat(16, 0.3, 0xF2C14E, 0, 0.005, -1.45, { basic: true });
+      b.box(16, 0.2, 4, 0x3E3A3A, 0, -0.95, -4.0, { cast: false, outline: 0 });
+      for (const rz of [-3.3, -4.4]) b.box(16, 0.08, 0.1, 0x9EA3AC, 0, -0.8, rz, { outline: 0.01 });
+      b.box(16, 1.2, 0.1, 0x4A4E58, 0, -0.6, -1.85, { cast: false, outline: 0 });
+      // city lights beyond the tracks
+      for (let i = 0; i < 34; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(0.06 + hash(i + 1) * 0.08, 14), basic([0xFFD98A, 0xFFF3D6, 0x9FD3F2, 0xF7A1B0][i % 4], { transparent: true, opacity: 0.6 })); m.position.set(-9 + hash(i + 3) * 18, 0.2 + hash(i + 8) * 2.4, -9); b.g.add(m); }
+      // canopy + pillars + light strips
+      b.box(16, 0.16, 4.0, 0xD9D6CF, 0, 3.3, 0.2, { outline: 0.015 });
+      for (const px of [-5.2, 4.0]) b.box(0.24, 3.3, 0.24, 0x6E7480, px, 1.65, -0.9);
+      for (const lx of [-3.2, 2.6]) b.box(2.0, 0.05, 0.16, 0xFFFFFF, lx, 3.2, 0.0, { outline: 0, material: basic(0xF8FBFF) });
+      const pl = new THREE.PointLight(0xe8f0ff, 0.7, 8, 2); pl.position.set(0, 3.0, 0.6); b.g.add(pl);
+      // bench
+      b.box(1.8, 0.1, 0.5, 0x3E6FA8, 2.2, 0.46, -0.6); b.box(1.8, 0.5, 0.08, 0x35609A, 2.2, 0.78, -0.82);
+      for (const d of [-0.75, 0.75]) b.box(0.08, 0.42, 0.42, 0x3A3F46, 2.2 + d, 0.21, -0.6, { outline: 0.01 });
+      // departure board and station name
+      const board = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.5), new THREE.MeshBasicMaterial({ map: boardTex([String((props.departures && props.departures[0] && props.departures[0].text) || '22:32  LOCAL')]), toneMapped: false }));
+      board.position.set(-1.8, 2.75, -0.3); b.g.add(board);
+      b.box(1.7, 0.6, 0.06, 0x2A2433, -1.8, 2.75, -0.34, { outline: 0.01 });
+      b.box(0.02, 0.4, 0.02, 0x2A2433, -1.8, 3.15, -0.34, { outline: 0 });
+      const st = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.36), new THREE.MeshBasicMaterial({ map: boardTex(['SAKURAGAWA'], { bg: '#F4F1E8', fg: '#2A2433', font: 56, h: 120 }) }));
+      st.position.set(4.0, 2.2, -0.77); b.g.add(st);
+      const rainUpd = rainField(b, { x0: -8, x1: 8, z0: -4.6, z1: -1.9, y0: -0.9, y1: 4.0, n: 240 });
+      return {
+        shots: {
+          wide: { pos: [0, 1.9, 6.8], at: [0, 1.25, -1.0] },
+          board: { pos: [-1.8, 2.2, 1.7], at: [-1.8, 2.6, -0.3] },
+          bench: { pos: [2.2, 1.25, 2.6], at: [2.2, 0.85, -0.6] },
+        },
+        update(t) { rainUpd(t); },
+      };
+    },
   };
 
   // ---------- the stage ----------
@@ -734,9 +944,10 @@
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       this.scene = new THREE.Scene();
       this.camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 120);
+      this.aspect = W / H; // < 1.2 = vertical frame (9:16 Shorts): responsive framing in shotPose
       const M = MOODS[track.mood] || MOODS.day;
       this.mood = M;
-      this.scene.background = new THREE.Color(['classroom', 'train', 'konbini', 'bedroom', 'livingroom', 'cafe', 'hallway'].includes(track.set) ? M.bg : M.sky);
+      this.scene.background = new THREE.Color(['classroom', 'train', 'konbini', 'bedroom', 'livingroom', 'cafe', 'hallway', 'tomoshibi'].includes(track.set) ? M.bg : M.sky);
       const world = new THREE.Group(); this.scene.add(world);
       this.hemi = new THREE.HemisphereLight(M.hemi[0], M.hemi[1], M.hemi[2]); world.add(this.hemi);
       const sun = new THREE.DirectionalLight(M.sun[0], M.sun[1]);
@@ -748,10 +959,11 @@
       this.actors = {};
       for (const [key, a] of Object.entries(track.actors || {})) {
         const g = new THREE.Group();
+        const CS = track.cardScale || 1;
         // puppet: three layers drawn by the rig (back hair, body, head). The head and back hair hang
         // from a neck pivot so the head can tilt, nod and react on its own.
         const mkLayer = () => {
-          const cv = document.createElement('canvas'); cv.width = 400; cv.height = 560;
+          const cv = document.createElement('canvas'); cv.width = Math.round(400 * CS); cv.height = Math.round(560 * CS); // CS: track.cardScale (1 = ShortyRom)
           const tex = new THREE.CanvasTexture(cv); tex.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
           const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.04 }); mat.color.setHex(M.tint);
           return { cv, ctx: cv.getContext('2d'), tex, mat, mesh: new THREE.Mesh(new THREE.PlaneGeometry(CARD_W, CARD_H), mat), shown: null };
@@ -872,10 +1084,12 @@
     within(ranges, t) { return (ranges || []).some(([a, b]) => t >= a && t < b); }
     shotPose(name, t) {
       const set = this.set.shots[name];
+      const portrait = this.aspect < 1.2;
       if (typeof set === 'function') return set(t);
-      if (set) return set;
+      // vertical frames: the set's 'wide' becomes a full-body group shot of everyone on screen (same blocking, no re-staging)
+      if (set && !(portrait && name === 'wide' && Object.keys(this.actors).length)) return set;
       const vis = Object.entries(this.actors).filter(([, a]) => !this.within(a.hide, t)).map(([k, a]) => ({ k, a, p: this.actorPos(a, t) }));
-      const headY = (a) => headOf(a.kit);
+      const headY = (a) => headOf(a.kit) + (a.y || 0); // raised actors (a.y) keep their head in frame
       const pick = (keys) => vis.filter((v) => keys.includes(v.k));
       let group = vis;
       if (name.startsWith('two:')) group = pick(name.slice(4).split(','));
@@ -901,9 +1115,17 @@
       const hy = group.reduce((s, v) => s + headY(v.a), 0) / group.length;
       const lift = group.some((v) => v.a.timer && v.a.timer.length) ? 0.16 : 0;
       if (group.length === 1) return { pos: [cx + 0.35, hy + 0.12 + lift, cz + 2.35 + lift], at: [cx, hy - 0.12 + lift, cz] };
-      const spread = Math.abs(group[0].p.x - group[group.length - 1].p.x);
-      const dist = 2.6 + spread * 1.1;
-      return { pos: [cx + 0.15, hy + 0.3 + lift, cz + dist + lift], at: [cx, hy - 0.32 + lift, cz] };
+      const xs = group.map((v) => v.p.x), spread = portrait ? Math.max(...xs) - Math.min(...xs) : Math.abs(group[0].p.x - group[group.length - 1].p.x);
+      let dist = 2.6 + spread * 1.1;
+      let mx = cx;
+      if (portrait) {
+        // fit everyone across the narrow frame: half-width of the group (+ a body) over the horizontal half-FOV
+        mx = (Math.max(...xs) + Math.min(...xs)) / 2;
+        const tanH = Math.tan((17 * Math.PI) / 180) * this.aspect;
+        dist = Math.max(dist, (spread / 2 + 0.62) / tanH);
+        if (name === 'wide') return { pos: [mx, hy + 0.55, cz + dist + 0.4], at: [mx, hy - 0.5, cz] };
+      }
+      return { pos: [mx + 0.15, hy + 0.3 + lift, cz + dist + lift], at: [mx, hy - 0.32 + lift, cz] };
     }
     render(t) {
       const tr = this.track;
@@ -963,7 +1185,7 @@
         a.g.visible = !hidden;
         if (hidden) continue;
         let { x, z, moving } = this.actorPos(a, t);
-        let y = 0, scale = 1;
+        let y = a.y || 0, scale = 1;
         if (this.within(a.bus, t) && this.set.busX) { x = this.set.busX(t) + 0.8; z = -2.05; y = 0.55; scale = 0.82; }
         a.shadow.visible = y === 0;
         const fk = lastKey(a.faces, t) || { t: -9, expr: 'neutral' };
@@ -991,7 +1213,7 @@
           const Ly = a.layers[layer], sk = key + ':' + this.layerKey(layer, fk.expr, pk.pose, talk, blink, ik.item);
           if (Ly.shown === sk) continue;
           const img = this.images.get(sk) || this.images.get(key + ':' + this.layerKey(layer, fk.expr, 'down', 0, blink, null));
-          if (img) { Ly.ctx.clearRect(0, 0, 400, 560); Ly.ctx.drawImage(img, 0, 0, 400, 560); Ly.tex.needsUpdate = true; }
+          if (img) { const cw = Ly.cv.width, ch = Ly.cv.height; Ly.ctx.clearRect(0, 0, cw, ch); Ly.ctx.drawImage(img, 0, 0, cw, ch); Ly.tex.needsUpdate = true; }
           Ly.shown = sk;
         }
         // acting: anticipation before a face change, stretch-and-settle after it

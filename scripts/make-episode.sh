@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Builds a whole episode (every part in its spec) from the spec, unattended.
 #   bash scripts/make-episode.sh episodes/<id>
+#   bash scripts/make-episode.sh reels/episodes/<id> [--master|--shorts|--all]   (Love Story Reels -> tools/make-reels.mjs)
 # Steps: voices (VoxCPM2) -> Whisper check (redo bad lines with new seeds, twice)
 #        -> build each part (>= 65 s) -> render each part -> loudness check -> credits.
 # Outputs: episodes/<id>/out/partN.mp4 and partN-credits.txt for every part
@@ -12,6 +13,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 EP="${1:?usage: scripts/make-episode.sh episodes/<id>}"
 SPEC="$EP/episode.mjs"
+# Love Story Reels episodes (format: 'reels') run the local, cross-platform orchestrator:
+#   bash scripts/make-episode.sh reels/episodes/<id> [--master | --shorts | --all]   (default --master)
+if grep -q "format: 'reels'" "$SPEC" 2>/dev/null; then exec node tools/make-reels.mjs "$@"; fi
 VOX_PY="${VOX_PY:-/opt/slsvx/bin/python}"
 KOKORO_DIR="${KOKORO_DIR:-/opt/kokoro}"
 HF="node $(pwd)/.claude/skills/hyperframes/scripts/plugin-cli.mjs"

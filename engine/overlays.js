@@ -191,3 +191,31 @@ export function handsTouch() {
 export function candleOut() {
   return FULL(`<rect y="470" width="1080" height="138" fill="#3A2A20"/>${candle(400, 540, 230, false)}${candle(680, 540, 190)}`, '#120E0C');
 }
+
+// ---- Love Story Reels close-ups (shown in the dimmed overlay box) ----
+// a yellow sticky note in a plastic sleeve; hidden: true blurs the handwriting (the secret stays secret)
+export function stickyNote({ lines = [], hidden = false, sleeve = true } = {}) {
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const text = hidden
+    ? [0, 1, 2, 3].map((k) => `<path d="M250 ${150 + k * 52}H${560 - (k % 2) * 90}" stroke="#7A6A4A" stroke-width="14" stroke-linecap="round" opacity=".35" filter="url(#blur)"/>`).join('')
+    : lines.map((l, k) => `<text x="380" y="${160 + k * 52}" text-anchor="middle" font-family="'Patrick Hand', 'Comic Sans MS', cursive" font-size="40" fill="#4A3E2A">${esc(l)}</text>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470"><defs><filter id="blur"><feGaussianBlur stdDeviation="5"/></filter></defs>
+  <g transform="rotate(-3 380 235)">${sleeve ? `<rect x="180" y="40" width="400" height="400" rx="14" fill="#EAF2FA" fill-opacity=".5" stroke="${PLUM}" stroke-width="4"/>` : ''}
+  <rect x="200" y="70" width="360" height="340" rx="6" fill="#FFE27A" stroke="${PLUM}" stroke-width="5"/>
+  <rect x="200" y="70" width="360" height="40" fill="#F5D35C"/>${text}
+  ${sleeve ? `<path d="M210 60L560 60" stroke="#fff" stroke-width="6" opacity=".6" stroke-linecap="round"/>` : ''}</g></svg>`;
+}
+
+// a phone lock screen with one voicemail notification
+export function voicemail({ from = 'Grandma', count = 1, time = '10:31', label = null } = {}) {
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 0 680 470">
+  <rect x="200" y="6" width="360" height="460" rx="40" fill="${PLUM}"/>
+  <rect x="214" y="20" width="332" height="432" rx="30" fill="#2C3552"/>
+  <text x="380" y="120" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="72" fill="#fff">${esc(time)}</text>
+  <rect x="236" y="190" width="288" height="96" rx="22" fill="#F4F1F8" opacity=".95"/>
+  <circle cx="276" cy="238" r="22" fill="#3FA39A"/><path d="M266 238a10 10 0 1 0 0.1 0M286 238a10 10 0 1 0 0.1 0M266 248H286" stroke="#fff" stroke-width="4" fill="none"/>
+  <text x="312" y="228" font-family="Nunito, sans-serif" font-weight="900" font-size="24" fill="${PLUM}">${esc(from)}</text>
+  <text x="312" y="260" font-family="Nunito, sans-serif" font-weight="700" font-size="21" fill="#6A6478">${esc(label || `Voicemail (${count})`)}</text>
+</svg>`;
+}

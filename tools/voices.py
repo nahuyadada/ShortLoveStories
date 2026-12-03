@@ -10,6 +10,11 @@ Usage (from the repo root, with the VoxCPM2 venv python):
 Kokoro must be importable by the same python (the voice venv has it).
 Writes <out_dir>/<line-id>.wav (48 kHz mono) and <out_dir>/manifest.json with each
 line's duration and a 15 fps loudness envelope (0..1) used for mouth movement.
+
+Love Story Reels (lines JSON from a format:'reels' episode) adds:
+  refs: { <kokoro voice>: <path> }  locked reference clips (reels/series/voices/); made once with Kokoro if missing
+  voice.seed                        the character's locked VoxCPM2 seed (retries use seed+12, seed+26)
+Env: VOX_DEVICE=cpu|cuda|mps (default cpu), VOX_THREADS (default all cores).
 """
 import json, os, re, subprocess, sys, time
 import numpy as np, soundfile as sf
@@ -31,7 +36,12 @@ REF_TEXT = (
 
 # 1. Kokoro reference clips, one per base voice (made with the system python).
 kokoro_voices = sorted({v["kokoro"] for v in data["voices"].values()})
-missing = [v for v in kokoro_voices if not os.path.exists(f"{ref_dir}/{v}.wav")]
+refs = data.get("refs") or {}
+ref_path = lambda v: refs.get(v) or f"{ref_dir}/{v}.wav"
+for v in kokoro_voices:
+    if refs.get(v):
+        os.makedirs(os.path.dirname(refs[v]), exist_ok=True)
+missing = [v for v in kokoro_voices if not os.path.exists(ref_path(v))]
 if missing:
     code = (
         "import sys, soundfile as sf\n"
@@ -42,14 +52,17 @@ if missing:
         "    sf.write(sys.argv[2] + '/' + v + '.wav', a, sr)\n"
     )
     subprocess.run([sys.executable, "-I", "-c", code, kokoro_dir, ref_dir, REF_TEXT, *missing], check=True)
+    for v in missing:  # locked clips live with the series (reels/series/voices/), not in the build folder
+        if refs.get(v):
+            os.replace(f"{ref_dir}/{v}.wav", refs[v])
 
 # 2. VoxCPM2
 import torch
 from voxcpm import VoxCPM
 
-torch.set_num_threads(os.cpu_count() or 4)
+torch.set_num_threads(int(os.environ.get("VOX_THREADS") or os.cpu_count() or 4))
 t0 = time.time()
-model = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False, device="cpu")
+model = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False, device=os.environ.get("VOX_DEVICE", "cpu"))
 SR = getattr(model.tts_model, "sample_rate", 48000)
 print(f"VoxCPM2 loaded in {time.time() - t0:.0f}s (sr {SR})", flush=True)
 
@@ -83,11 +96,12 @@ for line in data["lines"]:
         continue
     if lid in manifest and not only and os.path.exists(f"{out_dir}/{lid}.wav"):
         continue
-    ref = f"{ref_dir}/{voice['kokoro']}.wav"
+    ref = ref_path(voice["kokoro"])
     expected = max(0.8, words(text) / 2.6)  # seconds at ~156 wpm
     best = None
     base = int(os.environ.get("VOICE_SEED_BASE", "0"))
-    for attempt, seed in enumerate((11 + base, 23 + base, 37 + base)):
+    s0 = int(voice.get("seed", 11))
+    for attempt, seed in enumerate((s0 + base, s0 + 12 + base, s0 + 26 + base)):
         torch.manual_seed(seed)
         t = time.time()
         wav = np.asarray(model.generate(text=text, reference_wav_path=ref, cfg_value=2.0, inference_timesteps=10), dtype=np.float32)
