@@ -71,4 +71,4 @@ for (const v of new Set(Object.values(cast).map((x) => x.kokoro))) console.log(`
 // 4. HyperFrames renderer (Chrome)
 const HF = join(ROOT, '.claude/skills/hyperframes/scripts/plugin-cli.mjs');
 if (!CHECK) sh(process.execPath, [HF, 'browser', 'ensure']);
-console.log('\nReady. Make an episode with:\n  node tools/make-reels.mjs reels/episodes/001-open-until-1015 --all' + (CUDA ? '\n  (set VOX_DEVICE=cuda first to use the GPU)' : ''));
+console.log('\nReady. Make an episode with:\n  node tools/make-reels.mjs reels/episodes/001-room-402-403 --all' + (CUDA ? '\n  (set VOX_DEVICE=cuda first to use the GPU)' : ''));

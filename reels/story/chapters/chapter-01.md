@@ -24,7 +24,7 @@ hook: cliffhanger
 mode: ""
 date: ""
 time: ""
-word-count: 1781
+word-count: 2063
 ---
 
 # Chapter 1: Room 402 and 403
@@ -69,6 +69,9 @@ Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 mi
 **MAYA:** Oh. Want one? Lemon.
 **ETHAN:** No. Thanks. I'm good.
 **ETHAN (thinks):** I wanted one.
+**MAYA:** You always sit in the third row.
+**ETHAN:** Good view.
+**ETHAN (thinks):** Of the board. A good view of the board. *(of the board)*
 **MAYA:** The dryer on Floor Four ate my coins again. I swear it hates me.
 **ETHAN (thinks):** Floor Four. Room four-oh-three. Don't ask how I know. I don't know how I know. *(room 403)*
 **ETHAN (thinks):** That's us. Pens. About a hundred words, all semester. I counted. *(words so far: 104)*
@@ -80,6 +83,8 @@ Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 mi
 **ETHAN (thinks):** Tonight was my one night off. The ceiling had other plans.
 *(drip. drip. splash.)*
 **ETHAN:** No. No, no, no. My notes.
+**ETHAN (thinks):** I moved my notes to the bed. The bed was also wet. *(the bed: also wet)*
+**ETHAN:** Okay. It's fine. It's fine.
 **ETHAN (thinks):** New room. Four-oh-two.
 **ETHAN (thinks):** Floor four.
 **ETHAN (thinks):** Floor. Four. *(next to 403)*
@@ -91,6 +96,7 @@ Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 mi
 **ETHAN (thinks):** Four-oh-two. Right next to four-oh-three.
 **ETHAN (thinks):** Don't think about it. It's midnight. She's asleep.
 **ETHAN (thinks):** Just walk past her door. Like a normal person.
+**ETHAN (thinks):** My heart is doing something illegal.
 *(door 403 opens)*
 *(collision)*
 *(both catch the basket)*
@@ -111,6 +117,10 @@ Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 mi
 **ETHAN (thinks):** Seven words. Four of them about plumbing. Very smooth. *(smooth)*
 **MAYA:** Oh no! Are you okay? Is your stuff okay?
 **ETHAN:** It's one box. It's fine.
+**MAYA:** Wait. That's everything you own?
+**ETHAN:** Yes.
+**MAYA:** That's so sad.
+**ETHAN:** It's efficient.
 **MAYA:** Which room did they give you?
 *(he nods at 402)*
 **ETHAN:** Four-oh-two.
@@ -145,6 +155,9 @@ Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 mi
 **ETHAN:** My old floor had the same one.
 **MAYA:** You're like a dryer whisperer.
 **ETHAN:** I've been called worse.
+**MAYA:** Don't look at my laundry.
+**ETHAN:** I'm looking at the wall.
+**ETHAN (thinks):** Great wall. Gray. A little damp. Mostly wall.
 **ETHAN (thinks):** Okay. She's set. Say goodnight. Leave like a normal person.
 **ETHAN:** Okay. Goodnight.
 *(thunder)*
@@ -178,6 +191,10 @@ Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 mi
 **MAYA:** My mom calls every night at nine. I let it ring. If I pick up, I cry, and then she worries.
 **ETHAN:** Where's home?
 **MAYA:** Six hours by bus. A town with one traffic light. Do not tell anyone I miss it.
+**MAYA:** What about you? Where's home for you?
+**ETHAN:** Wherever the box is.
+**MAYA:** Ethan. That's the saddest thing anyone has ever said to me.
+**ETHAN:** It sounded better in my head.
 **ETHAN (thinks):** Who would I tell? I don't talk to anyone. I talk to her. About pens.
 
 #### p3-jacket (basement laundry room)
@@ -192,6 +209,9 @@ Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 mi
 **ETHAN:** Is that bad?
 **MAYA:** No. It's nice.
 **ETHAN (thinks):** It's nice. She said it's nice. I am going to think about that for nine years.
+**MAYA:** Now you'll have to come get it back.
+**ETHAN:** I live next door.
+**MAYA:** Right. Neighbor.
 *(the jacket slips. he fixes it.)*
 *(his sleeve rides up)*
 *(her smile fades)*
@@ -211,6 +231,11 @@ Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 mi
 **ETHAN:** Ramen place by the station. The pots are hot. It's fine.
 **MAYA:** How late do you work?
 **ETHAN:** Till one. Sometimes two.
+**MAYA:** Does anyone know? Your family?
+**ETHAN:** My dad worked two jobs. He never complained. So I don't either.
+**MAYA:** You're allowed to complain, you know.
+**ETHAN:** To who?
+**MAYA:** …To me.
 **MAYA:** And then class at nine?
 **ETHAN:** Scholarship covers tuition. Not food.
 **ETHAN (thinks):** I've never said that out loud. Not to anyone. *(first time out loud)*
@@ -238,11 +263,16 @@ Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 mi
 **ETHAN (thinks):** I did not cry. My eyes just got very busy for a second.
 **MAYA:** Someone's watching now. Okay?
 **ETHAN:** …Okay.
+**MAYA:** Promise me you'll sleep tonight.
+**ETHAN:** I have a shift at…
+**MAYA:** Promise.
+**ETHAN:** I promise.
 **ETHAN (thinks):** Is that a thing people say when they're just being nice? I don't know. I want it to mean something.
 *(she is still holding his hand)*
 **MAYA:** Ethan… can I tell you something?
 *(bzzzzt)*
 **MAYA:** Sorry! Sorry. Never mind. It was nothing.
+**ETHAN (thinks):** Nothing. She said it was nothing. It sounded like the opposite of nothing.
 *(it was not nothing)*
 
 *Part 4 ends: What was she going to say?*
@@ -276,6 +306,10 @@ Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 mi
 
 *(between 402 and 403)*
 **ETHAN (thinks):** Ten steps to her door. I took nine. Then I just stood there. Like a coat rack.
+**MAYA:** This was the weirdest night of my whole semester.
+**ETHAN:** Sorry.
+**MAYA:** I said weirdest. Not worst.
+**ETHAN (thinks):** Not worst. I will take not worst.
 **MAYA:** Your jacket. Thanks for tonight… neighbor.
 *(a pen falls)*
 *(both reach for it)*
@@ -323,6 +357,8 @@ Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 mi
 **ETHAN (thinks):** She says sorry to vending machines. She thanked a door once.
 *(he finally eats one)*
 **ETHAN (thinks):** It tastes like this morning. When I said no.
+**ETHAN (thinks):** This morning we had a hundred and four words. Tonight I lost count.
+**ETHAN (thinks):** Somewhere around neighbor. *(words: lost count)*
 **ETHAN:** Goodnight, Maya.
 
 #### p6-403 (Room 403)
@@ -341,6 +377,10 @@ Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 mi
 **ETHAN (thinks):** Four-oh-three. Four-oh-three wrote me a note.
 **ETHAN (thinks):** She underlined sometimes. Twice.
 **ETHAN (thinks):** I don't even drink coffee. I am drinking this coffee.
+*(door 403: shut)*
+**ETHAN:** Thanks, neighbor.
+**ETHAN (thinks):** Class at nine. She'll ask me for a pen.
+**ETHAN (thinks):** I'm bringing two. *(he brings two)*
 **ETHAN:** Okay. Maybe overthink it a little.
 
 *Part 6 ends: Episode 2: The Wall*

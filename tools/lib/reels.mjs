@@ -245,8 +245,8 @@ function sceneHtml(s, ep, L, short) {
   s.beats.forEach((b, k) => {
     if (b.black) html += `<div id="${sid}-blk${k}" class="clip blk" data-start="${r3(b.start)}" data-duration="${r3(end - b.start)}" data-track-index="2"></div>\n`;
     if (b.label) {
-      const id = `${sid}-lab${k}`;
-      html += `<div id="${id}" class="clip lab" data-start="${r3(b.start)}" data-duration="${r3(Math.min(2.4, end - b.start))}" data-track-index="2"><div class="lab-in" id="${id}-in">${esc(b.label)}</div></div>\n`;
+      const id = `${sid}-lab${k}`, nextLab = s.beats.slice(k + 1).find((x) => x.label);
+      html += `<div id="${id}" class="clip lab" data-start="${r3(b.start)}" data-duration="${r3(Math.min(2.4, end - b.start, nextLab ? nextLab.start - b.start - 0.02 : 99))}" data-track-index="2"><div class="lab-in" id="${id}-in">${esc(b.label)}</div></div>\n`;
       tweens += `tl.fromTo('#${id}-in', { scale: 1.4, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: -2, duration: 0.22, ease: 'back.out(2.2)' }, ${r3(b.start)});\n`;
     }
     if (b.endCard && s.master) {

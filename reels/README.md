@@ -1,6 +1,6 @@
-# Love Story Reels · "Open Until 10:15"
+# Love Story Reels · "Room 402 & 403"
 
-Grounded, serialized romance. Each episode renders as one ~10-minute 16:9 YouTube video plus seven
+Grounded, serialized college dorm romance. Each episode renders as one ~10-minute 16:9 YouTube video plus six
 standalone 9:16 Shorts/Reels, all from the same script, voices and scenes. Everything runs on your own PC.
 
 ## One-time setup (Windows, macOS or Linux)
@@ -19,10 +19,10 @@ model to `.local/kokoro`, and checks the renderer's Chrome. Both folders are git
 ## Make an episode
 
 ```bash
-node tools/make-reels.mjs reels/episodes/001-open-until-1015            # 16:9 master only
-node tools/make-reels.mjs reels/episodes/001-open-until-1015 --shorts   # 9:16 parts only
-node tools/make-reels.mjs reels/episodes/001-open-until-1015 --all      # both
-node tools/make-reels.mjs reels/episodes/001-open-until-1015 --parts part-03 --skip-voices
+node tools/make-reels.mjs reels/episodes/001-room-402-403            # 16:9 master only
+node tools/make-reels.mjs reels/episodes/001-room-402-403 --shorts   # 9:16 parts only
+node tools/make-reels.mjs reels/episodes/001-room-402-403 --all      # both
+node tools/make-reels.mjs reels/episodes/001-room-402-403 --parts part-03 --skip-voices
 ```
 
 `bash scripts/make-episode.sh reels/episodes/<id> --all` does the same. Steps: story-skills continuity check and
@@ -33,7 +33,7 @@ Outputs in `reels/episodes/<id>/out/`:
 | File | What |
 |---|---|
 | `ep001-full-16x9.mp4` | 1920x1080 YouTube master, ~10 min |
-| `ep001-part01-9x16.mp4` ... `part07` | 1080x1920 Shorts/Reels, 65-110 s, hook + segment + sting |
+| `ep001-part01-9x16.mp4` ... `part06` | 1080x1920 Shorts/Reels, 65-110 s, hook + segment + sting |
 | `*-credits.txt` | Music/sound credits to paste into each post's description |
 
 **Time on a CPU-only PC:** voices take about 3.5x the spoken length (roughly 30-40 minutes for one episode, once).

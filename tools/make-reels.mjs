@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Love Story Reels: make one episode, 100% locally (Windows, macOS or Linux).
 //
-//   node tools/make-reels.mjs reels/episodes/001-open-until-1015            # 16:9 master only (default, same as --master)
-//   node tools/make-reels.mjs reels/episodes/001-open-until-1015 --shorts   # 9:16 parts only
-//   node tools/make-reels.mjs reels/episodes/001-open-until-1015 --all      # master + every 9:16 part
-//   node tools/make-reels.mjs reels/episodes/001-open-until-1015 --parts part-02,part-05
+//   node tools/make-reels.mjs reels/episodes/001-room-402-403            # 16:9 master only (default, same as --master)
+//   node tools/make-reels.mjs reels/episodes/001-room-402-403 --shorts   # 9:16 parts only
+//   node tools/make-reels.mjs reels/episodes/001-room-402-403 --all      # master + every 9:16 part
+//   node tools/make-reels.mjs reels/episodes/001-room-402-403 --parts part-02,part-05
 // Options: --skip-voices (reuse build/vo), --build-only (no render), --skip-story-check,
 //          --quality draft|looks|delivery (default looks), --workers N (default auto), --fps 30
 //

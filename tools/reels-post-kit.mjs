@@ -12,11 +12,11 @@ const ep = (await import(pathToFileURL(join(EP, 'episode.mjs')).href)).default;
 const NNN = String(ep.number || 1).padStart(3, '0'), series = (ep.channel || {}).series || ep.title;
 const credits = (name) => { const f = join(EP, 'out', name + '-credits.txt'); return existsSync(f) ? readFileSync(f, 'utf8').trim() : '(render first: credits file missing)'; };
 const dur = (name) => { const f = join(EP, 'build', name, 'timing.json'); if (!existsSync(f)) return ''; const s = JSON.parse(readFileSync(f, 'utf8')).reduce((n, x) => n + x.duration, 0); return ` (${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')})`; };
-const tags = '#romance #lovestory #slowburn #animation #cafe #healing #storytime';
+const tags = ep.tags || '#romance #lovestory #slowburn #animation #collegelife #dormlife #storytime';
 const segs = ep.segments || [];
 let md = `# Post kit · ${series} · Episode ${ep.number}: ${ep.title}\n\nNothing here is posted automatically. Paste each block as is; keep the credit lines.\n\n`;
 md += `## YouTube: full episode (16:9)${dur('master')}\n\nFile: \`out/ep${NNN}-full-16x9.mp4\`\n\n**Title**\n\n\`\`\`\n${series} | Ep. ${ep.number}: ${ep.title} (Animated Romance)\n\`\`\`\n\n**Description**\n\n\`\`\`\n`;
-md += `${ep.logline || 'A cafe that closes at ten keeps its sign on until 10:15. Every night. For one person.'}\n\nChapters\n`;
+md += `${ep.logline || ep.title}\n\nChapters\n`;
 const timing = existsSync(join(EP, 'build/master/timing.json')) ? JSON.parse(readFileSync(join(EP, 'build/master/timing.json'), 'utf8')) : null;
 for (const g of segs) {
   const sc = timing && timing.find((s) => s.id === g.startBeat.split(':')[0]);
