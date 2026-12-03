@@ -94,11 +94,49 @@ export function normalize(ep, series, locs) {
 }
 
 // Every spoken line of the episode, once: master scenes + voiced reel hooks (for tools/voices.py).
+// A hook (ep.coldOpen, or a segment's reelHook) as a list of beats:
+//   { title, beats: [ { flash: 'scene:i', shot?, face?, hold? } | { say, text, at: 'scene:i', shot?, face? } | { hold, at } ], rewind: '18 MINUTES EARLIER', music? }
+// Older forms still work: { flash: 'scene:i', hold } and { say, text, from: 'scene' }.
+export function hookBeats(h, firstSceneId) {
+  if (!h) return [];
+  if (h.beats) return h.beats;
+  if (h.flash) return [{ flash: h.flash, hold: h.hold }];
+  if (h.say) return [{ say: h.say, text: h.text, at: `${h.from || firstSceneId}:0`, shot: h.shot, face: h.face, hold: h.hold }];
+  return [];
+}
+// every hook as [prefix, spec, first scene id] (cold open first)
+function allHooks(ep, scenes, segments) {
+  const out = [];
+  if (ep.coldOpen) out.push(['cold', ep.coldOpen, scenes[0].id]);
+  for (const g of segments) if (g.reelHook && !(g.n === 1 && ep.coldOpen)) out.push([`hook-${g.id}`, g.reelHook, scenes[g.from].id]);
+  return out;
+}
+
 export function allLines(ep, scenes, segments) {
   const lines = [];
   for (const s of scenes) for (const b of s.beats) if (b.say) lines.push({ id: b._id, speaker: b.say, text: b.text, voice: ep.voices[b.say] });
-  for (const g of segments) { const h = g.reelHook; if (h && h.say) lines.push({ id: `hook-${g.id}-0`, speaker: h.say, text: h.text, voice: ep.voices[h.say] }); }
+  for (const [prefix, h, first] of allHooks(ep, scenes, segments)) hookBeats(h, first).forEach((b, k) => { if (b.say) lines.push({ id: `${prefix}-${k}`, speaker: b.say, text: b.text, voice: ep.voices[b.say] }); });
   return lines;
+}
+
+// The scenes of a hook: one short scene per beat (state of the referenced moment), then the rewind card.
+function hookScenes(h, prefix, scenes, firstSceneId) {
+  const out = [];
+  hookBeats(h, firstSceneId).forEach((hb, k) => {
+    const ref = hb.flash || hb.at;
+    if (!ref) throw new Error(`${prefix}: hook beat ${k} needs flash or at ('scene:beat')`);
+    const { si, idx } = parseRef(ref, scenes);
+    const sc = sceneAt(scenes[si], idx, `${prefix}-s${k}`);
+    const b0 = sc.beats[0];
+    const beat = hb.say ? { say: hb.say, text: hb.text, _id: `${prefix}-${k}`, shot: hb.shot || b0.shot, cut: true, face: { ...b0.face, ...(hb.face || {}) }, pose: b0.pose, item: b0.item, overlay: hb.overlay }
+      : hb.text === undefined && !hb.flash ? { hold: hb.hold || 1.2, _id: `${prefix}-${k}`, shot: hb.shot || b0.shot, cut: true, face: { ...b0.face, ...(hb.face || {}) }, pose: b0.pose, item: b0.item }
+      : { ...b0, shot: hb.shot || b0.shot, face: { ...b0.face, ...(hb.face || {}) } };
+    sc.beats = [beat];
+    if (hb.flash && hb.hold) sc.beats.push({ hold: hb.hold, _id: `${prefix}-${k}-hold` });
+    sc.hook = true; out.push(sc);
+  });
+  if (h && h.rewind) out.push({ id: `${prefix}-rewind`, card: { line: h.rewind, kind: 'rewind' }, hook: true, beats: [{ hold: h.rewindHold || 1.4, _id: `${prefix}-rewind-0`, sfx: { name: 'rewind', volume: 0.7 } }] });
+  return out;
 }
 
 // The state of a scene just before beat idx, as a one-scene clone that starts there (for flash-forward hooks).
@@ -121,27 +159,15 @@ function sceneAt(scene, idx, id) {
 }
 
 // The scene list for one target. master = every scene; part-NN = hook + the segment's scenes + sting.
-export function targetScenes(target, scenes, segments) {
-  if (target === 'master') return { list: scenes.map((s) => ({ ...s, master: true })), seg: null };
+export function targetScenes(target, scenes, segments, ep = {}) {
+  if (target === 'master') return { list: [...(ep.coldOpen ? hookScenes(ep.coldOpen, 'cold', scenes, scenes[0].id) : []), ...scenes.map((s) => ({ ...s, master: true }))], seg: null, hook: ep.coldOpen || null };
   const seg = segments.find((g) => g.id === target);
   if (!seg) throw new Error(`no segment "${target}" (have master, ${segments.map((g) => g.id).join(', ')})`);
-  const list = [];
-  const h = seg.reelHook;
-  if (h) {
-    let hook;
-    if (h.flash) { const { si, idx } = parseRef(h.flash, scenes); hook = sceneAt(scenes[si], idx, `hook-${seg.id}`); }
-    else {
-      const from = h.from ? scenes.find((s) => s.id === h.from) : scenes[seg.from];
-      if (!from) throw new Error(`segment ${seg.id}: reelHook.from "${h.from}" is not a scene`);
-      hook = sceneAt(from, 0, `hook-${seg.id}`);
-      hook.beats = [{ say: h.say, text: h.text, _id: `hook-${seg.id}-0`, shot: h.shot || hook.beats[0].shot, cut: true, face: { ...hook.beats[0].face, ...(h.face || {}) }, pose: hook.beats[0].pose, item: hook.beats[0].item }];
-    }
-    if (h.hold) hook.beats.push({ hold: h.hold, _id: `hook-${seg.id}-hold` });
-    hook.hook = true; list.push(hook);
-  }
+  const h = seg.n === 1 && ep.coldOpen ? ep.coldOpen : seg.reelHook;
+  const list = h ? hookScenes(h, seg.n === 1 && ep.coldOpen ? 'cold' : `hook-${seg.id}`, scenes, scenes[seg.from].id) : [];
   for (let i = seg.from; i <= seg.to; i++) list.push(scenes[i]);
   if (seg.cliffhangerSting) list.push({ id: `sting-${seg.id}`, sting: seg.cliffhangerSting, beats: [{ hold: seg.cliffhangerSting.hold || 1.6, _id: `sting-${seg.id}-0` }] });
-  return { list, seg };
+  return { list, seg, hook: h || null };
 }
 
 // ---------------------------------------------------------------- timing
@@ -254,6 +280,7 @@ function sceneHtml(s, ep, L, short) {
 
 function sceneDoc(s, ep, L, short) {
   const sid = s.id, P = L.panel;
+  if (s.card) s = { ...s, sting: { line: s.card.line, next: s.card.kind === 'rewind' ? '⏪' : '' }, rewind: s.card.kind === 'rewind' };
   if (s.sting) {
     // cliffhanger sting (9:16 only): a title card over a dark panel
     return `<template>
@@ -262,14 +289,15 @@ function sceneDoc(s, ep, L, short) {
   #${sid}-panel { position: absolute; left: ${P.x}px; top: ${P.y}px; width: ${P.w}px; height: ${P.h}px; background: radial-gradient(ellipse at 50% 40%, #4A3A4A, #1C1720 75%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; }
   #${sid}-line { font: 900 64px/1.12 Nunito, sans-serif; color: #fff; text-align: center; width: 860px; text-wrap: balance; text-shadow: 0 4px 16px rgba(0,0,0,.6); }
   #${sid}-next { font: 900 38px/1 Nunito, sans-serif; color: #fff; background: ${PINK}; border: 4px solid #fff; border-radius: 99px; padding: 14px 32px; }
+  ${s.rewind ? `#${sid}-panel { background: repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 3px, rgba(0,0,0,0) 3px 7px), radial-gradient(ellipse at 50% 45%, #3A4A6A, #12101A 75%); } #${sid}-line { font-size: ${L.W > L.H ? 96 : 76}px; letter-spacing: .04em; } #${sid}-next { background: none; border: none; font-size: ${L.W > L.H ? 90 : 72}px; padding: 0; }` : ''}
 </style>
 <div id="root" data-composition-id="${sid}" data-width="${L.W}" data-height="${L.H}">
-  <div id="${sid}-panel"><div id="${sid}-line">${esc(s.sting.line)}</div><div id="${sid}-next">${esc(s.sting.next || 'NEXT PART →')}</div></div>
+  <div id="${sid}-panel">${s.rewind ? `<div id="${sid}-next">${esc(s.sting.next)}</div>` : ''}<div id="${sid}-line">${esc(s.sting.line)}</div>${s.rewind ? '' : `<div id="${sid}-next">${esc(s.sting.next || 'NEXT PART →')}</div>`}</div>
 </div>
 <script>
 (function () {
   const tl = gsap.timeline({ paused: true });
-  tl.fromTo('#${sid}-line', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }, 0);
+  tl.fromTo('#${sid}-line', ${s.rewind ? `{ x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, ease: 'power3.out' }` : `{ y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }`}, 0);
   tl.fromTo('#${sid}-next', { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(2)' }, 0.25);
   tl.to('#${sid}-next', { scale: 1.07, duration: 0.3, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0.8);
   window.__timelines['${sid}'] = tl;
@@ -312,7 +340,9 @@ ${tweens}
 }
 
 // frame: master = small episode title at the start + watermark; short = title band (hook text, then part title) + panel + bottom band
-function frameDoc(ep, L, timed, seg, TOTAL) {
+function frameDoc(ep, L, timed, seg, TOTAL, hookSpec) {
+  const hookScene = [...timed].reverse().find((s) => s.hook), hookEnd = hookScene ? r3(hookScene.at + hookScene.duration) : 0;
+  const hookText = hookSpec && hookSpec.title;
   const ch = ep.channel || {}, handle = ep.handle || ch.handle || '';
   const P = L.panel;
   if (!seg) {
@@ -323,22 +353,23 @@ function frameDoc(ep, L, timed, seg, TOTAL) {
   #frame-title { position: absolute; top: 34px; left: 40px; display: flex; flex-direction: column; gap: 6px; opacity: 0; }
   #frame-series { font: 900 40px/1 Nunito, sans-serif; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,.7); letter-spacing: .02em; }
   #frame-ep { font: 800 24px/1 Nunito, sans-serif; color: ${CREAM}; text-shadow: 0 2px 8px rgba(0,0,0,.7); letter-spacing: .12em; text-transform: uppercase; }
+  #frame-hook { position: absolute; left: 160px; right: 160px; top: 40px; text-align: center; font: 900 64px/1.1 Nunito, sans-serif; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.85), 0 0 4px rgba(0,0,0,.9); text-wrap: balance; opacity: 0; }
 </style>
 <div id="root" data-composition-id="frame" data-width="${L.W}" data-height="${L.H}">
   <div id="frame-title"><div id="frame-series">${esc(ch.series || ep.title)}</div><div id="frame-ep">Episode ${esc(ep.number || '')} · ${esc(ep.title)}</div></div>
   <div id="frame-mark" data-layout-ignore>${esc(handle)}</div>
+  ${hookText ? `<div id="frame-hook">${esc(hookText)}</div>` : ''}
 </div>
 <script>
   const tl = gsap.timeline({ paused: true });
-  tl.fromTo('#frame-title', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: 'power2.out' }, ${ep.titleAt ?? 1.0});
-  tl.to('#frame-title', { opacity: 0, duration: 0.6 }, ${(ep.titleAt ?? 1.0) + 5});
+  ${hookText ? `tl.fromTo('#frame-hook', { scale: 1.15, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: 'back.out(2)' }, 0.05); tl.to('#frame-hook', { opacity: 0, duration: 0.3 }, ${Math.max(0.6, hookEnd - (timed.find((x) => x.card) ? timed.find((x) => x.card).duration : 0) - 0.3)});` : ''}
+  tl.fromTo('#frame-title', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: 'power2.out' }, ${r3(hookEnd + (ep.titleAt ?? 1.0))});
+  tl.to('#frame-title', { opacity: 0, duration: 0.6 }, ${r3(hookEnd + (ep.titleAt ?? 1.0) + 5)});
   window.__timelines['frame'] = tl;
 </script>
 </template>
 `;
   }
-  const hookScene = timed.find((s) => s.hook), hookEnd = hookScene ? r3(hookScene.at + hookScene.duration) : 0;
-  const hookText = seg.reelHook && seg.reelHook.title;
   return `<template>
 <style>
   #root { position: absolute; inset: 0; }
@@ -384,8 +415,11 @@ function markDoc(ep, L) {
 const probe = (f) => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
 
 // music entries are written against master scene ids; map them onto this target's timeline
-function placeMusic(ep, timed, masterTimed, seg) {
+function placeMusic(ep, timed, masterTimed, seg, hook) {
   const out = [];
+  // a hook with its own cue (hook.music: { file, volume, mediaStart }) plays it under the hook only
+  const hs = timed.filter((x) => x.hook), hookEnd = hs.length ? r3(hs[hs.length - 1].at + hs[hs.length - 1].duration) : 0;
+  if (hook && hook.music && hookEnd) out.push({ ...hook.music, start: 0, end: r3(hookEnd + 0.2), mediaStart: hook.music.mediaStart || 0, fadeIn: hook.music.fadeIn ?? 0.15, fadeOut: hook.music.fadeOut ?? 0.5 });
   const mAt = Object.fromEntries(masterTimed.map((s) => [s.id, s]));
   const masterEnd = r3(masterTimed.reduce((n, s) => n + s.duration, 0));
   const entries = (ep.music || []).map((m, k, all) => {
@@ -395,7 +429,7 @@ function placeMusic(ep, timed, masterTimed, seg) {
     const end = m.until !== undefined ? r3(b.at + m.until) : k === all.length - 1 ? masterEnd : r3(b.at + b.duration + (m.tail ?? 0.6));
     return { ...m, mStart: start, mEnd: Math.min(end, masterEnd) };
   });
-  if (!seg) return entries.map((e) => ({ ...e, start: e.mStart, end: e.mEnd, mediaStart: e.mediaStart || 0 }));
+  if (!seg) return [...out, ...entries.map((e) => ({ ...e, start: e.mStart, end: e.mEnd, mediaStart: e.mediaStart || 0 }))];
   // segment range in master time and this target's offset
   const segScenes = timed.filter((s) => !s.hook && !s.sting);
   const A = mAt[segScenes[0].id].at, Bm = mAt[segScenes[segScenes.length - 1].id], B = r3(Bm.at + Bm.duration);
@@ -405,7 +439,7 @@ function placeMusic(ep, timed, masterTimed, seg) {
     const s0 = Math.max(e.mStart, A), s1 = Math.min(e.mEnd, B);
     if (s1 - s0 < 0.3) continue;
     let start = r3(s0 + off), end = r3(s1 + off), mediaStart = r3((e.mediaStart || 0) + (s0 - e.mStart));
-    if (s0 <= A + 0.01 && hookDur > 0) { const back = Math.min(hookDur, mediaStart); start = r3(start - hookDur); mediaStart = r3(mediaStart - back); if (back < hookDur) start = r3(start + (hookDur - back)); } // music from the first second
+    if (s0 <= A + 0.01 && hookDur > 0 && !(hook && hook.music)) { const back = Math.min(hookDur, mediaStart); start = r3(start - hookDur); mediaStart = r3(mediaStart - back); if (back < hookDur) start = r3(start + (hookDur - back)); } // music from the first second
     if (s1 >= B - 0.7) end = r3(total); // carry under the sting
     out.push({ ...e, start, end, mediaStart, fadeIn: s0 > e.mStart ? 0.4 : e.fadeIn, fadeOut: end >= total - 0.01 ? Math.max(e.fadeOut || 0, 0.8) : e.fadeOut });
   }
@@ -419,7 +453,7 @@ export async function buildReels(specPath, ep, target = 'master') {
   const { scenes, segments } = normalize(ep, series, locs);
   const voPath = join(epDir, 'build/vo/manifest.json');
   const vo = existsSync(voPath) ? JSON.parse(readFileSync(voPath, 'utf8')) : {};
-  const { list, seg } = targetScenes(target, scenes, segments);
+  const { list, seg, hook } = targetScenes(target, scenes, segments, ep);
   const L = seg ? LAYOUTS.short : LAYOUTS.master;
   const timed = timeScenes(list, vo, ep);
   const masterTimed = seg ? timeScenes(scenes, vo, ep) : timed;
@@ -428,14 +462,14 @@ export async function buildReels(specPath, ep, target = 'master') {
   // durations: never pad; warn so the story gets fixed instead
   const [lo, hi] = seg ? SHORT_RANGE : MASTER_RANGE;
   if (TOTAL < lo || TOTAL > hi) console.warn(`WARNING: ${target} runs ${TOTAL.toFixed(1)}s; ${seg ? '9:16 parts' : 'the 16:9 master'} should run ${lo}-${hi}s. Fix the story (add or cut beats), never pad.`);
-  if (seg && seg.reelHook) { const h = timed.find((s) => s.hook); if (h && (h.duration < 2.5 || h.duration > 6)) console.warn(`WARNING: ${target} reelHook runs ${h.duration.toFixed(1)}s; aim for 3-5s.`); }
+  { const hs = timed.filter((s) => s.hook), hd = hs.reduce((n, s) => n + s.duration, 0); if (hs.length && (hd < 2.5 || hd > 12)) console.warn(`WARNING: ${target} hook runs ${hd.toFixed(1)}s; aim for 3-10s.`); }
 
   const out = join(epDir, 'build', target);
   rmSync(out, { recursive: true, force: true });
   for (const d of ['compositions', 'assets/lib', 'assets/vo', 'assets/fonts', 'assets/sfx', 'assets/music']) mkdirSync(join(out, d), { recursive: true });
   for (const [f, to] of [['engine/vendor/three.min.js', 'assets/lib/three.min.js'], ['engine/vendor/gsap.min.js', 'assets/lib/gsap.min.js'], ['engine/rig.js', 'assets/lib/rig.js'], ['engine/stage.js', 'assets/lib/stage.js'], ['engine/rig2.js', 'assets/lib/rig2.js'], ['engine/fonts/PatrickHand.woff2', 'assets/fonts/PatrickHand.woff2']].filter(([f]) => existsSync(join(ROOT, f)))) copyFileSync(join(ROOT, f), join(out, to));
 
-  writeFileSync(join(out, 'compositions', 'frame.html'), frameDoc(ep, L, timed, seg, TOTAL));
+  writeFileSync(join(out, 'compositions', 'frame.html'), frameDoc(ep, L, timed, seg, TOTAL, hook));
   if (seg) writeFileSync(join(out, 'compositions', 'mark.html'), markDoc(ep, L));
   for (const s of timed) writeFileSync(join(out, 'compositions', `${s.id}.html`), sceneDoc(s, ep, L, !!seg));
 
@@ -465,7 +499,7 @@ export async function buildReels(specPath, ep, target = 'master') {
   });
   const credits = new Set();
   const creditsDb = JSON.parse(readFileSync(join(ROOT, 'music/kevin-macleod/CREDITS.json'), 'utf8'));
-  placeMusic(ep, timed, masterTimed, seg).forEach((m, k) => {
+  placeMusic(ep, timed, masterTimed, seg, hook).forEach((m, k) => {
     // loudness-matched copy, made once per track and cached in .local/cache/music (git-ignored)
     const name = m.file.replace(/\.mp3$/, '.m4a'), dst = join(out, 'assets/music', name), cache = join(ROOT, '.local/cache/music', name);
     if (!existsSync(cache)) { mkdirSync(dirname(cache), { recursive: true }); execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', join(ROOT, 'music/kevin-macleod', m.file), '-vn', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', cache]); }

@@ -2,7 +2,7 @@
 
 Nothing here is posted automatically. Paste each block as is; keep the credit lines.
 
-## YouTube: full episode (16:9) (9:03)
+## YouTube: full episode (16:9) (9:13)
 
 File: `out/ep001-full-16x9.mp4`
 
@@ -18,23 +18,23 @@ Open Until 10:15 | Ep. 1: Open Until 10:15 (Animated Romance)
 A cafe that closes at ten keeps its OPEN sign lit until 10:15. Every night. The owner says it is broken. It is not broken.
 
 Chapters
-0:00 The Sign
-1:23 Whatever's Left
-2:44 I'm Fine
-4:00 The Umbrella
-5:18 Warm Hands
-6:37 On My Way
-7:55 The Note
+0:10 The Sign
+1:33 Whatever's Left
+2:54 I'm Fine
+4:10 The Umbrella
+5:28 Warm Hands
+6:47 On My Way
+8:05 The Note
 
 New episode every week. Follow for Episode 2.
 
 #romance #lovestory #slowburn #animation #cafe #healing #storytime
 
+"Long Note Two" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 License · http://creativecommons.org/licenses/by/4.0/
 "Wallpaper" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 License · http://creativecommons.org/licenses/by/4.0/
 "Easy Lemon" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 License · http://creativecommons.org/licenses/by/4.0/
 "Carefree" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 License · http://creativecommons.org/licenses/by/4.0/
 "Dreamer" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 License · http://creativecommons.org/licenses/by/4.0/
-"Long Note Two" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 License · http://creativecommons.org/licenses/by/4.0/
 "Heartwarming" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 License · http://creativecommons.org/licenses/by/4.0/
 "Touching Moments Two - Higher" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 License · http://creativecommons.org/licenses/by/4.0/
 "Rain Ambience" by alex36917 (freesound.org/s/524605) · Licensed under Creative Commons: By Attribution 4.0 · http://creativecommons.org/licenses/by/4.0/
@@ -44,7 +44,7 @@ New episode every week. Follow for Episode 2.
 
 Post in order. On TikTok: turn on "AI-generated content", don't add a sound.
 
-### Part 1: The Sign (1:25)
+### Part 1: The Sign (1:36)
 
 File: `out/ep001-part01-9x16.mp4`
 
@@ -62,24 +62,25 @@ Part 2 is on my page.
 
 #romance #lovestory #slowburn #animation #cafe #healing #storytime #fyp
 
+"Long Note Two" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 License · http://creativecommons.org/licenses/by/4.0/
 "Wallpaper" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 License · http://creativecommons.org/licenses/by/4.0/
 "Rain Ambience" by alex36917 (freesound.org/s/524605) · Licensed under Creative Commons: By Attribution 4.0 · http://creativecommons.org/licenses/by/4.0/
 ```
 
-### Part 2: Whatever's Left (1:25)
+### Part 2: Whatever's Left (1:26)
 
 File: `out/ep001-part02-9x16.mp4`
 
 **YouTube Shorts title**
 
 ```
-He keeps the sign on 15 minutes late. Every night. | Open Until 10:15 Part 2 #shorts
+He's cold to everyone. Except her. | Open Until 10:15 Part 2 #shorts
 ```
 
 **Caption (TikTok / Reels / Shorts description)**
 
 ```
-He keeps the sign on 15 minutes late. Every night.
+He's cold to everyone. Except her.
 Part 3 is on my page. Watch Part 1 first.
 
 #romance #lovestory #slowburn #animation #cafe #healing #storytime #fyp
@@ -88,20 +89,20 @@ Part 3 is on my page. Watch Part 1 first.
 "Easy Lemon" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 License · http://creativecommons.org/licenses/by/4.0/
 ```
 
-### Part 3: I'm Fine (1:21)
+### Part 3: I'm Fine (1:25)
 
 File: `out/ep001-part03-9x16.mp4`
 
 **YouTube Shorts title**
 
 ```
-The night she said "fine" three times | Open Until 10:15 Part 3 #shorts
+Her best friend rated him. Out loud. | Open Until 10:15 Part 3 #shorts
 ```
 
 **Caption (TikTok / Reels / Shorts description)**
 
 ```
-The night she said "fine" three times
+Her best friend rated him. Out loud.
 Part 4 is on my page. Watch Part 1 first.
 
 #romance #lovestory #slowburn #animation #cafe #healing #storytime #fyp
@@ -110,20 +111,20 @@ Part 4 is on my page. Watch Part 1 first.
 "Carefree" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 License · http://creativecommons.org/licenses/by/4.0/
 ```
 
-### Part 4: The Umbrella (1:23)
+### Part 4: The Umbrella (1:25)
 
 File: `out/ep001-part04-9x16.mp4`
 
 **YouTube Shorts title**
 
 ```
-The stoic cafe owner just blushed | Open Until 10:15 Part 4 #shorts
+The stoic café owner just blushed | Open Until 10:15 Part 4 #shorts
 ```
 
 **Caption (TikTok / Reels / Shorts description)**
 
 ```
-The stoic cafe owner just blushed
+The stoic café owner just blushed
 Part 5 is on my page. Watch Part 1 first.
 
 #romance #lovestory #slowburn #animation #cafe #healing #storytime #fyp
@@ -132,7 +133,7 @@ Part 5 is on my page. Watch Part 1 first.
 "Dreamer" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 License · http://creativecommons.org/licenses/by/4.0/
 ```
 
-### Part 5: Warm Hands (1:24)
+### Part 5: Warm Hands (1:27)
 
 File: `out/ep001-part05-9x16.mp4`
 
@@ -154,7 +155,7 @@ Part 6 is on my page. Watch Part 1 first.
 "Long Note Two" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 License · http://creativecommons.org/licenses/by/4.0/
 ```
 
-### Part 6: On My Way (1:23)
+### Part 6: On My Way (1:25)
 
 File: `out/ep001-part06-9x16.mp4`
 
@@ -177,20 +178,20 @@ Part 7 is on my page. Watch Part 1 first.
 "Rain Ambience" by alex36917 (freesound.org/s/524605) · Licensed under Creative Commons: By Attribution 4.0 · http://creativecommons.org/licenses/by/4.0/
 ```
 
-### Part 7: The Note (1:12)
+### Part 7: The Note (1:17)
 
 File: `out/ep001-part07-9x16.mp4`
 
 **YouTube Shorts title**
 
 ```
-The secret the cafe owner keeps in the register | Open Until 10:15 Part 7 #shorts
+The secret he keeps in the register | Open Until 10:15 Part 7 #shorts
 ```
 
 **Caption (TikTok / Reels / Shorts description)**
 
 ```
-The secret the cafe owner keeps in the register
+The secret he keeps in the register
 Watch Part 1 first. Full episode on YouTube.
 
 #romance #lovestory #slowburn #animation #cafe #healing #storytime #fyp

@@ -29,7 +29,7 @@ word-count: 1964
 
 ## Outline
 
-**Cold-open hook:** 10:13 PM. A cafe that closes at ten still has its OPEN sign lit. Inside, the stoic owner has been holding the same honey toast for four minutes.
+**Cold-open hook:** flash-forward to 10:31 PM. Kenji: "Boss. Ten thirty-one. The sign." Ren: "Leave it." Hana crying in the booth; Ren: "Eat. Then cry." Hana: "I always thought that sign was broken. I was wrong." Rewind: 18 minutes earlier. Every 9:16 part opens the same way on its own peak moment.
 
 Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10 min), seven standalone 9:16 parts.
 
@@ -46,6 +46,16 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 ---
 
 ## Chapter Text
+
+### Cold open (16:9 master and 9:16 Part 1)
+
+*On screen: "What if a café stayed open 15 extra minutes every night… just for you?"*
+*(flash-forward: KENJI, "Boss. Ten thirty-one. The sign.")*
+*(flash-forward: REN, "Leave it.")*
+*(flash-forward: REN, "Eat. Then cry.")*
+**HANA (thinks):** I always thought that sign was broken. I was wrong. *(hook only)*
+*(rewind card: 18 minutes earlier)*
+
 
 ### Segment 1: The Sign
 
@@ -99,7 +109,10 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 
 ### Segment 2: Whatever's Left
 
-*9:16 hook: He keeps the sign on 15 minutes late. Every night.*
+*9:16 hook: "He's cold to everyone. Except her."*
+*(flash-forward: CUSTOMER, "But she's sitting right there.")*
+*(flash-forward: REN, "Closed.")*
+*(rewind card: 1 minute earlier)*
 
 #### s2-toast (Tomoshibi, inside, 10:15 PM)
 
@@ -156,8 +169,10 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 
 ### Segment 3: I'm Fine
 
-*9:16 hook: The night she said "fine" three times*
-**HANA (thinks):** I always eat the toast. Tonight, I couldn't. *(9:16 hook only, not in the master)*
+*9:16 hook: "Her best friend rated him. Out loud."*
+*(flash-forward: MINA (on the phone), "Hi, cafe man! Nine out of ten. I'm docking one point for no eye contact.")*
+*(flash-forward: REN, "…Hello.")*
+*(rewind card: 1 minute earlier)*
 
 #### s3-cocoa (Tomoshibi, inside, 10:20 PM)
 
@@ -206,7 +221,10 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 
 ### Segment 4: The Umbrella
 
-*9:16 hook: The stoic cafe owner just blushed*
+*9:16 hook: "The stoic café owner just blushed"*
+*(flash-forward: KENJI, "Boss. Your ears are red.")*
+*(flash-forward: REN, "It's warm in here.")*
+*(rewind card: 30 seconds earlier)*
 
 #### s4-umbrella (Tomoshibi, inside, 10:22 PM)
 
@@ -261,7 +279,11 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 
 ### Segment 5: Warm Hands
 
-*9:16 hook: What he said when she started crying*
+*9:16 hook: "What he said when she started crying"*
+*(flash-forward: she can't finish)*
+*(flash-forward: REN, "Eat. Then cry.")*
+*(flash-forward: REN, "In that order.")*
+*(rewind card: 1 minute earlier)*
 
 #### s5-ono (Tomoshibi, inside, 10:29 PM)
 
@@ -307,7 +329,10 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 
 ### Segment 6: On My Way
 
-*9:16 hook: He lives upstairs. He walked her anyway.*
+*9:16 hook: "He lives upstairs. He walked her anyway."*
+*(flash-forward: HANA, "Ren. Your shoulder. You're soaked.")*
+*(flash-forward: REN, "It's on my way.")*
+*(rewind card: 7 minutes earlier)*
 
 #### s6-walk (the street outside)
 
@@ -355,7 +380,10 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 
 ### Segment 7: The Note
 
-*9:16 hook: The secret the cafe owner keeps in the register*
+*9:16 hook: "The secret he keeps in the register"*
+*(flash-forward: REN (thinks), "Thirteen months ago, on the worst night of my life, someone left me this.")*
+*(flash-forward: REN (thinks), "I never saw her face.")*
+*(rewind card: 2 minutes earlier)*
 
 #### s7-close (Tomoshibi, inside, 11:04 PM)
 

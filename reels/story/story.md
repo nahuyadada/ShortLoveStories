@@ -55,13 +55,14 @@ Season 1 (ten episodes) is the slow burn: tiny acts of care, a dish he spends we
 
 | Segment | Time | Job |
 |---|---|---|
-| 1 | 0:00-1:30 | Cold open at a high-blush or high-emotion moment, set the stakes, micro-cliffhanger |
+| 0 | 0:00-0:10 | **Cold open = flash-forward**: the episode's most dramatic moment first (its real lines), a "What if…?" question on screen, then "⏪ N MINUTES EARLIER". Never open on atmosphere. |
+| 1 | 0:10-1:30 | How it started: establish the episode's stakes, micro-cliffhanger |
 | 2-4 | 1:30-6:00 | Growing closeness, Mina/Kenji banter, a contrast beat (cold to others, soft to her), a planted callback detail |
 | 5 | 6:00-7:30 | The emotional turn: vulnerability, the tearjerker core |
 | 6 | 7:30-9:00 | Quiet devotion payoff, or a Dual-POV flashback showing what Ren secretly did or thought |
 | 7 | 9:00-10:00 | Warm resolution and a hook for the next episode |
 
-Each segment must also stand alone as a 9:16 Short: its own hook in the first 3 seconds and a cliffhanger or punchline at the end. A surprise every 10-15 seconds. Holds of 1-2 seconds, never long silences.
+Each segment must also stand alone as a 9:16 Short: its own flash-forward hook (that part's peak moment, then a rewind card) in the first 3 seconds and a cliffhanger or punchline at the end. A surprise every 10-15 seconds. Holds of 1-2 seconds, never long silences.
 
 ## Running gags (Season 1)
 

@@ -19,7 +19,8 @@ const body = readFileSync(chapterFile, 'utf8').split('## Chapter Text')[1] || ''
 const script = [...body.matchAll(/^\*\*[^*]+:\*\* (.+?)(?: \*\([^)]*\)\*)?$/gm)].map((m) => norm(m[1]));
 const spoken = [];
 for (const s of ep.scenes) for (const b of s.beats) if (b.say) spoken.push(norm(b.text));
-const hooks = (ep.segments || []).filter((g) => g.reelHook && g.reelHook.say).map((g) => norm(g.reelHook.text));
+const { hookBeats } = await import(pathToFileURL(join(ROOT, 'tools/lib/reels.mjs')).href);
+const hooks = [ep.coldOpen, ...(ep.segments || []).map((g) => g.reelHook)].flatMap((h) => hookBeats(h, '')).filter((b) => b.say).map((b) => norm(b.text));
 
 let bad = 0, i = 0;
 for (const line of spoken) {

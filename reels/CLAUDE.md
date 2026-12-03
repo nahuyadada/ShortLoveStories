@@ -41,10 +41,16 @@ Never edit `_index.md` registries by hand; after any story change run, in `reels
 
 1. Read `reels/story/story.md`, the chapter outline, the character files and the open promises (`story list promises --where status=planted`, or read `continuity/promises/`). Pay off what the roadmap says pays off.
 2. Write the script in `reels/story/chapters/chapter-NN.md` (`status: draft`), then stage it in `episode.mjs` with `format: 'reels'`, `scenes` (each with `location`, `actors` placed on marks, `beats`) and `segments` (`id`, `title`, `startBeat`/`endBeat` on scene boundaries, `reelHook` for parts 2-N, `cliffhangerSting`). Reference: `reels/episodes/001-open-until-1015/episode.mjs`.
-3. Rules that carry over: show, don't just tell (props in hands, `act`, `move`, overlays, `label` action tags); holds of 1-2 s; Hana's thoughts as italic narrator captions; Ren speaks in four words or fewer when he can; a surprise every 10-15 s; every segment opens on a hook and ends on a cliffhanger or punchline.
-4. **Framing (9:16 safe):** keep acting in actor shots (`close:<id>`, `two`, `two:a,b`) and the set shots. The stage reframes every shot for the 9:16 panel automatically (group shots widen to fit; `wide` becomes a full-body group shot), so never block important action far off to the side of a two-shot.
-5. Make it: `node tools/make-reels.mjs reels/episodes/NNN-<slug> --all` (or `bash scripts/make-episode.sh ... --all`). Review frames of the master and every part; fix and rerun with `--skip-voices` for visual-only changes.
-6. **Post-episode continuity sync** (before the next episode): chapter `status: final`; promises planted -> `status: planted`, paid off -> `status: paid-off`; update `continuity/state.md` (`current-chapter`, relationship state, who knows what); answer questions that were resolved; reindex, wordcount, check.
+3. **Hooks (owner's rule, Dec 3: "Part 1 has no interesting hooks"):** never open on atmosphere. Every episode
+   opens with `coldOpen` (16:9 master and 9:16 Part 1), and every other part opens with its own `reelHook`, built the same way:
+   flash-forward to the most dramatic/intriguing moment first (`beats: [{ flash: 'scene:beat' }, ...]`, the peak
+   lines themselves, 3-10 s), a big "What if…?" / curiosity `title` on screen, optionally one new voiced line
+   (`{ say, text, at }`), then a `rewind` card ("18 MINUTES EARLIER") and the story plays out to show how they got there.
+   The viewer must think "wait, how did it get to THAT?" in the first 2 seconds.
+4. Rules that carry over: show, don't just tell (props in hands, `act`, `move`, overlays, `label` action tags); holds of 1-2 s; Hana's thoughts as italic narrator captions; Ren speaks in four words or fewer when he can; a surprise every 10-15 s; every segment opens on a hook and ends on a cliffhanger or punchline.
+5. **Framing (9:16 safe):** keep acting in actor shots (`close:<id>`, `two`, `two:a,b`) and the set shots. The stage reframes every shot for the 9:16 panel automatically (group shots widen to fit; `wide` becomes a full-body group shot), so never block important action far off to the side of a two-shot.
+6. Make it: `node tools/make-reels.mjs reels/episodes/NNN-<slug> --all` (or `bash scripts/make-episode.sh ... --all`). Review frames of the master and every part; fix and rerun with `--skip-voices` for visual-only changes.
+7. **Post-episode continuity sync** (before the next episode): chapter `status: final`; promises planted -> `status: planted`, paid off -> `status: paid-off`; update `continuity/state.md` (`current-chapter`, relationship state, who knows what); answer questions that were resolved; reindex, wordcount, check.
 
 ## Voices (approved Kokoro bases only)
 
