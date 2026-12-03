@@ -31,7 +31,7 @@ word-count: 2063
 
 ## Outline
 
-**What-if hook (0:00-0:04):** "What if you and the girl you've secretly liked all semester suddenly end up living right next door?"
+**What-if hook (0:00-0:06, spoken):** "What if you and the girl you've secretly liked all semester suddenly end up living right next door?"
 
 Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 min), six standalone 9:16 parts, each opening on its own What-if card.
 
@@ -50,7 +50,9 @@ Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 mi
 
 ### What-if hook (16:9 master and 9:16 Part 1)
 
-*On screen: "What if you and the girl you've secretly liked all semester suddenly end up living right next door?"*
+**ETHAN (thinks):** What if you and the girl you've secretly liked all semester suddenly end up living right next door?
+
+*On screen: the question lights up word by word while it plays out: Ethan with his box, Door 403 opens, Maya with her basket, collision.*
 
 
 ### Part 1: The Pen
@@ -108,7 +110,9 @@ Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 mi
 
 ### Part 2: Trying to Act Normal
 
-*9:16 What-if hook: "What if your quiet crush from class opens the door right next to yours at midnight?"*
+*9:16 What-if hook (spoken):*
+
+**ETHAN (thinks):** What if your quiet crush from class opens the door right next to yours at midnight?
 
 #### p2-hall (floor-4 hallway)
 
@@ -170,7 +174,9 @@ Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 mi
 
 ### Part 3: The Midnight Laundry Room
 
-*9:16 What-if hook: "What if you're stuck alone with the girl you like in a quiet dorm basement at midnight?"*
+*9:16 What-if hook (spoken):*
+
+**ETHAN (thinks):** What if you're stuck alone with the girl you like in a quiet dorm basement at midnight?
 
 #### p3-bench (basement laundry room)
 
@@ -222,7 +228,9 @@ Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 mi
 
 ### Part 4: The Quiet Crack
 
-*9:16 What-if hook: "What if the girl you like is the only person who notices you're barely holding it together?"*
+*9:16 What-if hook (spoken):*
+
+**ETHAN (thinks):** What if the girl you like is the only person who notices you're barely holding it together?
 
 #### p4-hands (basement laundry room)
 
@@ -280,7 +288,9 @@ Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 mi
 
 ### Part 5: Between 402 and 403
 
-*9:16 What-if hook: "What if you walk your crush back to her door, and still have no idea if she feels the same?"*
+*9:16 What-if hook (spoken):*
+
+**ETHAN (thinks):** What if you walk your crush back to her door, and still have no idea if she feels the same?
 
 #### p5-up (floor-4 hallway)
 
@@ -342,7 +352,9 @@ Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 mi
 
 ### Part 6: Behind Door 403
 
-*9:16 What-if hook: "He was sure she was just being polite, until we saw what she did behind Door 403."*
+*9:16 What-if hook (spoken):*
+
+**ETHAN (thinks):** What if the girl next door has been keeping a secret behind Door 403 all along?
 
 #### p6-402 (Room 402)
 

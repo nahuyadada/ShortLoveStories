@@ -99,7 +99,10 @@ export function normalize(ep, series, locs) {
 // Older forms still work: { flash: 'scene:i', hold } and { say, text, from: 'scene' }.
 export function hookBeats(h, firstSceneId) {
   if (!h) return [];
-  if (h.whatif) return [{ hold: h.hold || 3.6, at: h.at || `${firstSceneId}:0`, shot: h.shot, face: h.face, whatif: h.whatif }];
+  if (h.whatif && h.silent) return [{ hold: h.hold || 3.6, at: h.at || `${firstSceneId}:0`, shot: h.shot, face: h.face, whatif: h.whatif }];
+  // spoken What-if: the narrator says the question while the scene acts it out
+  //   { whatif, at: 'scene:beat', shot, face, say?: 'narrator', then: [ { frac: 0..1, shot?, cut?, face?, move?, act?, door?, show?, hide?, pose?, item?, sfx? } ] }
+  if (h.whatif) return [{ say: h.say || 'narrator', text: h.whatif, at: h.at || `${firstSceneId}:0`, shot: h.shot, face: h.face, whatif: true, then: h.then || [], extra: h.beat || {} }];
   if (h.beats) return h.beats;
   if (h.flash) return [{ flash: h.flash, hold: h.hold }];
   if (h.say) return [{ say: h.say, text: h.text, at: `${h.from || firstSceneId}:0`, shot: h.shot, face: h.face, hold: h.hold }];
@@ -129,10 +132,10 @@ function hookScenes(h, prefix, scenes, firstSceneId) {
     const { si, idx } = parseRef(ref, scenes);
     const sc = sceneAt(scenes[si], idx, `${prefix}-s${k}`);
     const b0 = sc.beats[0];
-    const beat = hb.say ? { say: hb.say, text: hb.text, _id: `${prefix}-${k}`, shot: hb.shot || b0.shot, cut: true, face: { ...b0.face, ...(hb.face || {}) }, pose: b0.pose, item: b0.item, overlay: hb.overlay }
+    const beat = hb.say ? { ...(hb.extra || {}), say: hb.say, text: hb.text, _id: `${prefix}-${k}`, shot: hb.shot || b0.shot, cut: true, face: { ...b0.face, ...(hb.face || {}) }, pose: { ...b0.pose, ...((hb.extra || {}).pose || {}) }, item: { ...b0.item, ...((hb.extra || {}).item || {}) }, overlay: hb.overlay, ...(hb.whatif === true ? { whatif: true, then: hb.then, gap: 0.35 } : {}) }
       : hb.text === undefined && !hb.flash ? { hold: hb.hold || 1.2, _id: `${prefix}-${k}`, shot: hb.shot || b0.shot, cut: true, face: { ...b0.face, ...(hb.face || {}) }, pose: b0.pose, item: b0.item }
       : { ...b0, shot: hb.shot || b0.shot, face: { ...b0.face, ...(hb.face || {}) } };
-    if (hb.whatif) { beat.sfx = { name: 'whoosh', volume: 0.6 }; sc.hookTitle = hb.whatif; }
+    if (hb.whatif) { beat.sfx = [{ name: 'whoosh', volume: 0.6 }, ...[].concat(beat.sfx || [])]; if (hb.whatif !== true) sc.hookTitle = hb.whatif; }
     sc.beats = [beat];
     if (hb.flash && hb.hold) sc.beats.push({ hold: hb.hold, _id: `${prefix}-${k}-hold` });
     sc.hook = true; out.push(sc);
@@ -177,7 +180,13 @@ export function timeScenes(list, vo, ep) {
   let clock = 0;
   return list.map((sc) => {
     let t = 0;
-    const beats = sc.beats.map((b, i) => {
+    const beats = sc.beats.flatMap((b0) => {
+      if (!(b0.say && b0.then && b0.then.length)) return [b0];
+      const { then, ...b } = b0;
+      return [{ ...b, _cues: then }, ...then.map((c) => ({ ...c, _cue: true }))];
+    });
+    let cueBase = null;
+    const timed = beats.map((b, i) => {
       const start = t;
       let dur, line = null;
       if (b.say) {
@@ -186,12 +195,22 @@ export function timeScenes(list, vo, ep) {
         const thought = (ep.thoughts || []).includes(b.say);
         dur = PRE + m.duration + (b.gap != null ? b.gap : thought ? POST_THOUGHT : POST);
         line = { id: b._id, start: start + PRE, dur: m.duration, speaker: b.say, text: b.text, env: m.env, file: m.file };
+        if (b._cues) {
+          // the line's visual cues: the voiced beat ends at the first cue, each cue runs to the next one
+          const full = dur, fr = b._cues.map((c) => Math.min(0.95, Math.max(0.05, c.frac)));
+          cueBase = { start, full, fr, k: 0 };
+          dur = full * fr[0];
+        }
+      } else if (b._cue) {
+        const c = cueBase, k = c.k++;
+        dur = c.full * ((k + 1 < c.fr.length ? c.fr[k + 1] : 1) - c.fr[k]);
       } else dur = b.hold;
       if (!(dur > 0)) throw new Error(`scene ${sc.id} beat ${i}: needs say or hold`);
       t += dur;
-      return { ...b, i, start, dur, line };
+      const { _cues, _cue, frac, ...rest } = b;
+      return { ...rest, i, start, dur, line };
     });
-    const s = { ...sc, beats, duration: r3(t), at: r3(clock) };
+    const s = { ...sc, beats: timed, duration: r3(t), at: r3(clock) };
     clock += t;
     return s;
   });
@@ -217,7 +236,17 @@ function sceneHtml(s, ep, L, short) {
   // captions (each line's last chunk lingers 0.25 s, but never past the next line's start)
   let ci = 0;
   const lineStarts = s.beats.filter((b) => b.line).map((b) => b.line.start);
-  for (const b of s.beats) if (b.line) {
+  for (const b of s.beats) if (b.line && b.whatif) {
+    const id = `${sid}-wi`, ws = b.line.text.split(/\s+/), total = ws.reduce((n, w) => n + w.length + 1, 0);
+    let acc = 0;
+    html += `<div id="${id}" class="clip whatif2" data-start="${r3(b.start)}" data-duration="${r3(end - b.start)}" data-track-index="3"><div class="wi-in" id="${id}-in">${ws.map((w, k) => `<span class="w" id="${id}-w${k}">${esc(w)}</span>`).join(' ')}</div></div>\n`;
+    tweens += `tl.fromTo('#${id}-in', { scale: 1.15, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: 'back.out(1.8)' }, ${r3(b.start + 0.02)});\n`;
+    ws.forEach((w, k) => {
+      const t0 = b.line.start + (b.line.dur * acc) / total; acc += w.length + 1;
+      tweens += `tl.to('#${id}-w${k}', { color: '${k === 0 || k === 1 ? '#FFD36E' : '#FFFFFF'}', duration: 0.12 }, ${r3(t0)});\n`;
+    });
+  }
+  for (const b of s.beats) if (b.line && !b.whatif) {
     const nextStart = lineStarts.find((x) => x > b.line.start + 0.001) ?? end;
     const cs = chunks(b.line.text, L.cap.words), total = cs.reduce((n, c) => n + c.length, 0);
     let t = b.line.start;
@@ -281,6 +310,9 @@ function sceneHtml(s, ep, L, short) {
   #${sid}-panel .ov-in svg { width: 100%; height: auto; display: block; filter: drop-shadow(8px 10px 0 rgba(42,36,51,.5)); }
   #${sid}-panel .blk { position: absolute; inset: 0; background: #000; z-index: 9; }
   #${sid}-panel .whatif { position: absolute; inset: 0; z-index: 9; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, rgba(20,16,26,.55), rgba(20,16,26,.78)); }
+  #${sid}-panel .whatif2 { position: absolute; left: 0; right: 0; top: 0; z-index: 9; padding: ${L.W > L.H ? 70 : 90}px 0 ${L.W > L.H ? 120 : 160}px; display: flex; justify-content: center; background: linear-gradient(180deg, rgba(20,16,26,.72) 0%, rgba(20,16,26,.45) 65%, rgba(20,16,26,0) 100%); }
+  #${sid}-panel .wi-in { width: ${L.W > L.H ? 1500 : 940}px; text-align: center; font: 900 ${L.W > L.H ? 76 : 70}px/1.14 Nunito, sans-serif; text-shadow: 0 4px 18px rgba(0,0,0,.85), 0 0 4px rgba(0,0,0,.9); text-wrap: balance; }
+  #${sid}-panel .wi-in .w { color: rgba(255,255,255,.42); }
   #${sid}-panel .whatif-in { width: ${L.W > L.H ? 1400 : 900}px; text-align: center; font: 900 ${L.W > L.H ? 84 : 74}px/1.12 Nunito, sans-serif; color: #fff; text-shadow: 0 5px 22px rgba(0,0,0,.8); text-wrap: balance; }
   #${sid}-panel .endcard { position: absolute; inset: 0; z-index: 10; background: linear-gradient(180deg, rgba(42,36,51,0) 20%, rgba(42,36,51,.88) 75%); display: flex; align-items: flex-end; justify-content: center; }
   #${sid}-panel .end-in { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-bottom: 90px; width: 1200px; text-align: center; }

@@ -44,10 +44,12 @@ Never edit `_index.md` registries by hand; after any story change run, in `reels
 
 1. Read `reels/story/story.md`, the chapter outline, the character files and the open promises (`story list promises --where status=planted`, or read `continuity/promises/`). Pay off what the roadmap says pays off.
 2. Write the script in `reels/story/chapters/chapter-NN.md` (`status: draft`), then stage it in `episode.mjs` with `format: 'reels'`, `scenes` (each with `location`, `actors` placed on marks, `beats`) and `segments` (`id`, `title`, `startBeat`/`endBeat` on scene boundaries, `reelHook` for parts 2-N, `cliffhangerSting`). Reference: `reels/episodes/001-room-402-403/episode.mjs`.
-3. **Hooks (owner's rule): every episode and every 9:16 part opens with a 3-4 s "What if…?" card**: the question in
-   big text over a teaser shot (`coldOpen: { whatif, at: 'scene:beat', shot, hold }` for the master and Part 1;
-   `reelHook: { whatif, at, shot, hold }` for every other part). Never a slow intro. The owner rejected flash-forward
-   montages with rewind cards: keep the What-if.
+3. **Hooks (owner's rule): every episode and every 9:16 part opens with a spoken "What if…?" hook.** The narrator SAYS
+   the question (voiced like any line) and the scene ACTS IT OUT underneath: 2-4 quick cuts, faces, moves, doors, sfx,
+   while the question lights up word by word as a big caption. Never a silent title card over a frozen shot, never a slow
+   intro. Spec: `coldOpen: { whatif, at: 'scene:beat', shot, face, then: [ { frac, shot, cut, face, move, act, door, show, sfx } ] }`
+   for the master and Part 1; the same as `reelHook` for every other part (`frac` = when the cue starts, 0-1 of the line).
+   Every part's hook is a What-if question in the viewer's "you" (the owner rejected flash-forward montages with rewind cards).
 4. Rules that carry over: show, don't just tell (props in hands, `act`, `move`, overlays, `label` action tags); holds of 1-2 s; Ethan's thoughts as italic narrator captions (deadpan, short); Ethan speaks in few words, Maya fast and warm; a surprise every 10-15 s; every segment opens on a hook and ends on a cliffhanger or punchline.
 5. **Framing (9:16 safe):** keep acting in actor shots (`close:<id>`, `two`, `two:a,b`) and the set shots. The stage reframes every shot for the 9:16 panel automatically (group shots widen to fit; `wide` becomes a full-body group shot), so never block important action far off to the side of a two-shot.
 6. Make it: `node tools/make-reels.mjs reels/episodes/NNN-<slug> --all` (or `bash scripts/make-episode.sh ... --all`). Review frames of the master and every part; fix and rerun with `--skip-voices` for visual-only changes.

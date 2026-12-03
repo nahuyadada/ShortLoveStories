@@ -21,7 +21,15 @@ export default {
     mug: { kind: 'penMug', count: 5 },
   },
   // the What-if hook that opens the 16:9 master and 9:16 Part 1
-  coldOpen: { whatif: "What if you and the girl you've secretly liked all semester suddenly end up living right next door?", at: 'p1-hall:0', shot: 'both', hold: 3.8 },
+  coldOpen: {
+    whatif: "What if you and the girl you've secretly liked all semester suddenly end up living right next door?",
+    at: 'p1-hall:5', shot: 'close:ethan', face: { ethan: 'nervous' },
+    then: [
+      { frac: 0.3, shot: 'd403', cut: true, door: { '403': { open: 1, dur: 0.35 } }, show: ['mayahoodie'], sfx: { name: 'real/door_open', volume: 0.7 } },
+      { frac: 0.55, shot: 'd403', move: { mayahoodie: { x: 1.6, z: -1.2, dur: 0.5 } }, pose: { mayahoodie: 'hold' }, item: { mayahoodie: 'basket' }, act: { mayahoodie: 'shake', ethan: 'lunge' }, face: { mayahoodie: 'shocked', ethan: 'shocked' }, sfx: { name: 'real/thud', delay: 0.3, volume: 0.8 } },
+      { frac: 0.8, shot: 'two', cut: true, face: { ethan: 'stunned', mayahoodie: 'stunned' } },
+    ],
+  },
   music: [
     { file: 'Wallpaper.mp3', from: 'p1-lecture', to: 'p1-lecture', volume: 0.26, fadeIn: 0.6, fadeOut: 1.0 },
     { file: 'Easy_Lemon.mp3', from: 'p1-leak', to: 'p1-hall', volume: 0.22, fadeIn: 0.8, fadeOut: 0.8 },
@@ -402,19 +410,59 @@ export default {
     { id: 'part-01', title: 'The Pen', startBeat: 'p1-lecture:0', endBeat: 'p1-hall:end',
       cliffhangerSting: { line: 'She knows his name.', next: 'PART 2 →' } },
     { id: 'part-02', title: 'Trying to Act Normal', startBeat: 'p2-hall:0', endBeat: 'p2-laundry:end',
-      reelHook: { whatif: 'What if your quiet crush from class opens the door right next to yours at midnight?', at: 'p2-hall:0', shot: 'two', hold: 3.6 },
+      reelHook: {
+        whatif: 'What if your quiet crush from class opens the door right next to yours at midnight?',
+        at: 'p1-hall:5', shot: 'd403', face: { ethan: 'nervous' },
+        then: [
+          { frac: 0.35, shot: 'd403', door: { '403': { open: 1, dur: 0.35 } }, show: ['mayahoodie'], sfx: { name: 'real/door_open', volume: 0.7 } },
+          { frac: 0.55, shot: 'd403', move: { mayahoodie: { x: 1.6, z: -1.2, dur: 0.5 } }, pose: { mayahoodie: 'hold' }, item: { mayahoodie: 'basket' }, face: { mayahoodie: 'shocked', ethan: 'shocked' }, act: { ethan: 'hop' } },
+          { frac: 0.78, shot: 'close:mayahoodie', cut: true, face: { mayahoodie: 'stunned' } },
+        ],
+      },
       cliffhangerSting: { line: 'He stayed.', next: 'PART 3 →' } },
     { id: 'part-03', title: 'The Midnight Laundry Room', startBeat: 'p3-bench:0', endBeat: 'p3-jacket:end',
-      reelHook: { whatif: "What if you're stuck alone with the girl you like in a quiet dorm basement at midnight?", at: 'p3-bench:1', shot: 'bench', hold: 3.6 },
+      reelHook: {
+        whatif: "What if you're stuck alone with the girl you like in a quiet dorm basement at midnight?",
+        at: 'p3-bench:1', shot: 'window',
+        then: [
+          { frac: 0.3, shot: 'bench', cut: true, face: { mayasit: 'soft', ethansit: 'deadpan' } },
+          { frac: 0.58, shot: 'close:mayasit', cut: true, face: { mayasit: 'hopeful' } },
+          { frac: 0.8, shot: 'close:ethansit', cut: true, face: { ethansit: 'nervous' }, act: { ethansit: 'hop' } },
+        ],
+      },
       cliffhangerSting: { line: 'What happened to his hands?', next: 'PART 4 →' } },
     { id: 'part-04', title: 'The Quiet Crack', startBeat: 'p4-hands:0', endBeat: 'p4-candy:end',
-      reelHook: { whatif: "What if the girl you like is the only person who notices you're barely holding it together?", at: 'p4-hands:0', shot: 'close:ethansittee', face: { ethansittee: 'sad' }, hold: 3.6 },
+      reelHook: {
+        whatif: "What if the girl you like is the only person who notices you're barely holding it together?",
+        at: 'p4-hands:0', shot: 'close:ethansittee', face: { ethansittee: 'sad' },
+        then: [
+          { frac: 0.35, shot: 'close:mayasitjacket', cut: true, face: { mayasitjacket: 'suspicious' } },
+          { frac: 0.6, shot: 'bench', cut: true, face: { mayasitjacket: 'sad', ethansittee: 'lookaway' } },
+          { frac: 0.8, shot: 'close:ethansittee', cut: true, face: { ethansittee: 'stunned' } },
+        ],
+      },
       cliffhangerSting: { line: 'What was she going to say?', next: 'PART 5 →' } },
     { id: 'part-05', title: 'Between 402 and 403', startBeat: 'p5-up:0', endBeat: 'p5-knock:end',
-      reelHook: { whatif: 'What if you walk your crush back to her door, and still have no idea if she feels the same?', at: 'p5-doors:0', shot: 'both', hold: 3.6 },
+      reelHook: {
+        whatif: 'What if you walk your crush back to her door, and still have no idea if she feels the same?',
+        at: 'p5-doors:0', shot: 'both',
+        then: [
+          { frac: 0.35, shot: 'close:mayahoodie', cut: true, face: { mayahoodie: 'tender' } },
+          { frac: 0.6, shot: 'close:ethantee', cut: true, face: { ethantee: 'hopeful' } },
+          { frac: 0.8, shot: 'close:mayahoodie', cut: true, face: { mayahoodie: 'lookaway' } },
+        ],
+      },
       cliffhangerSting: { line: 'Did she just knock?', next: 'PART 6 →' } },
     { id: 'part-06', title: 'Behind Door 403', startBeat: 'p6-402:0', endBeat: 'p6-morning:end',
-      reelHook: { whatif: 'He was sure she was just being polite, until we saw what she did behind Door 403.', at: 'p6-403:0', shot: 'wall', hold: 3.6 },
+      reelHook: {
+        whatif: 'What if the girl next door has been keeping a secret behind Door 403 all along?',
+        at: 'p6-403:0', shot: 'wall',
+        then: [
+          { frac: 0.35, shot: 'right', cut: true, pose: { mayahoodie: 'hold' }, item: { mayahoodie: 'pen' }, face: { mayahoodie: 'tender' } },
+          { frac: 0.62, shot: 'close:mayahoodie', cut: true, face: { mayahoodie: 'tender' } },
+          { frac: 0.82, shot: 'wall', cut: true },
+        ],
+      },
       cliffhangerSting: { line: 'Episode 2: The Wall', next: 'FOLLOW ♡' } },
   ],
 };
