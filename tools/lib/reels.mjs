@@ -310,8 +310,8 @@ function sceneHtml(s, ep, L, short) {
   #${sid}-panel .ov-in svg { width: 100%; height: auto; display: block; filter: drop-shadow(8px 10px 0 rgba(42,36,51,.5)); }
   #${sid}-panel .blk { position: absolute; inset: 0; background: #000; z-index: 9; }
   #${sid}-panel .whatif { position: absolute; inset: 0; z-index: 9; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, rgba(20,16,26,.55), rgba(20,16,26,.78)); }
-  #${sid}-panel .whatif2 { position: absolute; left: 0; right: 0; top: 0; z-index: 9; padding: ${L.W > L.H ? 70 : 90}px 0 ${L.W > L.H ? 120 : 160}px; display: flex; justify-content: center; background: linear-gradient(180deg, rgba(20,16,26,.72) 0%, rgba(20,16,26,.45) 65%, rgba(20,16,26,0) 100%); }
-  #${sid}-panel .wi-in { width: ${L.W > L.H ? 1500 : 940}px; text-align: center; font: 900 ${L.W > L.H ? 76 : 70}px/1.14 Nunito, sans-serif; text-shadow: 0 4px 18px rgba(0,0,0,.85), 0 0 4px rgba(0,0,0,.9); text-wrap: balance; }
+  #${sid}-panel .whatif2 { position: absolute; left: 0; right: 0; bottom: 0; z-index: 9; padding: ${L.W > L.H ? 150 : 200}px 0 ${L.W > L.H ? 56 : 70}px; display: flex; justify-content: center; background: linear-gradient(0deg, rgba(20,16,26,.78) 0%, rgba(20,16,26,.5) 60%, rgba(20,16,26,0) 100%); }
+  #${sid}-panel .wi-in { width: ${L.W > L.H ? 1500 : 940}px; text-align: center; font: 900 ${L.W > L.H ? 72 : 64}px/1.14 Nunito, sans-serif; text-shadow: 0 4px 18px rgba(0,0,0,.85), 0 0 4px rgba(0,0,0,.9); text-wrap: balance; }
   #${sid}-panel .wi-in .w { color: rgba(255,255,255,.42); }
   #${sid}-panel .whatif-in { width: ${L.W > L.H ? 1400 : 900}px; text-align: center; font: 900 ${L.W > L.H ? 84 : 74}px/1.12 Nunito, sans-serif; color: #fff; text-shadow: 0 5px 22px rgba(0,0,0,.8); text-wrap: balance; }
   #${sid}-panel .endcard { position: absolute; inset: 0; z-index: 10; background: linear-gradient(180deg, rgba(42,36,51,0) 20%, rgba(42,36,51,.88) 75%); display: flex; align-items: flex-end; justify-content: center; }
@@ -350,6 +350,7 @@ function sceneDoc(s, ep, L, short) {
 `;
   }
   const track = sceneTrack(s, ep, { width: P.w, height: P.h, end: s.duration });
+  track.sharedGL = true; // one WebGL context for the whole video (see engine/stage.js)
   track.cardScale = L.cardScale;
   const { html, tweens, css, sepia } = sceneHtml(s, ep, L, short);
   return `<template>

@@ -1125,9 +1125,17 @@
     constructor(canvas, track) {
       this.track = track;
       const W = track.width || 1080, H = track.height || 608;
-      this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
-      this.renderer.setPixelRatio(1);
-      this.renderer.setSize(W, H, false);
+      if (track.sharedGL) {
+        // long videos (the ~10-min reels master has 17+ scenes): browsers keep ~16 WebGL contexts and drop the oldest,
+        // so every scene shares one renderer per frame size and copies its frame onto its own canvas
+        const key = W + 'x' + H, pool = (G.__sharedGL = G.__sharedGL || {});
+        if (!pool[key]) { pool[key] = new THREE.WebGLRenderer({ canvas: document.createElement('canvas'), antialias: true, preserveDrawingBuffer: true }); pool[key].setPixelRatio(1); pool[key].setSize(W, H, false); }
+        this.renderer = pool[key]; this.out = canvas.getContext('2d');
+      } else {
+        this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+        this.renderer.setPixelRatio(1);
+        this.renderer.setSize(W, H, false);
+      }
       this.renderer.shadowMap.enabled = true;
       this.renderer.toneMapping = THREE.LinearToneMapping; this.renderer.toneMappingExposure = 1; // exposure dims the whole room when the power goes out
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1504,6 +1512,7 @@
         this.camera.position.copy(keepP); this.camera.quaternion.copy(keepQ);
       }
       this.renderer.render(this.scene, this.camera);
+      if (this.out) { const c = this.out.canvas; this.out.clearRect(0, 0, c.width, c.height); this.out.drawImage(this.renderer.domElement, 0, 0, c.width, c.height); }
     }
   }
 
