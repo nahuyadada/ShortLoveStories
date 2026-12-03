@@ -93,7 +93,8 @@ for (const t of targets) {
   log(`render ${t} -> out/${name(t)}.mp4`);
   const ra = [HF, 'render', '-o', mp4, '-q', opt('--quality', 'looks'), '-w', opt('--workers', 'auto')];
   if (opt('--fps')) ra.push('-f', opt('--fps'));
-  const r = run(node, ra, { cwd: dir });
+  // the ~10-min master page takes longer than the renderer's 45 s readiness budget on slower PCs
+  const r = run(node, ra, { cwd: dir, env: { PRODUCER_PLAYER_READY_TIMEOUT_MS: process.env.PRODUCER_PLAYER_READY_TIMEOUT_MS || '300000', PRODUCER_PAGE_NAVIGATION_TIMEOUT_MS: process.env.PRODUCER_PAGE_NAVIGATION_TIMEOUT_MS || '300000' } });
   if (r.status !== 0 || !existsSync(mp4)) { console.error(`render ${t} failed`); process.exit(8); }
   const a = run(node, [HF, 'audio', mp4, '--json'], { cwd: dir, capture: true });
   try {
