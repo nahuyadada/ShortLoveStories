@@ -1,18 +1,17 @@
 ---
-title: Two Cups
+title: The Rooftop
 number: 6
-pov: hana
+pov: ethan
 locations:
-  - cafe-interior
+  - dorm-rooftop
+  - hallway-floor4
 characters:
-  - hana
-  - ren
-  - mr-sato
-  - kenji
+  - ethan
+  - maya
 mentions: []
 arcs-advanced:
-  - second-cup
   - season-1-slow-burn
+  - homesick
 status: outline
 hook: reversal
 mode: ""
@@ -21,21 +20,21 @@ time: ""
 word-count: 0
 ---
 
-# Chapter 6: Two Cups
+# Chapter 6: The Rooftop
 
 ## Outline
 
-**Cold-open hook:** Mr. Sato's wedding anniversary. He orders three cups.
+**What-if hook:** What if you finally decide to tell her, and then hear her say "I love you" on the phone?
 
-Segments (each about 85-95 s, each a standalone 9:16 Short):
+Segments (6, ~95-105 s each, each a standalone 9:16 Short):
 
-1. Cold open: Friday, Mr. Sato asks for three cups. Ren hesitates.
-2. The third cup is for Ren: 'Sit.' Their first real conversation.
-3. Hana arrives; Mr. Sato tells them how he met Michiko at a cafe and waited three years to ask.
-4. Contrast: Ren is curt with a man who complains about the old customer taking up a table.
-5. Tearjerker: 'We wasted three years being polite. Don't wait.' He says it to Hana, not to Ren.
-6. Dual-POV: Hana's inner voice: she was going to ask Ren something tonight. She doesn't.
-7. Hook: Hana's manager calls: from next month she moves to the night shift at another branch.
+1. Ethan, recovered, wants to repay her: a rooftop picnic of instant ramen.
+2. She wears his jacket (callback).
+3. City lights; she counts them when nervous (counting crumb).
+4. He decides to tell her. Her phone rings; she says "I miss you, I love you, see you at break".
+5. Tear beat: Ethan thinks it is a boyfriend back home (it is her little brother).
+6. Silent crumb: Maya on the phone, looking at Ethan while she says it.
+7. Hook: Ethan says "Goodnight, neighbor" and leaves first.
 
 ---
 

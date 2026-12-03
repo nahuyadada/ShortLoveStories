@@ -32,6 +32,10 @@
     // Love Story Reels presets: warm_10pm (cafe after dark), rainy_night (outdoors in the rain)
     cafe: { sky: 0x1E2A4A, bg: 0x3A2F38, hemi: [0xffe6c8, 0x5a4a50, 0.72], sun: [0xffd9a8, 0.55], window: 0x1E2A4A, tint: 0xfff3e6 },
     rainnight: { sky: 0x161D33, bg: 0x161D33, hemi: [0x9aa6d6, 0x2a2440, 0.62], sun: [0xc4ccff, 0.42], window: 0x1E2A4A, tint: 0xd3d8f0, rain: true },
+    // Room 402 & 403: dorm night (warm desk lamps), fluorescent (hallway / basement), morning
+    dormnight: { sky: 0x1A2238, bg: 0x2E2A3A, hemi: [0xffe9d0, 0x4a4256, 0.68], sun: [0xffe2bc, 0.5], window: 0x1A2238, tint: 0xfff1e6 },
+    fluoro: { sky: 0x1A2238, bg: 0x2E3440, hemi: [0xe8eef6, 0x4a5062, 0.5], sun: [0xe6eefc, 0.32], window: 0x1A2238, tint: 0xf0f3fa },
+    morning: { sky: 0xCFE6F5, bg: 0xF1E7D8, hemi: [0xffffff, 0xb9a88e, 0.66], sun: [0xfff4e0, 0.7], window: 0xCFE6F5, tint: 0xffffff },
   };
 
   // ---------- small helpers ----------
@@ -924,6 +928,191 @@
         update(t) { rainUpd(t); },
       };
     },
+    // ===== Room 402 & 403 sets =====
+    // floor-4 dorm hallway: doors 401-404 on the back wall (402 and 403 open onto lit rooms), fluorescent tubes,
+    // a rainy window at the end. props.doors [{t, id:'402', open:0..1, dur}], props.gift (coffee + note at 402)
+    dormhall(b, M, props) {
+      const night = M.window === 0x1A2238;
+      b.box(16, 0.2, 8, 0x9C978C, 0, -0.1, 0, { cast: false });
+      for (let i = -8; i <= 8; i++) b.box(0.02, 0.01, 8, 0xA39A8E, i * 0.9, 0.005, 0, { cast: false, outline: 0 });
+      const D = [['401', -4.6, null], ['402', -1.5, 0xE6DCCB], ['403', 1.5, 0xF2D9DD], ['404', 4.6, null]], DW = 1.1, DH = 2.3, WZ = -1.8;
+      const gaps = D.filter((d) => d[2]).map(([, x]) => [x - DW / 2, x + DW / 2]);
+      const strip = (y, h, d, z, color, o) => { let from = -8; for (const [a, c] of [...gaps, [8, 8]]) { if (a > from) b.box(a - from, h, d, color, (a + from) / 2, y, z, o); from = c; } };
+      strip(2.0, 4.0, 0.2, WZ, 0xCFC9B8, { cast: false, outline: 0 });
+      for (const [, x, room] of D) if (room) b.box(DW, 4.0 - DH, 0.2, 0xCFC9B8, x, DH + (4.0 - DH) / 2, WZ, { cast: false, outline: 0 });
+      strip(0.06, 0.12, 0.24, WZ + 0.12, 0x8A8F99, { outline: 0 });
+      const doors = {};
+      for (const [id, x, room] of D) {
+        b.box(0.1, DH + 0.1, 0.2, 0x6B5A4A, x - DW / 2 - 0.05, (DH + 0.1) / 2, WZ + 0.12);
+        b.box(0.1, DH + 0.1, 0.2, 0x6B5A4A, x + DW / 2 + 0.05, (DH + 0.1) / 2, WZ + 0.12);
+        b.box(DW + 0.2, 0.1, 0.2, 0x6B5A4A, x, DH + 0.05, WZ + 0.12);
+        const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.2), new THREE.MeshBasicMaterial({ map: boardTex([id], { bg: '#2F3A4A', fg: '#F4F1E8', font: 80, w: 256, h: 120 }) }));
+        plate.position.set(x, DH + 0.3, WZ + 0.12); b.g.add(plate);
+        if (!room) { b.box(DW, DH, 0.08, 0x8A6F57, x, DH / 2, WZ + 0.06); continue; }
+        // a lit room behind the doorway
+        b.box(0.1, 3.0, 2.0, room, x - 0.9, 1.5, WZ - 1.05, { cast: false, outline: 0 });
+        b.box(0.1, 3.0, 2.0, room, x + 0.9, 1.5, WZ - 1.05, { cast: false, outline: 0 });
+        b.box(1.9, 3.0, 0.1, room, x, 1.5, WZ - 2.0, { cast: false, outline: 0 });
+        b.flat(1.8, 2.0, 0x9C8A74, x, 0.004, WZ - 1.05, {});
+        const rl = new THREE.PointLight(0xffe2b0, 0.6, 3); rl.position.set(x, 2.3, WZ - 1.0); b.g.add(rl);
+        // door leaf on a hinge (opens into the room)
+        const hinge = new THREE.Group(); hinge.position.set(x - DW / 2, 0, WZ - 0.02); b.g.add(hinge);
+        const leaf = new THREE.Mesh(new THREE.BoxGeometry(DW, DH, 0.07), toon(0x8A6F57)); leaf.position.set(DW / 2, DH / 2, 0); hinge.add(leaf);
+        const knob = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), toon(0xD9C38A)); knob.position.set(DW - 0.12, 1.05, 0.06); hinge.add(knob);
+        doors[id] = hinge;
+      }
+      // fluorescent tubes, a corkboard, the rainy end window
+      for (const lx of [-4, 0, 4]) b.box(1.6, 0.05, 0.14, 0xffffff, lx, 3.6, -0.4, { outline: 0, material: basic(0xF8FBFF) });
+      const hl = new THREE.PointLight(night ? 0xeef4ff : 0xfff6e0, 0.35, 9); hl.position.set(0, 3.2, 0.4); b.g.add(hl);
+      b.box(1.0, 0.7, 0.05, 0xB88A5A, 3.05, 1.7, WZ + 0.12, { outline: 0.01 });
+      [[2.8, 1.85, 0xFFE27A], [3.2, 1.6, 0x9FD3F2], [3.0, 1.9, 0xF7A1B0]].forEach(([nx, ny, c]) => b.box(0.22, 0.2, 0.02, c, nx, ny, WZ + 0.16, { outline: 0, material: basic(c) }));
+      b.box(0.2, 4, 8, 0xDDD6C9, 7.2, 2, 0, { cast: false, outline: 0 });
+      b.box(0.06, 1.6, 1.4, M.window, 7.08, 2.0, -0.6, { outline: 0, material: basic(night ? 0x1A2238 : M.window) });
+      const dropsUpd = night ? windowDrops(b, 7.04, 2.0, -0.6, 1.2, 1.5, 18) : () => {};
+      // the gift at 402: a coffee cup on the floor and a sticky note on the door
+      const cup = b.cyl(0.07, 0.18, 0xE9D8BF, -1.25, 0.09, -1.45, { outline: 0 });
+      const lid = b.cyl(0.075, 0.03, 0x6B4A36, -1.25, 0.195, -1.45, { outline: 0 });
+      const note = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.16), basic(0xFFE27A)); note.position.set(DW / 2 - 0.25, 1.45, 0.04); doors['402'].add(note);
+      const giftKeys = props.gift || [];
+      const doorKeys = props.doors || [];
+      return {
+        shots: {
+          wide: { pos: [0, 1.9, 7.2], at: [0, 1.3, -1.5] },
+          both: { pos: [0, 1.7, 4.4], at: [0, 1.3, -1.8] },
+          d402: { pos: [-1.5, 1.6, 2.6], at: [-1.5, 1.3, -2.2] },
+          d403: { pos: [1.5, 1.6, 2.6], at: [1.5, 1.3, -2.2] },
+          gift: { pos: [-1.2, 0.9, 0.9], at: [-1.3, 0.5, -1.8] },
+          end: { pos: [3.2, 1.8, 1.6], at: [7.0, 1.8, -0.6] },
+        },
+        update(t) {
+          dropsUpd(t);
+          for (const [id, h] of Object.entries(doors)) {
+            let open = 0;
+            for (const k of doorKeys) if (k.id === id && t >= k.t) { const u = clamp((t - k.t) / (k.dur || 0.5)); open = open + (k.open - open) * ease(u); }
+            h.rotation.y = open * 1.5;
+          }
+          const g = lastKey(giftKeys, t), on = !!(g && g.on);
+          cup.visible = lid.visible = note.visible = on;
+        },
+      };
+    },
+    // basement laundry room at midnight: washers and dryers on the back wall, a bench in front of them,
+    // a high window strip with rain, a flickering tube. props.spin [{t, on}] spins dryer 2; L.flash = thunder
+    laundry(b, M, props) {
+      b.box(14, 0.2, 9, 0x737A84, 0, -0.1, 0, { cast: false });
+      for (let i = -7; i <= 7; i++) b.box(0.02, 0.01, 9, 0x7A8088, i * 0.9, 0.005, 0, { cast: false, outline: 0 });
+      b.box(14, 4.0, 0.2, 0xB7BDB2, 0, 2.0, -2.9, { cast: false, outline: 0 });
+      b.box(0.2, 4.0, 9, 0xC4C9C2, -6.2, 2.0, 0, { cast: false, outline: 0 });
+      // high window strip with rain
+      b.box(5.2, 0.6, 0.1, 0x5A6068, -0.6, 3.25, -2.82);
+      const glass = b.box(5.0, 0.48, 0.04, 0x1A2238, -0.6, 3.25, -2.76, { outline: 0, material: basic(0x1A2238) });
+      const dropsUpd = windowDrops(b, -0.6, 3.25, -2.74, 4.8, 0.45, 26);
+      // machines: 6 in a row (washers left, dryers right)
+      const drums = [];
+      for (let i = 0; i < 6; i++) {
+        const x = -4.2 + i * 1.15, dry = i >= 3;
+        b.box(1.0, 1.15, 0.85, dry ? 0xD6D4CE : 0xE0E0DC, x, 0.575, -2.35);
+        b.box(1.0, 0.16, 0.2, 0xBFC3C8, x, 1.08, -1.95, { outline: 0.008 });
+        b.cyl(0.32, 0.05, 0x5A6068, x, 0.55, -1.91, { rx: Math.PI / 2, outline: 0.01 });
+        const drum = new THREE.Mesh(new THREE.CircleGeometry(0.26, 24), basic(dry ? 0x34405A : 0x5B7DB1, { transparent: true, opacity: 0.85 }));
+        drum.position.set(x, 0.55, -1.88); b.g.add(drum);
+        const sock = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.08), basic([0xF7A1B0, 0xFFE27A, 0x9FD3F2][i % 3])); sock.position.set(x + 0.08, 0.5, -1.875); b.g.add(sock);
+        const led = new THREE.Mesh(new THREE.CircleGeometry(0.03, 10), basic(0x6BD38A)); led.position.set(x + 0.36, 1.08, -1.84); b.g.add(led);
+        drums.push({ drum, sock, led, x, i });
+      }
+      b.box(2.0, 1.0, 0.6, 0xC9B293, 3.2, 0.5, -2.45);                       // folding table
+      b.box(2.1, 0.08, 0.7, 0xE8D7B0, 3.2, 1.02, -2.45);
+      b.box(0.5, 0.35, 0.4, 0x8FB3D9, 2.8, 1.23, -2.45, { outline: 0.01 });    // detergent
+      b.box(0.3, 0.45, 0.3, 0xF2C14E, 3.5, 1.28, -2.45, { outline: 0.01 });
+      // bench in front of the machines
+      b.box(2.4, 0.08, 0.5, 0x9C6B4A, -0.9, 0.45, -1.15);
+      for (const dx of [-1.0, 1.0]) b.box(0.08, 0.44, 0.44, 0x4A4E58, -0.9 + dx, 0.22, -1.15, { outline: 0.01 });
+      // fluorescent tube (flickers on thunder)
+      const tube = b.box(2.4, 0.06, 0.14, 0xffffff, -0.5, 3.7, -0.6, { outline: 0, material: basic(0xF8FBFF) });
+      const tl = new THREE.PointLight(0xeef4ff, 0.45, 10); tl.position.set(-0.5, 3.4, 0.2); b.g.add(tl);
+      const spinKeys = props.spin || [];
+      return {
+        shots: {
+          wide: { pos: [0, 1.9, 6.6], at: [-0.4, 1.2, -1.6] },
+          bench: { pos: [-0.9, 1.25, 2.5], at: [-0.9, 0.95, -1.2] },
+          machines: { pos: [-0.6, 1.1, 1.6], at: [-0.6, 0.6, -2.0] },
+          dryer: { pos: [-0.75, 0.75, 0.2], at: [-0.75, 0.55, -1.9] },
+          window: { pos: [-0.6, 2.5, 0.4], at: [-0.6, 3.25, -2.8] },
+        },
+        update(t, L) {
+          dropsUpd(t);
+          const k = lastKey(spinKeys, t), on = !!(k && k.on);
+          for (const d of drums) { if (d.i === 3 || (on && d.i === 1)) { const a = t * (d.i === 3 ? 7 : 5); d.sock.position.set(d.x + Math.cos(a) * 0.12, 0.55 + Math.sin(a) * 0.12, -1.875); d.sock.rotation.z = a; } }
+          const flash = L ? L.flash : 0;
+          glass.material.color.setHex(flash > 0 ? 0xE8F0FF : 0x1A2238);
+          const flick = flash > 0 ? 0.2 : 1; tube.material.color.setScalar(flick); tl.intensity = 0.45 * flick;
+        },
+      };
+    },
+    // two dorm rooms side by side, cut open like a dollhouse: 402 (Ethan, left) | wall | 403 (Maya, right).
+    // Desks back to back across the shared wall. props.leak (drip onto the left desk), props.labels ['211', '']
+    rooms(b, M, props) {
+      b.box(14, 0.2, 9, 0xB8926A, 0, -0.1, 0, { cast: false });
+      for (let i = -7; i <= 7; i++) b.box(0.02, 0.01, 9, 0xA37F58, i * 0.9, 0.005, 0, { cast: false, outline: 0 });
+      b.box(14, 3.6, 0.2, 0xE6DCCB, -3.5, 1.8, -2.9, { cast: false, outline: 0 });
+      b.box(7, 3.6, 0.2, 0xF2D9DD, 3.5, 1.8, -2.88, { cast: false, outline: 0 });
+      b.box(0.24, 3.6, 4.0, 0xD9CDBB, 0, 1.8, -0.9);                                       // the shared wall
+      b.box(0.28, 0.2, 4.0, 0x8A7560, 0, 3.6, -0.9, { outline: 0.01 });
+      const side = (d) => {
+        const L = d < 0, x0 = d * 3.2;
+        // window with rain
+        b.box(1.6, 1.3, 0.1, 0x7A6450, x0 + d * 0.4, 2.15, -2.82);
+        const glass = b.box(1.44, 1.14, 0.04, M.window, x0 + d * 0.4, 2.15, -2.76, { outline: 0, material: basic(M.window === 0x1A2238 ? 0x1A2238 : M.window) });
+        // bed along the outer wall
+        b.box(1.2, 0.42, 2.4, 0x6B5A4A, d * 5.2, 0.21, -1.6);
+        b.box(1.1, 0.16, 2.3, L ? 0xC9D3E0 : 0xF7D1DA, d * 5.2, 0.5, -1.6);
+        b.box(0.9, 0.14, 0.5, 0xF4F1E8, d * 5.2, 0.62, -2.55);
+        // desk against the shared wall, lamp, chair
+        b.box(1.5, 0.06, 0.75, 0xA88464, d * 1.05, 0.78, -2.3);
+        for (const dx of [-0.65, 0.65]) b.box(0.06, 0.76, 0.06, 0x6B5A4A, d * 1.05 + dx, 0.38, -2.0, { outline: 0.008 });
+        b.box(0.5, 0.06, 0.45, 0x5A6068, d * 1.05, 0.46, -1.4); b.box(0.5, 0.55, 0.06, 0x5A6068, d * 1.05, 0.75, -1.62);
+        b.cyl(0.1, 0.03, 0x2A2433, d * 0.55, 0.82, -2.5, { outline: 0.008 }); b.cyl(0.015, 0.45, 0x2A2433, d * 0.55, 1.04, -2.5, { outline: 0 });
+        const shade = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.18, 16, 1, true), toon(L ? 0xF2D7A6 : 0xF7A1B0, { side: THREE.DoubleSide, emissive: new THREE.Color(0xFFD28A), emissiveIntensity: 0.8 }));
+        shade.position.set(d * 0.55, 1.3, -2.5); b.g.add(shade);
+        const lamp = new THREE.PointLight(0xffd59a, 0.75, 4.5, 2); lamp.position.set(d * 0.9, 1.4, -1.9); b.g.add(lamp);
+        return glass;
+      };
+      side(-1); side(1);
+      // Ethan (402): one cardboard box, a cup of black pens, a stack of textbooks
+      b.box(0.6, 0.45, 0.5, 0xC9A27A, -3.4, 0.225, -2.3); b.box(0.62, 0.02, 0.52, 0xB8926A, -3.4, 0.46, -2.3, { outline: 0.006 });
+      b.cyl(0.06, 0.14, 0x5A6068, -1.45, 0.88, -2.45, { outline: 0.006 }); for (let i = 0; i < 3; i++) b.box(0.012, 0.18, 0.012, 0x1A1A1A, -1.47 + i * 0.02, 0.98, -2.45, { outline: 0 });
+      [0x5B7DB1, 0x8E5B5B, 0x2F5D50].forEach((c, i) => b.box(0.45, 0.07, 0.32, c, -1.0, 0.85 + i * 0.07, -2.4, { outline: 0.006 }));
+      // Maya (403): fairy lights, plant, posters, a ceramic mug of BLUE pens (five), a candy jar
+      for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), basic([0xFFE27A, 0xF7A1B0, 0x9FD3F2][i % 3], { toneMapped: false })); m.position.set(1.0 + i * 0.4, 3.0 - Math.sin((i / 13) * Math.PI) * 0.3, -2.76); b.g.add(m); }
+      b.cyl(0.12, 0.2, 0xC57B57, 6.2, 1.08, -2.6, { outline: 0.01 }); b.blob(0.2, 0x6E8F5E, 6.2, 1.3, -2.6);
+      [[2.4, 0x9FD3F2], [5.3, 0xFFE27A]].forEach(([px, c]) => b.box(0.7, 0.9, 0.02, c, px, 2.4, -2.76, { outline: 0.008 }));
+      b.cyl(0.075, 0.16, 0xF4F1E8, 1.4, 0.89, -2.45, { outline: 0.008 });
+      for (let i = 0; i < 5; i++) { const pen = b.box(0.014, 0.2, 0.014, 0x3D6FD9, 1.36 + i * 0.02, 1.0, -2.45, { outline: 0 }); pen.rotation.z = (i - 2) * 0.12; }
+      b.cyl(0.08, 0.16, 0xE9F4F8, 0.85, 0.89, -2.4, { outline: 0.008 }); b.blob(0.05, 0xF2D04E, 0.85, 0.92, -2.4);
+      // the leak (left room): a drip from the ceiling onto the desk, a growing puddle
+      const leak = props.leak !== undefined;
+      const drip = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), basic(0x9FD3F2)); drip.visible = false; b.g.add(drip);
+      const puddle = new THREE.Mesh(new THREE.CircleGeometry(0.3, 24), basic(0x9FD3F2, { transparent: true, opacity: 0.6 })); puddle.rotation.x = -Math.PI / 2; puddle.position.set(-1.1, 0.815, -2.2); puddle.visible = false; b.g.add(puddle);
+      const label = props.labels && props.labels[0];
+      if (label) { const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.24), new THREE.MeshBasicMaterial({ map: boardTex([label], { bg: '#2F3A4A', fg: '#F4F1E8', font: 80, w: 256, h: 120 }) })); pl.position.set(-3.2, 3.2, -2.78); b.g.add(pl); }
+      return {
+        shots: {
+          wide: { pos: [0, 2.3, 8.2], at: [0, 1.3, -1.4] },
+          left: { pos: [-2.7, 1.7, 3.6], at: [-2.7, 1.15, -1.6] },
+          right: { pos: [2.7, 1.7, 3.6], at: [2.7, 1.15, -1.6] },
+          deskL: { pos: [-1.1, 1.5, 0.9], at: [-1.1, 0.95, -2.4] },
+          deskR: { pos: [1.1, 1.5, 0.9], at: [1.1, 0.95, -2.4] },
+          mug: { pos: [1.35, 1.15, -1.55], at: [1.4, 0.95, -2.45] },
+          wall: { pos: [0, 1.6, 3.0], at: [0, 1.4, -1.2] },
+          ceiling: { pos: [-1.1, 1.3, 0.2], at: [-1.1, 2.6, -2.2] },
+        },
+        update(t) {
+          if (!leak) return;
+          const u = (t * 0.9) % 1; drip.visible = true; drip.position.set(-1.1, 3.5 - u * 2.7, -2.2);
+          puddle.visible = true; const r = Math.min(1.6, 0.3 + t * 0.08); puddle.scale.set(r, r, 1);
+        },
+      };
+    },
   };
 
   // ---------- the stage ----------
@@ -947,7 +1136,7 @@
       this.aspect = W / H; // < 1.2 = vertical frame (9:16 Shorts): responsive framing in shotPose
       const M = MOODS[track.mood] || MOODS.day;
       this.mood = M;
-      this.scene.background = new THREE.Color(['classroom', 'train', 'konbini', 'bedroom', 'livingroom', 'cafe', 'hallway', 'tomoshibi'].includes(track.set) ? M.bg : M.sky);
+      this.scene.background = new THREE.Color(['classroom', 'train', 'konbini', 'bedroom', 'livingroom', 'cafe', 'hallway', 'tomoshibi', 'dormhall', 'laundry', 'rooms'].includes(track.set) ? M.bg : M.sky);
       const world = new THREE.Group(); this.scene.add(world);
       this.hemi = new THREE.HemisphereLight(M.hemi[0], M.hemi[1], M.hemi[2]); world.add(this.hemi);
       const sun = new THREE.DirectionalLight(M.sun[0], M.sun[1]);

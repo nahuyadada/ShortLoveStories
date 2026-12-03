@@ -1,6 +1,6 @@
 ---
 type: world-registry
-story: open-until-10-15
+story: room-402-403
 ---
 
 # Worldbuilding
@@ -13,10 +13,15 @@ story: open-until-10-15
 
 | Name | Type | Region | File |
 |------|------|--------|------|
-| Cafe Interior | Building | the neighbourhood by the train line | [cafe-interior](locations/cafe-interior.md) |
-| Hana Apartment | Residence | two stops down the line | [hana-apartment](locations/hana-apartment.md) |
-| Rainy Street | Street | the neighbourhood by the train line | [rainy-street](locations/rainy-street.md) |
-| Train Station | Station | the neighbourhood by the train line | [train-station](locations/train-station.md) |
+| Campus Library | Building | campus | [campus-library](locations/campus-library.md) |
+| Dorm Rooftop | Building | campus | [dorm-rooftop](locations/dorm-rooftop.md) |
+| Hallway Floor 4 | Building | campus | [hallway-floor4](locations/hallway-floor4.md) |
+| Laundry Room | Building | campus | [laundry-room](locations/laundry-room.md) |
+| Lecture Hall | Building | campus | [lecture-hall](locations/lecture-hall.md) |
+| Rainy Quad | Outdoor | campus | [rainy-quad](locations/rainy-quad.md) |
+| Room 211 | Residence | campus | [room-211](locations/room-211.md) |
+| Room 402 | Residence | campus | [room-402](locations/room-402.md) |
+| Room 403 | Residence | campus | [room-403](locations/room-403.md) |
 
 ## Systems
 
@@ -34,7 +39,8 @@ story: open-until-10-15
 
 | Name | Type | Status | File |
 |------|------|--------|------|
-| Black Umbrella | Object | active | [black-umbrella](artifacts/black-umbrella.md) |
-| The Open Sign | Object | active | [open-sign](artifacts/open-sign.md) |
-| Pink Umbrella | Object | active | [pink-umbrella](artifacts/pink-umbrella.md) |
-| The Note | Object | hidden | [the-note](artifacts/the-note.md) |
+| Blue Pens | Object | active | [blue-pens](artifacts/blue-pens.md) |
+| Lemon Candy | Object | active | [lemon-candy](artifacts/lemon-candy.md) |
+| The Pen Mug | Object | active | [pen-mug](artifacts/pen-mug.md) |
+| Sticky Notes | Object | active | [sticky-notes](artifacts/sticky-notes.md) |
+| Zip-Up Jacket | Object | active | [zip-up-jacket](artifacts/zip-up-jacket.md) |

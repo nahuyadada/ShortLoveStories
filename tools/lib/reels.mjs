@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { mkdirSync, writeFileSync, readFileSync, copyFileSync, existsSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { r3, chunks, sceneTrack } from './scene-core.mjs';
-import { phone, stickyNote, voicemail } from '../../engine/overlays.js';
+import { phone, stickyNote, voicemail, chat, plasters, palm, fingertips, penMug } from '../../engine/overlays.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const PRE = 0.04, POST = 0.16, POST_THOUGHT = 0.24;
@@ -99,6 +99,7 @@ export function normalize(ep, series, locs) {
 // Older forms still work: { flash: 'scene:i', hold } and { say, text, from: 'scene' }.
 export function hookBeats(h, firstSceneId) {
   if (!h) return [];
+  if (h.whatif) return [{ hold: h.hold || 3.6, at: h.at || `${firstSceneId}:0`, shot: h.shot, face: h.face, whatif: h.whatif }];
   if (h.beats) return h.beats;
   if (h.flash) return [{ flash: h.flash, hold: h.hold }];
   if (h.say) return [{ say: h.say, text: h.text, at: `${h.from || firstSceneId}:0`, shot: h.shot, face: h.face, hold: h.hold }];
@@ -131,6 +132,7 @@ function hookScenes(h, prefix, scenes, firstSceneId) {
     const beat = hb.say ? { say: hb.say, text: hb.text, _id: `${prefix}-${k}`, shot: hb.shot || b0.shot, cut: true, face: { ...b0.face, ...(hb.face || {}) }, pose: b0.pose, item: b0.item, overlay: hb.overlay }
       : hb.text === undefined && !hb.flash ? { hold: hb.hold || 1.2, _id: `${prefix}-${k}`, shot: hb.shot || b0.shot, cut: true, face: { ...b0.face, ...(hb.face || {}) }, pose: b0.pose, item: b0.item }
       : { ...b0, shot: hb.shot || b0.shot, face: { ...b0.face, ...(hb.face || {}) } };
+    if (hb.whatif) { beat.sfx = { name: 'whoosh', volume: 0.6 }; sc.hookTitle = hb.whatif; }
     sc.beats = [beat];
     if (hb.flash && hb.hold) sc.beats.push({ hold: hb.hold, _id: `${prefix}-${k}-hold` });
     sc.hook = true; out.push(sc);
@@ -203,7 +205,9 @@ function overlayArt(o, ep) {
   if (kind === 'note') return stickyNote(data);
   if (kind === 'voicemail') return voicemail(data);
   if (kind === 'phone') return phone(data);
-  throw new Error(`unknown overlay "${k.kind}" (have note, voicemail, phone, or a name defined in ep.overlays)`);
+  const ART = { chat, plasters, palm, fingertips, penMug };
+  if (ART[kind]) return ART[kind](data);
+  throw new Error(`unknown overlay "${k.kind}" (have note, voicemail, phone, ${Object.keys(ART).join(', ')}, or a name defined in ep.overlays)`);
 }
 
 function sceneHtml(s, ep, L, short) {
@@ -251,6 +255,11 @@ function sceneHtml(s, ep, L, short) {
       tweens += `tl.fromTo('#${id}-in', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, ${r3(b.start + 0.4)});\n`;
     }
   });
+  if (s.hookTitle) {
+    html += `<div id="${sid}-whatif" class="whatif"><div class="whatif-in" id="${sid}-whatif-in">${esc(s.hookTitle)}</div></div>\n`;
+    tweens += `tl.fromTo('#${sid}-whatif-in', { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: 'back.out(1.8)' }, 0.05);\n`;
+    tweens += `tl.to('#${sid}-whatif-in', { scale: 1.04, duration: ${r3(Math.max(0.5, end - 0.4))}, ease: 'none' }, 0.33);\n`;
+  }
   const sepia = s.mood === 'sepia' ? `<div class="sepia"></div>` : '';
   const capBottom = L.cap.bottom;
   const css = `
@@ -271,6 +280,8 @@ function sceneHtml(s, ep, L, short) {
   #${sid}-panel .ov-in { width: ${L.overlayW}px; }
   #${sid}-panel .ov-in svg { width: 100%; height: auto; display: block; filter: drop-shadow(8px 10px 0 rgba(42,36,51,.5)); }
   #${sid}-panel .blk { position: absolute; inset: 0; background: #000; z-index: 9; }
+  #${sid}-panel .whatif { position: absolute; inset: 0; z-index: 9; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, rgba(20,16,26,.55), rgba(20,16,26,.78)); }
+  #${sid}-panel .whatif-in { width: ${L.W > L.H ? 1400 : 900}px; text-align: center; font: 900 ${L.W > L.H ? 84 : 74}px/1.12 Nunito, sans-serif; color: #fff; text-shadow: 0 5px 22px rgba(0,0,0,.8); text-wrap: balance; }
   #${sid}-panel .endcard { position: absolute; inset: 0; z-index: 10; background: linear-gradient(180deg, rgba(42,36,51,0) 20%, rgba(42,36,51,.88) 75%); display: flex; align-items: flex-end; justify-content: center; }
   #${sid}-panel .end-in { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-bottom: 90px; width: 1200px; text-align: center; }
   #${sid}-panel .end-line { font: 900 60px/1.1 Nunito, sans-serif; color: #fff; text-shadow: 0 4px 14px rgba(0,0,0,.8); text-wrap: balance; }
@@ -484,6 +495,7 @@ export async function buildReels(specPath, ep, target = 'master') {
   for (const s of timed) for (const b of s.beats) for (const e of [].concat(b.sfx || [])) {
     const c = typeof e === 'string' ? { name: e } : e, src = join(ROOT, 'sfx', c.name + '.m4a');
     if (!existsSync(src)) throw new Error(`unknown sfx "${c.name}" (see sfx/ and tools/make_sfx.py)`);
+    mkdirSync(dirname(join(out, 'assets/sfx', c.name + '.m4a')), { recursive: true }); // sfx/real/<name>
     copyFileSync(src, join(out, 'assets/sfx', c.name + '.m4a'));
     const t0 = r3(s.at + b.start + (c.delay || 0)), d = r3(Math.min(probe(src), TOTAL - t0));
     if (d > 0.05) sfx += `    <audio id="sfx-${n}" class="clip" src="assets/sfx/${c.name}.m4a" data-start="${t0}" data-duration="${d}" data-track-index="${30 + (n % 40)}" data-volume="${c.volume || 0.8}"></audio>\n`;

@@ -1,42 +1,40 @@
 ---
-title: The Umbrella
+title: Burnout
 number: 5
-pov: hana
+pov: ethan
 locations:
-  - cafe-interior
-  - rainy-street
+  - room-402
+  - hallway-floor4
 characters:
-  - hana
-  - ren
-  - kenji
-  - mina
+  - ethan
+  - maya
 mentions: []
 arcs-advanced:
+  - burnout
   - season-1-slow-burn
-  - mina-and-kenji
 status: outline
-hook: question
+hook: emotional
 mode: ""
 date: ""
 time: ""
 word-count: 0
 ---
 
-# Chapter 5: The Umbrella
+# Chapter 5: Burnout
 
 ## Outline
 
-**Cold-open hook:** Hana's umbrella, broken for a year, closes with a click. Someone fixed it. Nobody will say who.
+**What-if hook:** What if the girl you like finds out the one thing you hid from everyone?
 
-Segments (each about 85-95 s, each a standalone 9:16 Short):
+Segments (6, ~95-105 s each, each a standalone 9:16 Short):
 
-1. Cold open: the pink umbrella clicks shut with a new clasp; Hana stares at it.
-2. She suspects everyone: Kenji, Mina, the umbrella stand. Ren: 'Hm.'
-3. Hana tries to repay: she brings Ren a homemade lunch box. He has no idea what to do with his hands. Mina: 'He's malfunctioning.'
-4. Mina and Kenji declare a matchmaking war; their plans collide.
-5. Tearjerker: Ren eats the lunch alone upstairs, in his mother's chair, and doesn't let himself cry; Yoko's card 'Nobody leaves hungry.'
-6. Dual-POV: Ren at 2 AM fixing a tiny clasp with tweezers and a burn-scarred hand.
-7. Hook: Mr. Sato, leaving, says to Ren: 'Friday. Come sit with me.'
+1. Ethan home from the clinic, ordered to rest.
+2. Maya takes care of him: soup, lemon candy, his phone confiscated.
+3. She finds his receipts: ten blue pens, every month, all semester.
+4. She asks: 'You don't write in blue.' He says: 'I like having options.' Callback.
+5. Tear beat: he admits he has never had anyone notice when he was tired.
+6. Silent crumb: she almost confesses while he sleeps, then holds his hand instead.
+7. Hook: he wakes; their hands are linked; she pretends to be asleep.
 
 ---
 

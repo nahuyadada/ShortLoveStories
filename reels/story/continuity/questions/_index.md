@@ -1,6 +1,6 @@
 ---
 type: question-registry
-story: open-until-10-15
+story: room-402-403
 ---
 
 # Continuity Questions
@@ -9,6 +9,6 @@ story: open-until-10-15
 
 | Question | Status | Introduced | File |
 |----------|--------|------------|------|
-| What is the note in the register drawer? | open | chapter-01 | [what-is-the-note](what-is-the-note.md) |
-| Why does Ren keep the sign on until 10:15? | open | chapter-01 | [why-1015](why-1015.md) |
-| Will Hana ever let someone see her when she is not fine? | open | chapter-01 | [will-she-let-him-see](will-she-let-him-see.md) |
+| Does Maya like Ethan back, or is she just kind? | open | chapter-01 | [does-she-like-him](does-she-like-him.md) |
+| How does Maya know his name? | open | chapter-01 | [how-does-she-know-his-name](how-does-she-know-his-name.md) |
+| What was Maya going to tell him in the laundry room? | open | chapter-01 | [what-was-she-going-to-say](what-was-she-going-to-say.md) |

@@ -3,10 +3,10 @@ name: Season 1 Slow Burn
 type: main
 status: in-progress
 characters:
-  - ren
-  - hana
+  - ethan
+  - maya
 themes:
-  - quiet devotion
+  - hidden reciprocation
 acts: []
 ---
 
@@ -14,23 +14,21 @@ acts: []
 
 ## Setup
 
-Ren keeps the sign lit until 10:15 for Hana and never says why. Hana treats the cafe as the one place she doesn't have to be fine.
+Initial state and inciting pressure.
 
 ## Rising Action
 
-1. Ep 1-3: small kindnesses she doesn't notice (cold hands, umbrella, whatever's left)
-2. Ep 4: the porridge; she cries in front of him
-3. Ep 5-6: she tries to give back; Mr. Sato: don't wait
-4. Ep 7: the shift change; the sign goes dark
-5. Ep 8: Mr. Sato's collapse; he holds her shaking hands
+1. First escalation
+2. Second escalation
+3. Reversal or complication
 
 ## Climax
 
-Ep 10: she turns the sign off herself.
+Decision point or highest tension.
 
 ## Resolution
 
-They are together, quietly. No kiss in Season 1; their hands touch under the umbrella and neither lets go.
+What changes because of this arc.
 
 ## Plot Points
 

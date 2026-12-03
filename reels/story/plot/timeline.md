@@ -1,6 +1,6 @@
 ---
 type: timeline
-story: open-until-10-15
+story: room-402-403
 ---
 
 # Story Timeline

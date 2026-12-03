@@ -1,6 +1,6 @@
 ---
 type: plot-registry
-story: open-until-10-15
+story: room-402-403
 structure: three-act
 ---
 
@@ -14,10 +14,9 @@ structure: three-act
 
 | Name | Type | Status | File |
 |------|------|--------|------|
-| Mina and Kenji | subplot | planned | [mina-and-kenji](arcs/mina-and-kenji.md) |
+| Burnout | subplot | in-progress | [burnout](arcs/burnout.md) |
+| Homesick | subplot | in-progress | [homesick](arcs/homesick.md) |
 | Season 1 Slow Burn | main | in-progress | [season-1-slow-burn](arcs/season-1-slow-burn.md) |
-| The Second Cup | subplot | in-progress | [second-cup](arcs/second-cup.md) |
-| The Note | subplot | in-progress | [the-note-arc](arcs/the-note-arc.md) |
 
 ## Theme Tracking
 

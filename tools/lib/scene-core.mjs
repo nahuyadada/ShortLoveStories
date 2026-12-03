@@ -69,6 +69,10 @@ export function sceneTrack(s, ep, { width, height, end = s.duration }) {
   if (s.props && s.props.bus) track.props.bus = s.props.bus.map((k) => ({ ...k }));
   if (s.props && s.props.sign !== undefined) track.props.sign = [{ t: 0, on: !!s.props.sign }];
   if (s.props && s.props.clock !== undefined) track.props.clock = [{ t: 0, time: String(s.props.clock) }];
+  for (const k of ['leak', 'labels']) if (s.props && s.props[k] !== undefined) track.props[k] = s.props[k];
+  if (s.props && s.props.gift !== undefined) track.props.gift = [{ t: 0, on: !!s.props.gift }];
+  if (s.props && s.props.spin !== undefined) track.props.spin = [{ t: 0, on: !!s.props.spin }];
+  if (s.props && s.props.doors) track.props.doors = Object.entries(s.props.doors).map(([id, open]) => ({ t: 0, id, open: +open, dur: 0.01 }));
   if (s.props && s.props.departures !== undefined) track.props.departures = [{ t: 0, text: String(s.props.departures) }];
   for (const k of ['power', 'candles', 'blanket']) if (s.props && s.props[k] !== undefined) track.props[k] = [{ t: 0, ...(k === 'candles' ? { n: s.props[k] } : { on: !!s.props[k] }) }];
   for (const b of s.beats) {
@@ -82,6 +86,10 @@ export function sceneTrack(s, ep, { width, height, end = s.duration }) {
     if (b.blanket !== undefined) (track.props.blanket = track.props.blanket || []).push({ t: at(b.blanket), on: typeof b.blanket === 'object' ? !!b.blanket.on : !!b.blanket });
     // Love Story Reels: the OPEN sign (sign: true | false | { on, delay }) and the wall clock (clock: '10:14')
     if (b.sign !== undefined) (track.props.sign = track.props.sign || []).push({ t: at(b.sign), on: typeof b.sign === 'object' ? !!b.sign.on : !!b.sign });
+    // Room 402 & 403: door: { '403': 1 } (0 shut .. 1 open) | { id, open, dur, delay }, gift: true, spin: true
+    if (b.door) for (const [id, v] of Object.entries(b.door)) { const o = typeof v === 'object' ? v : { open: v }; (track.props.doors = track.props.doors || []).push({ t: r3(b.start + (o.delay || 0)), id, open: +o.open, dur: o.dur || 0.5 }); }
+    if (b.gift !== undefined) (track.props.gift = track.props.gift || []).push({ t: at(b.gift), on: typeof b.gift === 'object' ? !!b.gift.on : !!b.gift });
+    if (b.spin !== undefined) (track.props.spin = track.props.spin || []).push({ t: r3(b.start), on: !!b.spin });
     if (b.clock !== undefined) (track.props.clock = track.props.clock || []).push({ t: r3(b.start), time: String(b.clock) });
     if (b.string !== undefined) (track.props.string = track.props.string || []).push(b.string ? { t: r3(b.start), show: true, a: b.string.a, b: b.string.b, fray: b.string.fray || 0 } : { t: r3(b.start), show: false });
   }

@@ -87,3 +87,20 @@ for k in range(7):
     i = int(SR * k * 0.55); L = n - i
     x[i:] += ping(L, [720, 1630], 0.25, [1, 0.3]) * (0.8 if k % 2 else 1)
 save("crossing", lpf(x, 2500), 0.5, peak=0.5)
+
+# --- Room 402 & 403 ---
+# a single water drip landing on a desk
+n = int(SR * 0.5)
+save("drip", ping(n, [1450, 2300], 0.05, [1, 0.4]) * env(n, 0.001, 0.06) + hpf(rng.standard_normal(n), 3000) * env(n, 0.0005, 0.004) * 0.3, peak=0.6)
+
+# dryer finish buzzer: a harsh square-ish tone, 1.1 s
+n = int(SR * 1.1); t = np.arange(n) / SR
+bz = np.sign(np.sin(2 * np.pi * 220 * t)) * 0.5 + np.sin(2 * np.pi * 440 * t) * 0.3
+save("buzzer", lpf(bz, 3000) * np.minimum(1, t / 0.01) * np.minimum(1, (1.1 - t) / 0.05), peak=0.55)
+
+# coins dropping into a slot
+n = int(SR * 0.9); x = np.zeros(n)
+for k in range(3):
+    i = int(SR * (0.05 + k * 0.18)); L = n - i
+    x[i:] += ping(L, [3800 + 300 * k, 6100], 0.06, [1, 0.5]) * (0.9 - k * 0.2)
+save("coins", x, peak=0.6)

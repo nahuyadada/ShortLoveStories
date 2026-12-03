@@ -1,43 +1,42 @@
 ---
-title: Hold On
+title: The Last Pen
 number: 8
-pov: hana
+pov: ethan
 locations:
-  - cafe-interior
-  - train-station
+  - lecture-hall
+  - rainy-quad
+  - hallway-floor4
 characters:
-  - hana
-  - ren
-  - mr-sato
-  - kenji
-  - mina
+  - ethan
+  - maya
 mentions: []
 arcs-advanced:
-  - second-cup
   - season-1-slow-burn
+  - burnout
+  - homesick
 status: outline
-hook: question
+hook: resolution
 mode: ""
 date: ""
 time: ""
 word-count: 0
 ---
 
-# Chapter 8: Hold On
+# Chapter 8: The Last Pen
 
 ## Outline
 
-**Cold-open hook:** Mr. Sato collapses at his Friday table. Hana is the only one who knows what to do.
+**What-if hook:** What if she asks you for a pen one last time, and this time she means something else?
 
-Segments (each about 85-95 s, each a standalone 9:16 Short):
+Segments (6, ~95-105 s each, each a standalone 9:16 Short):
 
-1. Cold open: a cup falls; Mr. Sato slumps.
-2. Hana's care-worker calm; Ren follows every instruction; Kenji calls the ambulance.
-3. The hospital corridor; Hana holds Mr. Sato's hand; he jokes about the second cup.
-4. Mina arrives with food for everyone; first Mina-Kenji moment of real kindness.
-5. Tearjerker: outside, Hana's hands start shaking. 'I'm fi-' She can't finish. Ren holds both her hands until they stop.
-6. Dual-POV: Ren's inner voice: he almost tells her about the note. He doesn't.
-7. Hook: Mr. Sato, awake, to Ren: 'You still haven't told her.' Ren: 'Told her what?' 'Exactly.'
+1. Lecture, 9 AM: "Do you have a spare pen?" He hands her blue.
+2. She puts the mug of pens on his desk: all of them. "I never forgot a pen."
+3. Rainy quad: the unfinished sentence from Ep 1 ("Can I tell you something?"), finished.
+4. Ethan: 'I don't write in blue.' Maya: 'I know. I've always known.'
+5. Confession, small: the pen and a sticky note, not a speech. Their hands, finally, on purpose.
+6. Two knocks on a shared wall, then a door opening instead.
+7. Season 2 tease: neighbors, dating, and a new RA on Floor 4.
 
 ---
 

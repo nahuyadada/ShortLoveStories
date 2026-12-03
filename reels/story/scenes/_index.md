@@ -1,6 +1,6 @@
 ---
 type: scene-registry
-story: open-until-10-15
+story: room-402-403
 ---
 
 # Scenes

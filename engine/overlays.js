@@ -198,7 +198,7 @@ export function stickyNote({ lines = [], hidden = false, sleeve = true } = {}) {
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const text = hidden
     ? [0, 1, 2, 3].map((k) => `<path d="M250 ${150 + k * 52}H${560 - (k % 2) * 90}" stroke="#7A6A4A" stroke-width="14" stroke-linecap="round" opacity=".35" filter="url(#blur)"/>`).join('')
-    : lines.map((l, k) => `<text x="380" y="${160 + k * 52}" text-anchor="middle" font-family="'Patrick Hand', 'Comic Sans MS', cursive" font-size="40" fill="#4A3E2A">${esc(l)}</text>`).join('');
+    : lines.map((l, k) => `<text x="380" y="${160 + k * 52}" text-anchor="middle" font-family="'Patrick Hand', 'Comic Sans MS', cursive" font-size="40" fill="#4A3E2A">${esc(l).replace(/_([^_]+)_/g, '<tspan text-decoration="underline">$1</tspan>')}</text>`).join(''); // _word_ = underlined
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470"><defs><filter id="blur"><feGaussianBlur stdDeviation="5"/></filter></defs>
   <g transform="rotate(-3 380 235)">${sleeve ? `<rect x="180" y="40" width="400" height="400" rx="14" fill="#EAF2FA" fill-opacity=".5" stroke="${PLUM}" stroke-width="4"/>` : ''}
   <rect x="200" y="70" width="360" height="340" rx="6" fill="#FFE27A" stroke="${PLUM}" stroke-width="5"/>
@@ -217,5 +217,77 @@ export function voicemail({ from = 'Grandma', count = 1, time = '10:31', label =
   <circle cx="276" cy="238" r="22" fill="#3FA39A"/><path d="M266 238a10 10 0 1 0 0.1 0M286 238a10 10 0 1 0 0.1 0M266 248H286" stroke="#fff" stroke-width="4" fill="none"/>
   <text x="312" y="228" font-family="Nunito, sans-serif" font-weight="900" font-size="24" fill="${PLUM}">${esc(from)}</text>
   <text x="312" y="260" font-family="Nunito, sans-serif" font-weight="700" font-size="21" fill="#6A6478">${esc(label || `Voicemail (${count})`)}</text>
+</svg>`;
+}
+
+// ---- Room 402 & 403 close-ups (760 x 470 art in the dimmed overlay box) ----
+const SKIN = '#FFE3D3', SKIN2 = '#F6CDB8';
+// a text thread on a phone: messages [{ from: 'them' | 'me', text }]
+export function chat({ from = 'Dana (RA)', messages = [], time = '11:04 PM' } = {}) {
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const wrap = (s, n = 26) => { const out = []; let cur = ''; for (const w of s.split(' ')) { if ((cur + ' ' + w).trim().length > n) { out.push(cur.trim()); cur = w; } else cur += ' ' + w; } if (cur.trim()) out.push(cur.trim()); return out; };
+  let y = 120, body = '';
+  for (const m of messages) {
+    const ls = wrap(m.text), h = 22 + ls.length * 30, w = Math.max(...ls.map((l) => l.length)) * 13 + 36, me = m.from === 'me';
+    const x = me ? 528 - w : 232;
+    body += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="${me ? '#4A90E2' : '#EDE7F3'}" stroke="${PLUM}" stroke-width="3"/>`;
+    ls.forEach((l, k) => { body += `<text x="${x + 18}" y="${y + 34 + k * 30}" font-family="Nunito, sans-serif" font-weight="800" font-size="23" fill="${me ? '#fff' : PLUM}">${esc(l)}</text>`; });
+    y += h + 12;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="160 0 440 470">
+  <rect x="200" y="6" width="360" height="460" rx="40" fill="${PLUM}"/>
+  <rect x="214" y="20" width="332" height="432" rx="30" fill="#FBF8FF"/>
+  <path d="M214 50Q214 20 244 20H516Q546 20 546 50V96H214Z" fill="#F1ECF7"/>
+  <circle cx="254" cy="58" r="18" fill="#5B7DB1" stroke="${PLUM}" stroke-width="3"/>
+  <text x="282" y="66" font-family="Nunito, sans-serif" font-weight="900" font-size="23" fill="${PLUM}">${esc(from)}</text>
+  <text x="530" y="66" text-anchor="end" font-family="Nunito, sans-serif" font-weight="700" font-size="16" fill="#8A8496">${esc(time)}</text>
+  ${body}
+</svg>`;
+}
+// his hand and wrist: plasters on the knuckles, a red kitchen burn above the wrist
+export function plasters() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470">
+  <rect x="80" y="30" width="600" height="410" rx="30" fill="#3E4A5E"/>
+  <path d="M120 470V300Q120 250 170 240L470 200Q560 190 600 230L700 330V470Z" fill="${SKIN}" stroke="${PLUM}" stroke-width="6"/>
+  <path d="M470 200L560 120Q600 95 625 120Q645 140 620 170L560 240" fill="${SKIN}" stroke="${PLUM}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M120 300L120 220L60 210V470H120" fill="#2E3746" stroke="${PLUM}" stroke-width="6"/>
+  <rect x="255" y="232" width="110" height="36" rx="12" transform="rotate(-8 310 250)" fill="#F2C9A0" stroke="${PLUM}" stroke-width="4"/><g fill="#C99A72"><circle cx="290" cy="248" r="3"/><circle cx="310" cy="246" r="3"/><circle cx="330" cy="243" r="3"/></g>
+  <rect x="395" y="208" width="100" height="34" rx="12" transform="rotate(-10 445 225)" fill="#F2C9A0" stroke="${PLUM}" stroke-width="4"/>
+  <ellipse cx="200" cy="330" rx="46" ry="22" fill="#E06A5A" opacity=".8"/><ellipse cx="200" cy="330" rx="30" ry="12" fill="#F29A8A"/>
+</svg>`;
+}
+// her hand pressing a plaster and a lemon candy into his palm
+export function palm() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470">
+  <rect x="60" y="20" width="640" height="430" rx="30" fill="#2E3440"/>
+  <path d="M110 470V330Q120 270 200 260L460 250Q520 250 540 290L560 360Q560 420 500 430L300 440Z" fill="${SKIN}" stroke="${PLUM}" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="300" y="290" width="120" height="40" rx="14" transform="rotate(-6 360 310)" fill="#F2C9A0" stroke="${PLUM}" stroke-width="4"/>
+  <ellipse cx="430" cy="350" rx="34" ry="24" fill="#F2D04E" stroke="${PLUM}" stroke-width="5"/><path d="M396 338L372 326V374L396 362Z M464 338L488 326V374L464 362Z" fill="#F7E27A" stroke="${PLUM}" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M700 120Q640 140 600 200L520 300Q500 330 530 345L600 300Q640 270 700 260Z" fill="${SKIN2}" stroke="${PLUM}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M700 110V270" stroke="#9FB4C8" stroke-width="40"/>
+</svg>`;
+}
+// two fingertips touching on a blue pen on the floor
+export function fingertips() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470">
+  <rect x="60" y="20" width="640" height="430" rx="30" fill="#B8AFA2"/>
+  <g transform="rotate(-8 380 300)"><rect x="200" y="290" width="360" height="22" rx="8" fill="#3D6FD9" stroke="${PLUM}" stroke-width="5"/><path d="M560 290L600 301L560 312Z" fill="#F4F1E8" stroke="${PLUM}" stroke-width="4"/></g>
+  <path d="M40 140Q200 180 330 270Q360 292 340 306Q310 320 280 300L40 230Z" fill="${SKIN}" stroke="${PLUM}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M720 120Q560 170 440 262Q412 284 434 300Q462 314 490 292L720 220Z" fill="${SKIN2}" stroke="${PLUM}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M40 140V230" stroke="#3E4A5E" stroke-width="40"/><path d="M720 120V220" stroke="#9FB4C8" stroke-width="40"/>
+  <g fill="#F7A1B0"><path d="M380 230l8 -14a8 8 0 0 1 14 8l-22 22l-22 -22a8 8 0 0 1 14 -8z"/></g>
+</svg>`;
+}
+// the ceramic mug on her desk: count blue pens (the payoff: five)
+export function penMug({ count = 5 } = {}) {
+  let pens = '';
+  for (let i = 0; i < count; i++) { const a = (i - (count - 1) / 2) * 9; pens += `<g transform="rotate(${a} 380 330)"><rect x="372" y="${90 + (i % 2) * 14}" width="16" height="240" rx="6" fill="#3D6FD9" stroke="${PLUM}" stroke-width="4"/><rect x="382" y="${96 + (i % 2) * 14}" width="5" height="70" rx="2" fill="#2A4FA8"/></g>`; }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470">
+  <rect x="60" y="20" width="640" height="430" rx="30" fill="#F2D9DD"/>
+  <rect x="60" y="380" width="640" height="70" fill="#A88464"/>
+  ${pens}
+  <path d="M290 230H470L456 400Q454 420 434 420H326Q306 420 304 400Z" fill="#F4F1E8" stroke="${PLUM}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M470 260Q530 260 528 310Q526 360 462 362" fill="none" stroke="${PLUM}" stroke-width="12"/><path d="M470 260Q530 260 528 310Q526 360 462 362" fill="none" stroke="#F4F1E8" stroke-width="5"/>
+  <path d="M320 300h120M330 330h100" stroke="#F7A1B0" stroke-width="10" stroke-linecap="round"/>
 </svg>`;
 }

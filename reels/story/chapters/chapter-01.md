@@ -1,424 +1,347 @@
 ---
-title: "Open Until 10:15"
+title: Room 402 and 403
 number: 1
-pov: hana
+pov: ethan
 locations:
-  - rainy-street
-  - cafe-interior
-  - train-station
+  - lecture-hall
+  - room-211
+  - hallway-floor4
+  - laundry-room
+  - room-402
+  - room-403
 characters:
-  - hana
-  - ren
-  - kenji
-  - mina
+  - ethan
+  - maya
 mentions:
-  - grandma-fumi
+  - dana
+  - mayas-mom
 arcs-advanced:
   - season-1-slow-burn
-  - the-note-arc
-  - mina-and-kenji
-status: final
+  - burnout
+  - homesick
+status: draft
 hook: cliffhanger
 mode: ""
 date: ""
-time: night
-word-count: 2128
+time: ""
+word-count: 1781
 ---
 
-# Chapter 1: Open Until 10:15
+# Chapter 1: Room 402 and 403
 
 ## Outline
 
-**Cold-open hook:** flash-forward to 10:31 PM. Kenji: "Boss. Ten thirty-one. The sign." Ren: "Leave it." Hana crying in the booth; Ren: "Eat. Then cry." Hana: "I always thought that sign was broken. I was wrong." Rewind: 18 minutes earlier. Every 9:16 part opens the same way on its own peak moment.
+**What-if hook (0:00-0:04):** "What if you and the girl you've secretly liked all semester suddenly end up living right next door?"
 
-Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10 min), seven standalone 9:16 parts.
+Staged as `reels/episodes/001-room-402-403/episode.mjs`: one 16:9 master (~10 min), six standalone 9:16 parts, each opening on its own What-if card.
 
-1. **The Sign** (0:00-1:30): the sign is on at 10:13; Ren waiting; "The sign's broken." Kenji: "When are you going to tell her?" Hana: "Tell me what?"
-2. **Whatever's Left**: honey toast "that was left" since 8 PM; contrast beat ("Closed." to a customer at 10:16); cold hands planted; she hasn't touched the toast.
-3. **I'm Fine**: cocoa that "was left", the handle turned to her left hand; "fine" three times; Mina on speaker rates Ren; "Tell me what."
-4. **The Umbrella**: the umbrella pops open; broken clasp planted; Ren looks away (red ears); she falls asleep humming; he turns the music down; "Grandma. One voicemail."
-5. **Warm Hands** (tearjerker core): Mrs. Ono died holding her hand; "I'm fine. I'm..."; Ren sits down for the first time ever; "Eat. Then cry. In that order." The sign stays on past 10:15 for the first time.
-6. **On My Way** (Dual-POV, Ren's inner voice): the umbrella tilted to her side, his shoulder soaked; "Why is the sign always on?" "Hard to fix."; the platform; "Fifteen minutes. Every night. She thinks it is luck."
-7. **The Note**: the sign goes off; Ren's "grocery list" (hand warmer, clasp, butter); the yellow note in the register drawer; the next night at 10:09, Mina walks in.
+1. **The Pen:** 9 AM lecture; "Do you have a spare pen?"; he only writes in black but buys blue; she offers lemon candy, he says no; "Floor Four. Room 403." Night: the pipe bursts over Room 211; the RA's text; one box. Floor 4 at 11:48 PM: Door 403 opens, collision, hands on the basket: "…Ethan?" She knows his name.
+2. **Trying to Act Normal:** pipe-related small talk; the cat sock; "Elevator's broken. I've got it."; "…A kitchen."; 64 stairs; the coin-eating dryer ("Hit it on the left side."); thunder; "I'm not leaving you down here alone."
+3. **The Midnight Laundry Room:** "Why do you always have a spare pen?"; she has seen his notes; homesickness and the 9 PM calls; his jacket on her lap, no words; "It's nice."; his sleeve rides up: plasters and a burn.
+4. **The Quiet Crack:** night shifts, "Scholarship covers tuition. Not food."; staff meal; the plaster and the lemon candy pressed into his palm; "You shouldn't skip sleep just because nobody's watching."; "Someone's watching now."; "Can I tell you something?" BZZZT. "Never mind."
+5. **Between 402 and 403:** she counts stairs too, when nervous; "Neighbor."; thin walls; the jacket returned; the dropped blue pen, fingertips; "You don't even write in blue."; "Goodnight, Maya."; "…Nothing. Night."; two knocks through the wall.
+6. **Behind Door 403:** he knocks back once; "She's just nice to everyone."; the lemon candy. Silent crumb (no narration): she hears his knock, smiles, drops the pen into a mug of five blue pens, hides her face. 7:45 AM: a coffee and a sticky note on Door 402.
 
-**Plants this episode (see continuity/promises/):** cold-hands, broken-umbrella, whatevers-left, sign-is-broken, on-my-way, im-fine, soaked-shoulder, note-in-drawer, unplayed-voicemail, grandmas-lullaby.
+**Plants (continuity/promises/):** spare-pen, blue-not-black, pen-mug-promise, lemon-candy-promise, wall-knocks, dryer-coins, mom-calls, night-shifts, his-jacket, counting, coffee-note, unfinished-sentence.
 
 ---
 
 ## Chapter Text
 
-### Cold open (16:9 master and 9:16 Part 1)
+### What-if hook (16:9 master and 9:16 Part 1)
 
-*On screen: "What if a café stayed open 15 extra minutes every night… just for you?"*
-*(flash-forward: KENJI, "Boss. Ten thirty-one. The sign.")*
-*(flash-forward: REN, "Leave it.")*
-*(flash-forward: REN, "Eat. Then cry.")*
-**HANA (thinks):** I always thought that sign was broken. I was wrong. *(hook only)*
-*(rewind card: 18 minutes earlier)*
+*On screen: "What if you and the girl you've secretly liked all semester suddenly end up living right next door?"*
 
 
-### Segment 1: The Sign
+### Part 1: The Pen
 
-#### s1-street (the street outside)
+#### p1-lecture (lecture hall)
 
-*(10:13 pm)*
-**HANA (thinks):** Tomoshibi closes at ten. Everybody knows that.
-**HANA (thinks):** It's ten thirteen. The sign is still on.
-**HANA (thinks):** It is always still on.
-**HANA (thinks):** Ten hours. Fourteen residents. One lunch, eaten standing up. *(shift ended 10:05)*
-**HANA (thinks):** Every night I tell myself, go straight home, Hana.
-**HANA (thinks):** Every night, I do not go straight home.
-**HANA (thinks):** Six months ago, I walked in at ten oh seven by mistake. The sign was on. *(six months ago)*
-**HANA (thinks):** It has been on ever since.
+*(9:02 am · lecture)*
+**MAYA:** Hey. Sorry. Do you have a spare pen?
+**ETHAN:** Here.
+**ETHAN (thinks):** Maya. Third row. Every Tuesday and Thursday, she asks me for a pen.
+**ETHAN (thinks):** It's blue. I don't write in blue. I buy them anyway. In case she forgets. *(he only writes in black)*
+**ETHAN (thinks):** She forgets a lot.
+**MAYA:** Thanks. I'll give it back.
+**ETHAN (thinks):** She never gives it back. That's fine. I have nine more.
+*(a lemon candy)*
+**MAYA:** Oh. Want one? Lemon.
+**ETHAN:** No. Thanks. I'm good.
+**ETHAN (thinks):** I wanted one.
+**MAYA:** The dryer on Floor Four ate my coins again. I swear it hates me.
+**ETHAN (thinks):** Floor Four. Room four-oh-three. Don't ask how I know. I don't know how I know. *(room 403)*
+**ETHAN (thinks):** That's us. Pens. About a hundred words, all semester. I counted. *(words so far: 104)*
 
-#### s1-wait (Tomoshibi, inside, 10:13 PM)
+#### p1-leak (Room 211)
 
-*(inside · 10:13 pm)*
-**KENJI:** Boss. You've been holding that toast for four minutes.
-**REN:** It's cooling.
-**KENJI:** You've also wiped that same spot for eight minutes.
-**REN:** It was dirty.
-**KENJI:** It's the cleanest spot in the whole city.
-*(10:14 pm)*
-**KENJI:** She's late.
-**REN:** She's not late. We're closed.
-**KENJI:** Then why is the sign on?
+*(11:02 pm · room 211)*
+**ETHAN (thinks):** Scholarship covers tuition. Not food. So I wash dishes at a ramen place until one A.M. *(night shifts)*
+**ETHAN (thinks):** Tonight was my one night off. The ceiling had other plans.
+*(drip. drip. splash.)*
+**ETHAN:** No. No, no, no. My notes.
+**ETHAN (thinks):** New room. Four-oh-two.
+**ETHAN (thinks):** Floor four.
+**ETHAN (thinks):** Floor. Four. *(next to 403)*
+**ETHAN (thinks):** Everything I own fits in one box. That's not sad. That's efficient.
 
-#### s1-door (Tomoshibi, inside, 10:14 PM)
+#### p1-hall (floor-4 hallway)
 
-**HANA:** Sorry, sorry! Are you closed? I can go.
-**REN:** Sign's on.
-**HANA (thinks):** He says that every night. Like the sign has nothing to do with him.
-**KENJI:** Boss. It's ten fifteen.
-**REN:** The sign's broken.
-**KENJI:** Sure. Broken.
-**HANA (thinks):** Kenji says the sign is broken. It's been broken for six months. *(broken since june)*
-**REN:** Sit. It's warm there.
-**HANA (thinks):** My booth. Under the clock. Nobody else ever sits there. *(her booth)*
-**KENJI:** Long shift, Hana?
-**HANA:** Fourteen residents. One of them proposed to me again.
-**HANA:** Mr. Tanaka. He's ninety. He's very persistent.
-*(he wipes harder)*
-**KENJI:** Six months, Boss. When are you going to tell her?
-**REN:** Tell her what.
-**HANA:** Tell me what?
-*(both freeze)*
+*(11:48 pm · floor 4)*
+**ETHAN (thinks):** Four-oh-two. Right next to four-oh-three.
+**ETHAN (thinks):** Don't think about it. It's midnight. She's asleep.
+**ETHAN (thinks):** Just walk past her door. Like a normal person.
+*(door 403 opens)*
+*(collision)*
+*(both catch the basket)*
+**MAYA:** …Ethan?
+**ETHAN (thinks):** She knows my name.
 
-*Part 1 ends: Tell her WHAT?*
+*Part 1 ends: She knows his name.*
 
 
-### Segment 2: Whatever's Left
+### Part 2: Trying to Act Normal
 
-*9:16 hook: "He's cold to everyone. Except her."*
-*(flash-forward: CUSTOMER, "But she's sitting right there.")*
-*(flash-forward: REN, "Closed.")*
-*(rewind card: 1 minute earlier)*
+*9:16 What-if hook: "What if your quiet crush from class opens the door right next to yours at midnight?"*
 
-#### s2-toast (Tomoshibi, inside, 10:15 PM)
+#### p2-hall (floor-4 hallway)
 
-**REN:** That the toaster's broken too.
-**KENJI:** The toaster is literally on.
-**HANA (thinks):** Ren talks like every word costs money.
-**REN:** Order.
-**HANA:** Whatever's left is fine!
-**HANA (thinks):** I always order whatever's left. It's always honey toast. With too much butter. *(whatever's left)*
-**HANA (thinks):** My favorite. Every single night.
-**KENJI:** You put that aside at eight o'clock.
-**REN:** It was left.
-**KENJI:** That's half a block of butter.
-**REN:** The butter was left.
-**KENJI:** I bought that butter this morning.
-**REN:** Then it was left this morning.
-**KENJI:** That's not how left works.
+**MAYA:** What are you doing on Floor Four?
+**ETHAN:** Pipe. Burst. Above my room. Water. Everywhere.
+**ETHAN (thinks):** Seven words. Four of them about plumbing. Very smooth. *(smooth)*
+**MAYA:** Oh no! Are you okay? Is your stuff okay?
+**ETHAN:** It's one box. It's fine.
+**MAYA:** Which room did they give you?
+*(he nods at 402)*
+**ETHAN:** Four-oh-two.
+**MAYA:** …That's right next to me.
+**ETHAN (thinks):** Is she blushing? Or embarrassed that I've seen her laundry? *(blushing? or embarrassed?)*
+**ETHAN (thinks):** It's the laundry. It's definitely the laundry.
+**ETHAN (thinks):** There's a sock on my box. Pink. With cats on it. *(a cat sock)*
+**ETHAN:** You dropped this.
+**MAYA:** Thank you. I hate this. Thank you.
 
-#### s2-closed (Tomoshibi, inside, 10:16 PM)
+#### p2-carry (floor-4 hallway)
 
-*(10:16 pm)*
-**CUSTOMER:** Hi! Are you still open? The sign says open.
-**REN:** Closed.
-**CUSTOMER:** But she's sitting right there.
-**REN:** Closed.
-*(door. closed.)*
-**HANA:** Ren! That was so mean.
-**REN:** She was rude.
-**KENJI:** She said hi.
-**REN:** Rudely.
-**HANA (thinks):** He isn't mean. He just runs out of words by ten o'clock.
-**HANA (thinks):** Except with me. I still have no idea why.
+*(the basket is half her size)*
+**MAYA:** Okay. Laundry room. Basement. Easy.
+**ETHAN:** Elevator's broken.
+**MAYA:** I know. I live here.
+**ETHAN:** I've got it. *(he takes the basket)*
+**MAYA:** Ethan, you just moved in. You don't have to.
+**ETHAN:** I carry heavier things at work.
+**MAYA:** Where do you work?
+**ETHAN:** …A kitchen.
+**ETHAN (thinks):** Sixty-four stairs to the basement. I counted them, so I would stop counting anything else. *(stairs: 64)*
 
-#### s2-hands (Tomoshibi, inside, 10:18 PM)
+#### p2-laundry (basement laundry room)
 
-*(both hands on the mug)*
-**HANA:** Sorry. My hands are always cold. Even in summer.
-**HANA:** My grandma used to say, cold hands, warm heart.
-*(he looks at her hands)*
-**REN:** Hm.
-**HANA (thinks):** "Hm." That's Ren for "I heard you." I think.
-**KENJI:** Boss. Are you writing something down?
-**REN:** Grocery list.
-**KENJI:** At ten at night?
-**REN:** Kenji. Dishes.
-**HANA (thinks):** He went back to the counter. And then I noticed.
-**HANA (thinks):** I hadn't touched the toast.
-**KENJI:** Boss. She didn't eat the toast.
-**REN:** She always eats the toast.
-*(the toast. untouched.)*
+*(12:04 am · basement laundry)*
+**MAYA:** If this one eats my coins too, I am moving out.
+*(it ate her coins)*
+**ETHAN:** Hit it on the left side.
+*(bang. it works.)*
+**MAYA:** How do you know that?
+**ETHAN:** My old floor had the same one.
+**MAYA:** You're like a dryer whisperer.
+**ETHAN:** I've been called worse.
+**ETHAN (thinks):** Okay. She's set. Say goodnight. Leave like a normal person.
+**ETHAN:** Okay. Goodnight.
+*(thunder)*
+**ETHAN (thinks):** She flinched. Just a little. Like she hoped I didn't see.
+*(he turns back)*
+**ETHAN:** I'm not leaving you down here alone.
 
-*Part 2 ends: She ALWAYS eats the toast.*
+*Part 2 ends: He stayed.*
 
 
-### Segment 3: I'm Fine
+### Part 3: The Midnight Laundry Room
 
-*9:16 hook: "Her best friend rated him. Out loud."*
-*(flash-forward: MINA (on the phone), "Hi, cafe man! Nine out of ten. I'm docking one point for no eye contact.")*
-*(flash-forward: REN, "…Hello.")*
-*(rewind card: 1 minute earlier)*
+*9:16 What-if hook: "What if you're stuck alone with the girl you like in a quiet dorm basement at midnight?"*
 
-#### s3-cocoa (Tomoshibi, inside, 10:20 PM)
+#### p3-bench (basement laundry room)
 
-*(he makes cocoa)*
-**KENJI:** We don't sell cocoa after nine.
-**REN:** We're not selling it.
-**KENJI:** We're not selling anything. We're closed.
-**HANA (thinks):** He brought it to my booth. He never comes to my booth.
-**REN:** Cocoa.
-**HANA:** I didn't order cocoa.
-**REN:** It was left.
-**HANA:** Everything here is just left, huh.
-**HANA (thinks):** He turned the handle to my left hand. I'm left-handed. I never told him that. *(handle on her left)*
-**REN:** Drink it while it's hot.
-**HANA:** Yes, Chef.
-**REN:** Don't call me that.
-**KENJI:** Yes, Chef.
-**REN:** How was work.
-**HANA:** Good! Busy. Fine. I'm fine. Totally fine.
-**HANA (thinks):** That's three fines. Even I heard it. *(fine ×3)*
-**REN:** Hm.
-**HANA (thinks):** Ren has eleven kinds of hm. That one meant, I do not believe you. *(hm #7)*
+*(12:11 am)*
+**MAYA:** You really don't have to stay.
+**ETHAN:** The washer takes forty minutes. I have nowhere to be.
+**ETHAN (thinks):** I have a nine A.M. and a shift tomorrow. I have everywhere to be. *(he has everywhere to be)*
+**MAYA:** Can I ask you something weird?
+**ETHAN:** Sure.
+**MAYA:** Why do you always have a spare pen?
+**ETHAN (thinks):** Oh no.
+**ETHAN:** I lose them a lot.
+**MAYA:** You never lose anything. You have the neatest notes in the whole class.
+**ETHAN (thinks):** She's seen my notes. *(she's seen his notes)*
+**ETHAN:** Why are you doing laundry at midnight?
+**MAYA:** Exams. If I stop moving, I start thinking about home.
+**ETHAN (thinks):** She said it like a joke. It wasn't a joke.
+**MAYA:** My mom calls every night at nine. I let it ring. If I pick up, I cry, and then she worries.
+**ETHAN:** Where's home?
+**MAYA:** Six hours by bus. A town with one traffic light. Do not tell anyone I miss it.
+**ETHAN (thinks):** Who would I tell? I don't talk to anyone. I talk to her. About pens.
 
-#### s3-call (Tomoshibi, inside, 10:21 PM)
+#### p3-jacket (basement laundry room)
 
-**MINA (on the phone):** Babe! Are you at the cafe? Is he there? Is cafe man there?
-**HANA:** Mina. You're on speaker.
-**MINA (on the phone):** Hi, cafe man! Nine out of ten. I'm docking one point for no eye contact.
-**REN:** …Hello.
-**MINA (on the phone):** Eight out of ten.
-**HANA (thinks):** Mina is my best friend. She rates everyone. Out loud. *(mina. best friend.)*
-**KENJI:** Rate me! I work here too!
-**MINA (on the phone):** Who is that? Four out of ten. Too loud.
-**KENJI:** Four?
-**MINA (on the phone):** Three. Stop talking.
-**KENJI:** Boss. I don't like her.
-**REN:** She's right, though.
-**MINA (on the phone):** Babe. Did you eat? Did you tell him about today?
-*(she hangs up)*
-**HANA:** Ha. Signal. Bad signal.
-**REN:** Tell me what.
-*(she keeps smiling)*
+*(she shivers)*
+**ETHAN (thinks):** Basement. Midnight. Shorts and a hoodie. Of course she's cold.
+*(his jacket. her lap. no words.)*
+**MAYA:** Ethan, you'll be cold.
+**ETHAN:** I run warm.
+**ETHAN (thinks):** I do not run warm. I run on instant coffee and four hours of sleep.
+**MAYA:** It smells like laundry soap.
+**ETHAN:** Is that bad?
+**MAYA:** No. It's nice.
+**ETHAN (thinks):** It's nice. She said it's nice. I am going to think about that for nine years.
+*(the jacket slips. he fixes it.)*
+*(his sleeve rides up)*
+*(her smile fades)*
+**MAYA:** Ethan. What happened to your hands?
 
-*Part 3 ends: Tell him what, Hana?*
+*Part 3 ends: What happened to his hands?*
 
 
-### Segment 4: The Umbrella
+### Part 4: The Quiet Crack
 
-*9:16 hook: "The stoic café owner just blushed"*
-*(flash-forward: KENJI, "Boss. Your ears are red.")*
-*(flash-forward: REN, "It's warm in here.")*
-*(rewind card: 30 seconds earlier)*
+*9:16 What-if hook: "What if the girl you like is the only person who notices you're barely holding it together?"*
 
-#### s4-umbrella (Tomoshibi, inside, 10:22 PM)
+#### p4-hands (basement laundry room)
 
-*(pop!)*
-**HANA (thinks):** And my umbrella chose that exact moment to open. In my bag.
-**KENJI:** That umbrella has been broken since summer.
-**HANA:** It has character.
-**REN:** It has a hair tie.
-**HANA:** A cute hair tie.
-**REN:** …Very cute.
-**KENJI:** Boss?
-**HANA (thinks):** The clasp broke in July. A hair tie holds it shut. Most of the time. *(broken clasp)*
-**HANA (thinks):** Which meant my hair came down.
-*(he looks away)*
-**HANA (thinks):** Ren looked away. Ren never looks away.
-**KENJI:** Boss. Your ears are red.
-**REN:** It's warm in here.
-**KENJI:** You keep it at nineteen degrees.
-**REN:** Give me that. It needs to dry.
-**HANA (thinks):** He took my umbrella to the counter. To dry it. He looked at the clasp for a long time.
-**KENJI:** You're going to fix it, aren't you.
-**REN:** No.
-**KENJI:** You're holding a tiny screwdriver.
-**REN:** It's a fork.
-**HANA:** Ren? Is my umbrella okay?
-**REN:** It's resting.
-**KENJI:** He's operating on it.
+**ETHAN:** Nothing. Just work.
+**MAYA:** That's not nothing. That's a burn.
+**ETHAN:** Ramen place by the station. The pots are hot. It's fine.
+**MAYA:** How late do you work?
+**ETHAN:** Till one. Sometimes two.
+**MAYA:** And then class at nine?
+**ETHAN:** Scholarship covers tuition. Not food.
+**ETHAN (thinks):** I've never said that out loud. Not to anyone. *(first time out loud)*
+**MAYA:** When did you last sleep? Like, actually sleep?
+**ETHAN:** What day is it?
+**MAYA:** Ethan.
+**ETHAN (thinks):** She said my name like it was a whole sentence.
+**MAYA:** Do you eat? Like, real food?
+**ETHAN:** I work at a ramen place.
+**MAYA:** That's not an answer.
+**ETHAN:** Staff meal. Sometimes.
+**ETHAN (thinks):** Staff meal is whatever got burnt. She doesn't need to know that. *(staff meal: burnt)*
 
-#### s4-hum (Tomoshibi, inside, 10:26 PM)
+#### p4-candy (basement laundry room)
 
-**HANA (thinks):** I only meant to rest my eyes. For one second.
-*(she hums in her sleep)*
-**KENJI:** She's humming. What song is that?
-**REN:** Shh.
-*(he turns the music down)*
-**KENJI:** You hate silence.
-**REN:** It's not silent.
-*(he hums along)*
-**KENJI:** Boss. Are you humming too?
-**REN:** No.
-*(a lid on her toast)*
-**KENJI:** Did you just put a lid on her toast? To keep it warm?
-**REN:** It's cold out.
-**KENJI:** The toast is inside, Boss.
-*(her phone lights up)*
-**KENJI:** Her phone. Grandma. One voicemail.
-*(she wakes up)*
-**HANA:** You didn't see that.
+*(hoodie pocket)*
+**MAYA:** Hold out your hand.
+**ETHAN:** Why?
+**MAYA:** Just do it.
+*(a plaster. a lemon candy.)*
+**ETHAN (thinks):** A lemon candy. She offered me one this morning. I said no.
+**MAYA:** You shouldn't skip sleep just because nobody's watching.
+**ETHAN (thinks):** Nobody's watching. That's the thing. Nobody ever is.
+*(he did not cry)*
+**ETHAN (thinks):** I did not cry. My eyes just got very busy for a second.
+**MAYA:** Someone's watching now. Okay?
+**ETHAN:** …Okay.
+**ETHAN (thinks):** Is that a thing people say when they're just being nice? I don't know. I want it to mean something.
+*(she is still holding his hand)*
+**MAYA:** Ethan… can I tell you something?
+*(bzzzzt)*
+**MAYA:** Sorry! Sorry. Never mind. It was nothing.
+*(it was not nothing)*
 
-*Part 4 ends: Grandma. One voicemail.*
+*Part 4 ends: What was she going to say?*
 
 
-### Segment 5: Warm Hands
+### Part 5: Between 402 and 403
 
-*9:16 hook: "What he said when she started crying"*
-*(flash-forward: she can't finish)*
-*(flash-forward: REN, "Eat. Then cry.")*
-*(flash-forward: REN, "In that order.")*
-*(rewind card: 1 minute earlier)*
+*9:16 What-if hook: "What if you walk your crush back to her door, and still have no idea if she feels the same?"*
 
-#### s5-ono (Tomoshibi, inside, 10:29 PM)
+#### p5-up (floor-4 hallway)
 
-*(he comes back)*
-**HANA:** It's old. The voicemail. It's from my grandma.
-**HANA:** She raised me. I just never played it. It's fine.
-**HANA (thinks):** It is not fine. I have not played it in fourteen months. *(14 months)*
-**HANA:** Anyway! Work. Work was… One of my residents passed away today.
-**HANA:** Mrs. Ono. She was ninety-one. It was peaceful. I was holding her hand.
-**HANA:** She taught me paper cranes last week. Her hands shook. We made eleven.
-**HANA:** Today she said, you have warm hands, dear.
-**HANA:** Isn't that funny? My hands are always cold.
-**HANA:** It's part of the job. I'm fine. I'm…
-*(she can't finish)*
-*(he sits down across from her)*
-**HANA (thinks):** Ren doesn't sit down. Not with customers. Not ever.
-**REN:** Eat. Then cry.
-**REN:** In that order.
-**HANA:** That's not how crying works.
-**REN:** It is here.
+*(12:58 am · floor 4)*
+**MAYA:** Sixty-four stairs.
+**ETHAN:** You counted too?
+**MAYA:** I always count when I get nervous.
+**ETHAN (thinks):** When she gets nervous. Nervous of what? *(nervous of what?)*
+**MAYA:** So. Neighbor.
+**ETHAN:** Neighbor.
+**MAYA:** Do the walls here seem thin to you?
+**ETHAN:** Very.
+**MAYA:** So no singing in the shower.
+**ETHAN:** I don't sing.
+**MAYA:** Everyone sings.
+**ETHAN (thinks):** I will now be silent in the shower for the rest of my life.
+**MAYA:** If you need anything, just knock. I'm usually awake.
+**ETHAN:** Studying?
+**MAYA:** Worrying. It's like studying, but you don't learn anything.
+**ETHAN (thinks):** Funny and sad at the same time. That is her whole thing.
 
-#### s5-late (Tomoshibi, inside, 10:31 PM)
+#### p5-doors (floor-4 hallway)
 
-**HANA (thinks):** Nobody has ever told me I was allowed to cry. Even if it came second.
-*(she eats. she cries.)*
-**HANA:** This is really good toast.
-**REN:** I know.
-**HANA:** Why are you being so nice to me tonight?
-**REN:** I'm always nice.
-**KENJI:** He told a customer to leave. Twice.
-**REN:** She was rude.
-**HANA (thinks):** I laughed. With toast in my mouth. And tears on my face. It was not cute.
-**HANA (thinks):** He didn't say it would be okay. He didn't say anything. He just stayed.
-*(kenji dims the lights)*
-*(10:31 pm)*
-**KENJI:** Boss. Ten thirty-one. The sign.
-*(still on)*
-**REN:** Leave it.
-*(first time ever)*
+*(between 402 and 403)*
+**ETHAN (thinks):** Ten steps to her door. I took nine. Then I just stood there. Like a coat rack.
+**MAYA:** Your jacket. Thanks for tonight… neighbor.
+*(a pen falls)*
+*(both reach for it)*
+**ETHAN:** Is this mine?
+**MAYA:** No! I mean, yes. Maybe. I don't know.
+**MAYA:** You don't even write in blue.
+*(she noticed)*
+**ETHAN (thinks):** She knows I write in black.
+**ETHAN:** I like having options.
+**ETHAN (thinks):** I like having options. Great sentence. Put it on my gravestone.
+**MAYA:** Goodnight, Ethan.
+**ETHAN:** Goodnight, Maya.
+**ETHAN (thinks):** First time I ever said her name out loud. It felt like stealing something.
+**MAYA:** Ethan?
+**ETHAN:** Yeah?
+**MAYA:** …Nothing. Night.
+**ETHAN (thinks):** Second "nothing" tonight. I am keeping count. *("nothing" ×2)*
+*(click. click.)*
 
-*Part 5 ends: He has NEVER left it on past 10:15.*
+#### p5-knock (Room 402)
 
+*(402)*
+**ETHAN (thinks):** Okay. Normal night. Totally normal night.
+*(knock. knock.)*
+**ETHAN (thinks):** Two knocks. From four-oh-three.
+*(did she just knock?)*
 
-### Segment 6: On My Way
-
-*9:16 hook: "He lives upstairs. He walked her anyway."*
-*(flash-forward: HANA, "Ren. Your shoulder. You're soaked.")*
-*(flash-forward: REN, "It's on my way.")*
-*(rewind card: 7 minutes earlier)*
-
-#### s6-walk (the street outside)
-
-*(10:40 pm)*
-**REN:** I'll walk you.
-**HANA:** Your place is the other way. Isn't it?
-**REN:** It's on my way.
-**HANA (thinks):** Kenji says he lives upstairs. Kenji says a lot of things. *(he lives upstairs)*
-**REN (thinks):** Six minutes to the station. I walk slow. *(ren's side)*
-**REN (thinks):** Tilt the umbrella. Her side. She won't notice.
-*(his shoulder: soaked)*
-**HANA:** You're walking really slow.
-**REN:** Puddles.
-**HANA:** Ren? Can I ask you something? Why is the sign always on?
-**REN:** Broken.
-**HANA:** For six months?
-**REN:** Hard to fix.
-**HANA:** You fix everything.
-**REN (thinks):** Not this. I don't want to fix this.
-**REN (thinks):** She's humming again. I don't think she knows she does that.
-**REN (thinks):** Don't smile. Don't smile. Too late.
-
-#### s6-platform (the platform)
-
-*(missed the 10:32)*
-**HANA:** I missed my train. Because of the toast.
-**REN:** Worth it.
-*(she sees his shoulder)*
-**HANA:** Ren. Your shoulder. You're soaked.
-**REN:** It's on my way.
-**HANA:** That doesn't even make sense.
-**HANA:** You know, nobody's ever walked me anywhere.
-**REN:** …Now someone has.
-**REN (thinks):** That came out cooler than I meant.
-*(she dries his shoulder)*
-**REN (thinks):** She touched my shoulder. I forgot every word I know.
-**HANA (thinks):** He was smiling. Just a little. I have never seen Ren smile.
-*(the 10:52)*
-**HANA:** Same time tomorrow?
-**REN:** Sign's broken. It'll be on.
-**REN (thinks):** Fifteen minutes. Every night. She thinks it is luck.
-
-*Part 6 ends: Why does he leave it on?*
+*Part 5 ends: Did she just knock?*
 
 
-### Segment 7: The Note
+### Part 6: Behind Door 403
 
-*9:16 hook: "The secret he keeps in the register"*
-*(flash-forward: REN (thinks), "Thirteen months ago, on the worst night of my life, someone left me this.")*
-*(flash-forward: REN (thinks), "I never saw her face.")*
-*(rewind card: 2 minutes earlier)*
+*9:16 What-if hook: "He was sure she was just being polite, until we saw what she did behind Door 403."*
 
-#### s7-close (Tomoshibi, inside, 11:04 PM)
+#### p6-402 (Room 402)
 
-*(11:04 pm)*
-**KENJI:** On your way, huh?
-**REN:** Go home.
-**KENJI:** You're dripping on my clean floor.
-**KENJI:** Also, you left the sign on until eleven. Who are you?
-*(the sign goes off)*
-**KENJI:** Six months, Boss. Just tell her.
-**REN:** Tell her what.
-**KENJI:** Why the sign is never broken before ten fifteen.
-**KENJI:** By the way. She ate all the toast. Every crumb.
-**REN:** …Good.
-**KENJI:** You're smiling.
-**REN:** Go home, Kenji.
-**KENJI:** Going. It's on my way.
-*(alone)*
+**ETHAN (thinks):** Was that a knock? Old buildings make noises. Pipes. Ghosts.
+*(knock back?)*
+**ETHAN (thinks):** If I knock back and it was the pipes, I'm the guy who knocks on pipes.
+*(knock.)*
+**ETHAN (thinks):** I knocked back anyway. Once. Very quietly. Like a coward.
+**ETHAN (thinks):** Four hours until my shift. Six until class. There's zero chance I sleep.
+*(the lemon candy)*
+**ETHAN (thinks):** Don't overthink it. She's just nice to everyone.
+**ETHAN (thinks):** She says sorry to vending machines. She thanked a door once.
+*(he finally eats one)*
+**ETHAN (thinks):** It tastes like this morning. When I said no.
+**ETHAN:** Goodnight, Maya.
 
-#### s7-mina (Tomoshibi, inside, 11:06 PM)
+#### p6-403 (Room 403)
 
-*(his grocery list)*
-**REN (thinks):** Hand warmer. For the booth. Her hands are always cold.
-**REN (thinks):** A small clasp. For an umbrella with character.
-*(the register drawer)*
-*(a yellow note)*
-**REN (thinks):** Thirteen months ago, on the worst night of my life, someone left me this.
-**REN (thinks):** I never saw her face.
-**REN (thinks):** Not yet.
-*(the next night · 10:09 pm)*
-**HANA (thinks):** The next night, someone else walked in at ten oh nine.
-**MINA:** So. You're the cafe man.
-**MINA:** We need to talk about that sign.
-**REN:** It's broken.
-**MINA:** Uh huh. Ten out of ten. For lying.
+*(meanwhile · 403)*
+*(one knock back)*
+*(five blue pens)*
+*(she looks at the wall)*
 
-*Part 7 ends: Episode 2: Whatever's Left*
+#### p6-morning (floor-4 hallway)
+
+*(next morning · 7:45 am)*
+*(a hot coffee)*
+**ETHAN (thinks):** There's a coffee outside my door. And a note.
+*(on door 402)*
+**ETHAN (thinks):** Four-oh-three. Four-oh-three wrote me a note.
+**ETHAN (thinks):** She underlined sometimes. Twice.
+**ETHAN (thinks):** I don't even drink coffee. I am drinking this coffee.
+**ETHAN:** Okay. Maybe overthink it a little.
+
+*Part 6 ends: Episode 2: The Wall*
 

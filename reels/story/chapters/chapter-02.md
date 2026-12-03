@@ -1,21 +1,19 @@
 ---
-title: "Whatever's Left"
+title: The Wall
 number: 2
-pov: hana
+pov: ethan
 locations:
-  - cafe-interior
-  - rainy-street
+  - room-402
+  - room-403
+  - hallway-floor4
+  - lecture-hall
 characters:
-  - hana
-  - ren
-  - mina
-  - kenji
-  - mr-sato
+  - ethan
+  - maya
 mentions: []
 arcs-advanced:
   - season-1-slow-burn
-  - second-cup
-  - mina-and-kenji
+  - burnout
 status: outline
 hook: question
 mode: ""
@@ -24,21 +22,21 @@ time: ""
 word-count: 0
 ---
 
-# Chapter 2: Whatever's Left
+# Chapter 2: The Wall
 
 ## Outline
 
-**Cold-open hook:** Mina walks in at 10:09 instead of Hana and asks Ren one question: 'Why is your sign still on?'
+**What-if hook:** What if the only thing between you and your crush is a wall so thin you can hear her laugh?
 
-Segments (each about 85-95 s, each a standalone 9:16 Short):
+Segments (6, ~95-105 s each, each a standalone 9:16 Short):
 
-1. Cold open: Mina, not Hana, pushes the door at 10:09. Ren freezes with honey toast already on the plate.
-2. Mina interrogates Ren; Kenji takes Ren's side; first Mina-vs-Kenji bicker. Mina's first score: 'Six out of ten. No eye contact.'
-3. Friday: Mr. Sato introduced. Two coffees. Ren brings the second cup without being asked; Hana watches.
-4. Hana arrives late, apologizing. Contrast beat: Ren tells a loud customer 'Closed.' then pulls out Hana's chair.
-5. Tearjerker: Mr. Sato tells Hana why the second cup. Hana mentions her grandmother's porridge, 'like a sunset', nobody makes it anymore.
-6. Dual-POV: after closing, Ren writes 'sweet potato, ginger, plum - sunset?' on the back of an order slip and pins it above the stove.
-7. Hook: Kenji finds the order slip. 'Boss. You can't cook porridge.' Ren: 'Watch me.'
+1. The coffee and the note: Ethan writes back on a sticky note and leaves it on 403 before his shift.
+2. Thin walls: he hears her singing badly; she hears him not singing at all. The knock code begins (one knock = goodnight).
+3. Lecture: she asks for a pen; he has one ready before she asks. Crumb: she smiles at the pen, not at him.
+4. He fixes the coin-eating dryer with a fork; she leaves coins taped to his door 'for the dryer tax'.
+5. Tear beat: 2 AM, he comes home from a shift, sits against the wall, too tired to unlock his phone; through the wall, two knocks.
+6. Silent crumb: Maya awake at 2 AM, waiting until she hears his door, then turning off her light.
+7. Hook: the whole floor goes dark. Power outage.
 
 ---
 

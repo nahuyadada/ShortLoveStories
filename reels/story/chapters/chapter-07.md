@@ -1,20 +1,17 @@
 ---
-title: "Closed at 10:00"
+title: Silence Through the Wall
 number: 7
-pov: hana
+pov: maya
 locations:
-  - cafe-interior
-  - hana-apartment
-  - rainy-street
+  - room-402
+  - room-403
+  - laundry-room
 characters:
-  - hana
-  - ren
-  - kenji
-  - mina
+  - ethan
+  - maya
 mentions: []
 arcs-advanced:
   - season-1-slow-burn
-  - mina-and-kenji
 status: outline
 hook: cliffhanger
 mode: ""
@@ -23,21 +20,21 @@ time: ""
 word-count: 0
 ---
 
-# Chapter 7: Closed at 10:00
+# Chapter 7: Silence Through the Wall
 
 ## Outline
 
-**Cold-open hook:** For the first time in six months, at 10:00, Ren pulls the chain. The sign goes dark.
+**What-if hook:** What if the knocks on your wall suddenly stop, and you are the reason?
 
-Segments (each about 85-95 s, each a standalone 9:16 Short):
+Segments (6, ~95-105 s each, each a standalone 9:16 Short):
 
-1. Cold open: 10:00, Ren pulls the sign chain. Kenji: 'Boss?'
-2. Hana's new night shift: she passes the dark cafe at 6 AM, exhausted.
-3. Both miserable; neither says why. Mina and Kenji form an alliance (a truce).
-4. Contrast: Ren burns toast for the first time ever; snaps at nobody; stands at the window at 10:09.
-5. Tearjerker: Hana plays her grandmother's voicemail for the first time at 6 AM on an empty platform. 'Eat something warm.'
-6. Dual-POV: Ren keeps a bowl of porridge in the fridge every night, labelled with her name, and throws it out every morning.
-7. Hook: Hana walks into the cafe at 6:10 AM. The sign is off. The door is unlocked.
+1. Ethan pulls back to protect himself; he stops knocking. He takes extra shifts.
+2. Maya knocks; no answer. She tries the laundry room at midnight; he is not there.
+3. The POV flips: Maya's thoughts narrate this one episode.
+4. Tear beat: Maya alone in the laundry room on the same bench, with her mug of pens.
+5. She learns he thinks she has a boyfriend (from a text he sends by mistake).
+6. Silent crumb (reversed): Ethan, alone, unwrapping the last lemon candy.
+7. Hook: one sticky note on 402: "Lecture hall. 9 AM. Bring a spare pen."
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 type: promise-registry
-story: open-until-10-15
+story: room-402-403
 ---
 
 # Promises And Payoffs
@@ -9,20 +9,15 @@ story: open-until-10-15
 
 | Promise | Status | Planted | File |
 |---------|--------|---------|------|
-| The anniversary date | planned | chapter-03 | [anniversary-date](anniversary-date.md) |
-| Broken umbrella clasp | planted | chapter-01 | [broken-umbrella](broken-umbrella.md) |
-| Cold hands | planted | chapter-01 | [cold-hands](cold-hands.md) |
-| Don't wait | planned | chapter-06 | [dont-wait](dont-wait.md) |
-| Grandma's lullaby | planted | chapter-01 | [grandmas-lullaby](grandmas-lullaby.md) |
-| Ren's grocery list | planted | chapter-01 | [grocery-list](grocery-list.md) |
-| I'm fine | planted | chapter-01 | [im-fine](im-fine.md) |
-| Left-handed | planted | chapter-01 | [left-handed](left-handed.md) |
-| The note in the register drawer | planted | chapter-01 | [note-in-drawer](note-in-drawer.md) |
-| It's on my way | planted | chapter-01 | [on-my-way](on-my-way.md) |
-| Mrs. Ono's paper cranes | planted | chapter-01 | [paper-cranes](paper-cranes.md) |
-| The second cup | planned | chapter-02 | [second-cup-promise](second-cup-promise.md) |
-| The sign is broken | planted | chapter-01 | [sign-is-broken](sign-is-broken.md) |
-| The soaked shoulder | planted | chapter-01 | [soaked-shoulder](soaked-shoulder.md) |
-| Grandma's sunset porridge | planned | chapter-02 | [sunset-porridge](sunset-porridge.md) |
-| Grandma's unplayed voicemail | planted | chapter-01 | [unplayed-voicemail](unplayed-voicemail.md) |
-| Whatever's left is always honey toast | planted | chapter-01 | [whatevers-left](whatevers-left.md) |
+| He writes in black, buys blue | planned | chapter-01 | [blue-not-black](blue-not-black.md) |
+| Coffee and a sticky note | planned | chapter-01 | [coffee-note](coffee-note.md) |
+| Counting when nervous | planned | chapter-01 | [counting](counting.md) |
+| The coin-eating dryer | planned | chapter-01 | [dryer-coins](dryer-coins.md) |
+| His jacket | planned | chapter-01 | [his-jacket](his-jacket.md) |
+| Lemon candy | planned | chapter-01 | [lemon-candy-promise](lemon-candy-promise.md) |
+| Mom's nine o'clock calls | planned | chapter-01 | [mom-calls](mom-calls.md) |
+| Night shifts and burns | planned | chapter-01 | [night-shifts](night-shifts.md) |
+| The pen mug | planned | chapter-01 | [pen-mug-promise](pen-mug-promise.md) |
+| Do you have a spare pen? | planned | chapter-01 | [spare-pen](spare-pen.md) |
+| Can I tell you something? | planned | chapter-01 | [unfinished-sentence](unfinished-sentence.md) |
+| Wall knocks | planned | chapter-01 | [wall-knocks](wall-knocks.md) |

@@ -1,41 +1,41 @@
 ---
-title: Like a Sunset
+title: Blue Ink
 number: 4
-pov: hana
+pov: ethan
 locations:
-  - cafe-interior
-  - hana-apartment
+  - campus-library
+  - lecture-hall
+  - room-402
 characters:
-  - hana
-  - ren
-  - kenji
-  - mina
+  - ethan
+  - maya
 mentions: []
 arcs-advanced:
   - season-1-slow-burn
+  - burnout
 status: outline
-hook: emotional
+hook: reversal
 mode: ""
 date: ""
 time: ""
 word-count: 0
 ---
 
-# Chapter 4: Like a Sunset
+# Chapter 4: Blue Ink
 
 ## Outline
 
-**Cold-open hook:** Hana says she's fine. It's the anniversary. Ren puts a bowl in front of her that she hasn't seen in fourteen months.
+**What-if hook:** What if you rewrote all your notes, in a color you never use, just for her?
 
-Segments (each about 85-95 s, each a standalone 9:16 Short):
+Segments (6, ~95-105 s each, each a standalone 9:16 Short):
 
-1. Cold open: a bowl slides across the counter; Hana's face; cut away before the bite.
-2. Flashback week: Ren's failed batches #3-#11, Kenji tasting each, scorecard on the fridge.
-3. Hana's day: the anniversary, she tells no one, smiles through her shift. Mina calls; Hana: 'I'm fine.'
-4. 10:09: Ren doesn't ask how she is. He says: 'Sit. It's warm there.'
-5. Key early payoff and tearjerker: one bite of sweet potato and ginger porridge with a plum in the middle. She breaks down crying at the counter. He hands her tissues and stays beside her, saying nothing.
-6. Dual-POV: Ren's inner voice during the eleven failed batches: 'If it's wrong, it's just porridge. If it's right...'
-7. Hook: she asks how he knew. He says 'Whatever's left.' She laughs through tears. Kenji, from the kitchen: 'Eleven tries.'
+1. Exam week; Maya missed lectures (she was crying on the phone with home).
+2. Ethan copies all his notes for her overnight, in blue ink, because he doesn't want her to know they're his.
+3. Library: she recognizes his handwriting. She says nothing; she touches the blue ink.
+4. Contrast: Ethan falls asleep standing in the library elevator.
+5. Tear beat: a text from Dana: "Ethan collapsed at work. He's at the campus clinic."
+6. Silent crumb: Maya runs, still holding his notes.
+7. Hook: Maya at the clinic door, out of breath.
 
 ---
 
