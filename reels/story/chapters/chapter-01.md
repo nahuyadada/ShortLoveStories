@@ -22,7 +22,7 @@ hook: cliffhanger
 mode: ""
 date: ""
 time: night
-word-count: 1698
+word-count: 1964
 ---
 
 # Chapter 1: Open Until 10:15
@@ -58,6 +58,8 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 **HANA (thinks):** Ten hours. Fourteen residents. One lunch, eaten standing up. *(shift ended 10:05)*
 **HANA (thinks):** Every night I tell myself, go straight home, Hana.
 **HANA (thinks):** Every night, I do not go straight home.
+**HANA (thinks):** Six months ago, I walked in at ten oh seven by mistake. The sign was on. *(six months ago)*
+**HANA (thinks):** It has been on ever since.
 
 #### s1-wait (Tomoshibi, inside, 10:13 PM)
 
@@ -83,6 +85,10 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 **HANA (thinks):** Kenji says the sign is broken. It's been broken for six months. *(broken since june)*
 **REN:** Sit. It's warm there.
 **HANA (thinks):** My booth. Under the clock. Nobody else ever sits there. *(her booth)*
+**KENJI:** Long shift, Hana?
+**HANA:** Fourteen residents. One of them proposed to me again.
+**HANA:** Mr. Tanaka. He's ninety. He's very persistent.
+*(he wipes harder)*
 **KENJI:** Six months, Boss. When are you going to tell her?
 **REN:** Tell her what.
 **HANA:** Tell me what?
@@ -109,6 +115,8 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 **KENJI:** That's half a block of butter.
 **REN:** The butter was left.
 **KENJI:** I bought that butter this morning.
+**REN:** Then it was left this morning.
+**KENJI:** That's not how left works.
 
 #### s2-closed (Tomoshibi, inside, 10:16 PM)
 
@@ -163,10 +171,15 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 **REN:** It was left.
 **HANA:** Everything here is just left, huh.
 **HANA (thinks):** He turned the handle to my left hand. I'm left-handed. I never told him that. *(handle on her left)*
+**REN:** Drink it while it's hot.
+**HANA:** Yes, Chef.
+**REN:** Don't call me that.
+**KENJI:** Yes, Chef.
 **REN:** How was work.
 **HANA:** Good! Busy. Fine. I'm fine. Totally fine.
 **HANA (thinks):** That's three fines. Even I heard it. *(fine ×3)*
 **REN:** Hm.
+**HANA (thinks):** Ren has eleven kinds of hm. That one meant, I do not believe you. *(hm #7)*
 
 #### s3-call (Tomoshibi, inside, 10:21 PM)
 
@@ -178,6 +191,10 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 **HANA (thinks):** Mina is my best friend. She rates everyone. Out loud. *(mina. best friend.)*
 **KENJI:** Rate me! I work here too!
 **MINA (on the phone):** Who is that? Four out of ten. Too loud.
+**KENJI:** Four?
+**MINA (on the phone):** Three. Stop talking.
+**KENJI:** Boss. I don't like her.
+**REN:** She's right, though.
 **MINA (on the phone):** Babe. Did you eat? Did you tell him about today?
 *(she hangs up)*
 **HANA:** Ha. Signal. Bad signal.
@@ -198,6 +215,9 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 **KENJI:** That umbrella has been broken since summer.
 **HANA:** It has character.
 **REN:** It has a hair tie.
+**HANA:** A cute hair tie.
+**REN:** …Very cute.
+**KENJI:** Boss?
 **HANA (thinks):** The clasp broke in July. A hair tie holds it shut. Most of the time. *(broken clasp)*
 **HANA (thinks):** Which meant my hair came down.
 *(he looks away)*
@@ -211,6 +231,9 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 **REN:** No.
 **KENJI:** You're holding a tiny screwdriver.
 **REN:** It's a fork.
+**HANA:** Ren? Is my umbrella okay?
+**REN:** It's resting.
+**KENJI:** He's operating on it.
 
 #### s4-hum (Tomoshibi, inside, 10:26 PM)
 
@@ -221,6 +244,9 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 *(he turns the music down)*
 **KENJI:** You hate silence.
 **REN:** It's not silent.
+*(he hums along)*
+**KENJI:** Boss. Are you humming too?
+**REN:** No.
 *(a lid on her toast)*
 **KENJI:** Did you just put a lid on her toast? To keep it warm?
 **REN:** It's cold out.
@@ -263,6 +289,11 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 *(she eats. she cries.)*
 **HANA:** This is really good toast.
 **REN:** I know.
+**HANA:** Why are you being so nice to me tonight?
+**REN:** I'm always nice.
+**KENJI:** He told a customer to leave. Twice.
+**REN:** She was rude.
+**HANA (thinks):** I laughed. With toast in my mouth. And tears on my face. It was not cute.
 **HANA (thinks):** He didn't say it would be okay. He didn't say anything. He just stayed.
 *(kenji dims the lights)*
 *(10:31 pm)*
@@ -288,6 +319,8 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 **REN (thinks):** Six minutes to the station. I walk slow. *(ren's side)*
 **REN (thinks):** Tilt the umbrella. Her side. She won't notice.
 *(his shoulder: soaked)*
+**HANA:** You're walking really slow.
+**REN:** Puddles.
 **HANA:** Ren? Can I ask you something? Why is the sign always on?
 **REN:** Broken.
 **HANA:** For six months?
@@ -306,6 +339,9 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 **HANA:** Ren. Your shoulder. You're soaked.
 **REN:** It's on my way.
 **HANA:** That doesn't even make sense.
+**HANA:** You know, nobody's ever walked me anywhere.
+**REN:** …Now someone has.
+**REN (thinks):** That came out cooler than I meant.
 *(she dries his shoulder)*
 **REN (thinks):** She touched my shoulder. I forgot every word I know.
 **HANA (thinks):** He was smiling. Just a little. I have never seen Ren smile.
@@ -332,6 +368,11 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 **KENJI:** Six months, Boss. Just tell her.
 **REN:** Tell her what.
 **KENJI:** Why the sign is never broken before ten fifteen.
+**KENJI:** By the way. She ate all the toast. Every crumb.
+**REN:** …Good.
+**KENJI:** You're smiling.
+**REN:** Go home, Kenji.
+**KENJI:** Going. It's on my way.
 *(alone)*
 
 #### s7-mina (Tomoshibi, inside, 11:06 PM)
@@ -348,6 +389,8 @@ Staged as `reels/episodes/001-open-until-1015/episode.mjs`: one 16:9 master (~10
 **HANA (thinks):** The next night, someone else walked in at ten oh nine.
 **MINA:** So. You're the cafe man.
 **MINA:** We need to talk about that sign.
+**REN:** It's broken.
+**MINA:** Uh huh. Ten out of ten. For lying.
 
 *Part 7 ends: Episode 2: Whatever's Left*
 

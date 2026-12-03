@@ -90,6 +90,35 @@ def envelope(a, sr):
 manifest_path = os.path.join(out_dir, "manifest.json")
 manifest = json.load(open(manifest_path)) if os.path.exists(manifest_path) else {}
 
+# Script edits shift line ids (scene-index). A line whose id now holds different text is regenerated,
+# unless the same speaker already said the same text under another id: then that audio is reused.
+import shutil
+old_manifest = dict(manifest)
+said = {}
+for k, m in old_manifest.items():
+    if os.path.exists(f"{out_dir}/{m['file']}"):
+        said.setdefault((m.get("speaker"), m.get("text")), k)
+reuse_dir = os.path.join(out_dir, "_reuse")
+plan = {}
+for line in data["lines"]:
+    lid, m = line["id"], old_manifest.get(line["id"])
+    if m and m.get("text") == line["text"]:
+        continue
+    src = said.get((line["speaker"], line["text"]))
+    if src:
+        os.makedirs(reuse_dir, exist_ok=True)
+        if not os.path.exists(f"{reuse_dir}/{src}.wav"):
+            shutil.copyfile(f"{out_dir}/{old_manifest[src]['file']}", f"{reuse_dir}/{src}.wav")
+        plan[lid] = src
+    manifest.pop(lid, None)
+for lid, src in plan.items():
+    shutil.copyfile(f"{reuse_dir}/{src}.wav", f"{out_dir}/{lid}.wav")
+    manifest[lid] = {**old_manifest[src], "file": f"{lid}.wav"}
+    print(f"{lid}: reused audio of {src}", flush=True)
+if plan:
+    shutil.rmtree(reuse_dir, ignore_errors=True)
+json.dump(manifest, open(manifest_path, "w"), indent=1)
+
 for line in data["lines"]:
     lid, text, voice = line["id"], line["text"], line["voice"]
     if only and lid not in only:
