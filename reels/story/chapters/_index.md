@@ -9,7 +9,7 @@ story: open-until-10-15
 
 | # | Title | POV | Status | Word Count | File |
 |---|-------|-----|--------|------------|------|
-| 1 | Open Until 10:15 | hana | final | 1964 | [chapter-01](chapter-01.md) |
+| 1 | Open Until 10:15 | hana | final | 2128 | [chapter-01](chapter-01.md) |
 | 2 | Whatever's Left | hana | outline | 0 | [chapter-02](chapter-02.md) |
 | 3 | Cold Hands | hana | outline | 0 | [chapter-03](chapter-03.md) |
 | 4 | Like a Sunset | hana | outline | 0 | [chapter-04](chapter-04.md) |
@@ -20,4 +20,4 @@ story: open-until-10-15
 | 9 | The Note | hana | outline | 0 | [chapter-09](chapter-09.md) |
 | 10 | Ten Fifteen | hana | outline | 0 | [chapter-10](chapter-10.md) |
 
-## Total Word Count: 1964
+## Total Word Count: 2128

@@ -22,7 +22,7 @@ hook: cliffhanger
 mode: ""
 date: ""
 time: night
-word-count: 1964
+word-count: 2128
 ---
 
 # Chapter 1: Open Until 10:15
