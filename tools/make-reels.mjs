@@ -103,5 +103,6 @@ for (const t of targets) {
     console.log(line); summary.push(line);
   } catch { summary.push(`${name(t)}: rendered (loudness check unavailable)`); }
 }
+run(node, [join(ROOT, 'tools/reels-post-kit.mjs'), EP]);
 log(`done: ${join(EP, 'out')}`);
 for (const l of summary) console.log('  ' + l);

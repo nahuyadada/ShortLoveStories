@@ -1,6 +1,6 @@
 ---
 title: "It's on my way"
-status: planned
+status: planted
 planted: chapter-01
 payoff: chapter-10
 arcs: []

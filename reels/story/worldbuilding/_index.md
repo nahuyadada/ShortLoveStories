@@ -37,4 +37,4 @@ story: open-until-10-15
 | Black Umbrella | Object | active | [black-umbrella](artifacts/black-umbrella.md) |
 | The Open Sign | Object | active | [open-sign](artifacts/open-sign.md) |
 | Pink Umbrella | Object | active | [pink-umbrella](artifacts/pink-umbrella.md) |
-| The Note | Object | active | [the-note](artifacts/the-note.md) |
+| The Note | Object | hidden | [the-note](artifacts/the-note.md) |

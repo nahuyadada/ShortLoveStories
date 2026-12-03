@@ -1,6 +1,6 @@
 ---
 title: The note in the register drawer
-status: planned
+status: planted
 planted: chapter-01
 payoff: chapter-09
 arcs: []

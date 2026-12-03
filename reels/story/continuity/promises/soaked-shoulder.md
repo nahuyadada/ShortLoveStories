@@ -1,6 +1,6 @@
 ---
 title: The soaked shoulder
-status: planned
+status: planted
 planted: chapter-01
 payoff: chapter-03
 arcs: []

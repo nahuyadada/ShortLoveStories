@@ -1,6 +1,6 @@
 ---
 title: Cold hands
-status: planned
+status: planted
 planted: chapter-01
 payoff: chapter-03
 arcs: []

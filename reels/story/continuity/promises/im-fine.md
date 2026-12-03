@@ -1,6 +1,6 @@
 ---
 title: "I'm fine"
-status: planned
+status: planted
 planted: chapter-01
 payoff: chapter-10
 arcs: []

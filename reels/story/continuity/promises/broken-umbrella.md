@@ -1,6 +1,6 @@
 ---
 title: Broken umbrella clasp
-status: planned
+status: planted
 planted: chapter-01
 payoff: chapter-05
 arcs: []

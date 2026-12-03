@@ -1,6 +1,6 @@
 ---
 title: "Grandma's unplayed voicemail"
-status: planned
+status: planted
 planted: chapter-01
 payoff: chapter-07
 arcs: []

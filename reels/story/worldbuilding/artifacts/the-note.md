@@ -1,7 +1,7 @@
 ---
 name: The Note
 type: object
-status: active
+status: hidden
 owner: ren
 location: cafe-interior
 tags:

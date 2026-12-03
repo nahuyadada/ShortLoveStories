@@ -47,10 +47,18 @@ def load16k(path):
     return np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype(np.float32)
 
 
+SAME_SOUND = {"coco": "cocoa"}  # Whisper's spelling of a word said correctly
+
+
 def norm(s):
-    s = s.lower().replace("…", " ").replace("-", " ")
-    words = re.findall(r"[a-z0-9']+", s)
-    return numberize(words)
+    s = s.lower().replace("…", " ").replace("-", " ").replace("’", "'")
+    words = [w.replace("'", "") for w in re.findall(r"[a-z0-9']+", s)]  # "sign's" and "signs" sound the same
+    out = []
+    for w in numberize([SAME_SOUND.get(w, w) for w in words]):
+        # clock times: Whisper writes "ten thirty-one" as "1031" or "10:31"; split them like the script's words
+        m = re.fullmatch(r"(1[0-2]|[1-9])([0-5][0-9])", w)
+        out += [m.group(1), str(int(m.group(2)))] if m else [w]
+    return out
 
 
 def align_words(text, heard, dur):

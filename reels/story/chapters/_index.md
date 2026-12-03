@@ -9,7 +9,7 @@ story: open-until-10-15
 
 | # | Title | POV | Status | Word Count | File |
 |---|-------|-----|--------|------------|------|
-| 1 | Open Until 10:15 | hana | draft | 1698 | [chapter-01](chapter-01.md) |
+| 1 | Open Until 10:15 | hana | final | 1698 | [chapter-01](chapter-01.md) |
 | 2 | Whatever's Left | hana | outline | 0 | [chapter-02](chapter-02.md) |
 | 3 | Cold Hands | hana | outline | 0 | [chapter-03](chapter-03.md) |
 | 4 | Like a Sunset | hana | outline | 0 | [chapter-04](chapter-04.md) |

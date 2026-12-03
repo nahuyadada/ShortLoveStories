@@ -17,7 +17,7 @@ arcs-advanced:
   - season-1-slow-burn
   - the-note-arc
   - mina-and-kenji
-status: draft
+status: final
 hook: cliffhanger
 mode: ""
 date: ""

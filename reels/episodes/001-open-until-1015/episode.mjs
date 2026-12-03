@@ -13,6 +13,7 @@ export default {
   number: 1,
   title: 'Open Until 10:15',
   chapter: 'chapter-01',
+  logline: 'A cafe that closes at ten keeps its OPEN sign lit until 10:15. Every night. The owner says it is broken. It is not broken.',
   overlays: {
     note: { hidden: true },
     voicemail: { from: 'Grandma', count: 1, time: '10:29' },
