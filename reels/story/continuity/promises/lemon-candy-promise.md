@@ -1,6 +1,6 @@
 ---
 title: Lemon candy
-status: planned
+status: planted
 planted: chapter-01
 payoff: chapter-05
 arcs: []
@@ -12,12 +12,12 @@ characters:
 
 ## Setup
 
-What is promised to the reader.
+Ep 1: he says no to her lemon candy, then she presses one into his palm in the laundry room.
 
 ## Payoff
 
-How the story should answer the setup.
+Ep 5: lemon candy by his bed when he is sick.
 
 ## Tracking Notes
 
-Keep planted and payoff chapters current.
+Status follows the post-episode continuity sync.

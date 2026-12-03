@@ -41,6 +41,6 @@ story: room-402-403
 |------|------|--------|------|
 | Blue Pens | Object | active | [blue-pens](artifacts/blue-pens.md) |
 | Lemon Candy | Object | active | [lemon-candy](artifacts/lemon-candy.md) |
-| The Pen Mug | Object | active | [pen-mug](artifacts/pen-mug.md) |
+| The Pen Mug | Object | hidden | [pen-mug](artifacts/pen-mug.md) |
 | Sticky Notes | Object | active | [sticky-notes](artifacts/sticky-notes.md) |
 | Zip-Up Jacket | Object | active | [zip-up-jacket](artifacts/zip-up-jacket.md) |

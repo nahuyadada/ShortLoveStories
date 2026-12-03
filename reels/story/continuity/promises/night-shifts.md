@@ -1,6 +1,6 @@
 ---
 title: Night shifts and burns
-status: planned
+status: planted
 planted: chapter-01
 payoff: chapter-04
 arcs: []
@@ -12,12 +12,12 @@ characters:
 
 ## Setup
 
-What is promised to the reader.
+Ep 1: ramen-place dish shifts until 1-2 AM; plasters and a burn.
 
 ## Payoff
 
-How the story should answer the setup.
+Ep 4: he collapses at work.
 
 ## Tracking Notes
 
-Keep planted and payoff chapters current.
+Status follows the post-episode continuity sync.

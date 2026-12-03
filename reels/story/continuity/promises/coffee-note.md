@@ -1,6 +1,6 @@
 ---
 title: Coffee and a sticky note
-status: planned
+status: planted
 planted: chapter-01
 payoff: chapter-02
 arcs: []
@@ -12,12 +12,12 @@ characters:
 
 ## Setup
 
-What is promised to the reader.
+Ep 1: a coffee and "For the shift. Sleep sometimes. -403" at Door 402.
 
 ## Payoff
 
-How the story should answer the setup.
+Ep 2: he writes back.
 
 ## Tracking Notes
 
-Keep planted and payoff chapters current.
+Status follows the post-episode continuity sync.

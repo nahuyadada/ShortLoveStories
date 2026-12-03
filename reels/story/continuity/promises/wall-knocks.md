@@ -1,6 +1,6 @@
 ---
 title: Wall knocks
-status: planned
+status: planted
 planted: chapter-01
 payoff: chapter-07
 arcs: []
@@ -12,12 +12,12 @@ characters:
 
 ## Setup
 
-What is promised to the reader.
+Ep 1: two knocks from 403; he knocks back once.
 
 ## Payoff
 
-How the story should answer the setup.
+Ep 7: the knocks stop; Ep 8: a knock, then a door opening instead.
 
 ## Tracking Notes
 
-Keep planted and payoff chapters current.
+Status follows the post-episode continuity sync.

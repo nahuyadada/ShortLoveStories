@@ -1,6 +1,6 @@
 ---
 title: His jacket
-status: planned
+status: planted
 planted: chapter-01
 payoff: chapter-06
 arcs: []
@@ -12,12 +12,12 @@ characters:
 
 ## Setup
 
-What is promised to the reader.
+Ep 1: his jacket over her lap; she returns it at her door.
 
 ## Payoff
 
-How the story should answer the setup.
+Ep 6: she wears it on the rooftop.
 
 ## Tracking Notes
 
-Keep planted and payoff chapters current.
+Status follows the post-episode continuity sync.

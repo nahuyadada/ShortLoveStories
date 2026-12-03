@@ -1,6 +1,6 @@
 ---
 title: The coin-eating dryer
-status: planned
+status: planted
 planted: chapter-01
 payoff: chapter-02
 arcs: []
@@ -12,12 +12,12 @@ characters:
 
 ## Setup
 
-What is promised to the reader.
+Ep 1: the dryer eats her coins; "Hit it on the left side."
 
 ## Payoff
 
-How the story should answer the setup.
+Ep 2: he fixes it; she tapes coins to his door.
 
 ## Tracking Notes
 
-Keep planted and payoff chapters current.
+Status follows the post-episode continuity sync.

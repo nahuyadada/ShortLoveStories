@@ -1,6 +1,6 @@
 ---
 title: He writes in black, buys blue
-status: planned
+status: planted
 planted: chapter-01
 payoff: chapter-05
 arcs: []
@@ -12,12 +12,12 @@ characters:
 
 ## Setup
 
-What is promised to the reader.
+Ep 1: Ethan only writes in black but buys blue pens for her. Ep 1, Part 5: she says 'You don't even write in blue.'
 
 ## Payoff
 
-How the story should answer the setup.
+Ep 5: she finds ten-pack receipts for blue pens, every month.
 
 ## Tracking Notes
 
-Keep planted and payoff chapters current.
+Status follows the post-episode continuity sync.

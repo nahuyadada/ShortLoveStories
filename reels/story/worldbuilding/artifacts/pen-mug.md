@@ -1,7 +1,7 @@
 ---
 name: The Pen Mug
 type: object
-status: active
+status: hidden
 owner: maya
 location: room-403
 tags: []

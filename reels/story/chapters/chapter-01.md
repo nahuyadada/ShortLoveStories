@@ -19,7 +19,7 @@ arcs-advanced:
   - season-1-slow-burn
   - burnout
   - homesick
-status: draft
+status: final
 hook: cliffhanger
 mode: ""
 date: ""

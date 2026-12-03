@@ -9,7 +9,7 @@ story: room-402-403
 
 | # | Title | POV | Status | Word Count | File |
 |---|-------|-----|--------|------------|------|
-| 1 | Room 402 and 403 | ethan | draft | 2063 | [chapter-01](chapter-01.md) |
+| 1 | Room 402 and 403 | ethan | final | 2063 | [chapter-01](chapter-01.md) |
 | 2 | The Wall | ethan | outline | 0 | [chapter-02](chapter-02.md) |
 | 3 | Power Outage | ethan | outline | 0 | [chapter-03](chapter-03.md) |
 | 4 | Blue Ink | ethan | outline | 0 | [chapter-04](chapter-04.md) |

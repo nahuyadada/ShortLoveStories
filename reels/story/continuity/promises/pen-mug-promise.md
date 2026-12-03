@@ -1,6 +1,6 @@
 ---
 title: The pen mug
-status: planned
+status: planted
 planted: chapter-01
 payoff: chapter-08
 arcs: []
@@ -12,12 +12,12 @@ characters:
 
 ## Setup
 
-What is promised to the reader.
+Ep 1 silent crumb: five blue pens in a mug on her desk.
 
 ## Payoff
 
-How the story should answer the setup.
+Ep 8: she puts the mug on his desk. "I never forgot a pen."
 
 ## Tracking Notes
 
-Keep planted and payoff chapters current.
+Status follows the post-episode continuity sync.

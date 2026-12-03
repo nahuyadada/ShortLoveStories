@@ -1,6 +1,6 @@
 ---
 title: Do you have a spare pen?
-status: planned
+status: planted
 planted: chapter-01
 payoff: chapter-08
 arcs: []
@@ -12,12 +12,12 @@ characters:
 
 ## Setup
 
-What is promised to the reader.
+Ep 1: "Do you have a spare pen?" Every Tuesday and Thursday. He always has one, blue.
 
 ## Payoff
 
-How the story should answer the setup.
+Ep 8: she asks one last time, and means something else.
 
 ## Tracking Notes
 
-Keep planted and payoff chapters current.
+Status follows the post-episode continuity sync.
