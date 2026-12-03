@@ -2,7 +2,7 @@
 
 Nothing here is posted automatically. Paste each block as is; keep the credit lines.
 
-## YouTube: full episode (16:9) (9:05)
+## YouTube: full episode (16:9) (9:06)
 
 File: `out/ep001-full-16x9.mp4`
 
@@ -18,12 +18,12 @@ Room 402 & 403 | Ep. 1: Room 402 and 403 (Animated Romance)
 He has liked her all semester and said about a hundred words to her, all about pens. Then a pipe bursts, and the dorm moves him into the room next door.
 
 Chapters
-0:03 The Pen
-1:39 Trying to Act Normal
-3:09 The Midnight Laundry Room
-4:38 The Quiet Crack
-6:10 Between 402 and 403
-7:39 Behind Door 403
+0:04 The Pen
+1:40 Trying to Act Normal
+3:10 The Midnight Laundry Room
+4:39 The Quiet Crack
+6:11 Between 402 and 403
+7:40 Behind Door 403
 
 New episode every week. Follow for Episode 2.
 
@@ -43,7 +43,7 @@ New episode every week. Follow for Episode 2.
 
 Post in order. On TikTok: turn on "AI-generated content", don't add a sound.
 
-### Part 1: The Pen (1:41)
+### Part 1: The Pen (1:42)
 
 File: `out/ep001-part01-9x16.mp4`
 
@@ -66,7 +66,7 @@ Part 2 is on my page.
 "Rain Ambience" by alex36917 (freesound.org/s/524605) · Licensed under Creative Commons: By Attribution 4.0 · http://creativecommons.org/licenses/by/4.0/
 ```
 
-### Part 2: Trying to Act Normal (1:35)
+### Part 2: Trying to Act Normal (1:36)
 
 File: `out/ep001-part02-9x16.mp4`
 
@@ -89,7 +89,7 @@ Part 3 is on my page. Watch Part 1 first.
 "Rain Ambience" by alex36917 (freesound.org/s/524605) · Licensed under Creative Commons: By Attribution 4.0 · http://creativecommons.org/licenses/by/4.0/
 ```
 
-### Part 3: The Midnight Laundry Room (1:34)
+### Part 3: The Midnight Laundry Room (1:35)
 
 File: `out/ep001-part03-9x16.mp4`
 
@@ -112,7 +112,7 @@ Part 4 is on my page. Watch Part 1 first.
 "Rain Ambience" by alex36917 (freesound.org/s/524605) · Licensed under Creative Commons: By Attribution 4.0 · http://creativecommons.org/licenses/by/4.0/
 ```
 
-### Part 4: The Quiet Crack (1:37)
+### Part 4: The Quiet Crack (1:38)
 
 File: `out/ep001-part04-9x16.mp4`
 
@@ -135,7 +135,7 @@ Part 5 is on my page. Watch Part 1 first.
 "Rain Ambience" by alex36917 (freesound.org/s/524605) · Licensed under Creative Commons: By Attribution 4.0 · http://creativecommons.org/licenses/by/4.0/
 ```
 
-### Part 5: Between 402 and 403 (1:34)
+### Part 5: Between 402 and 403 (1:36)
 
 File: `out/ep001-part05-9x16.mp4`
 
@@ -157,7 +157,7 @@ Part 6 is on my page. Watch Part 1 first.
 "Heartwarming" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 License · http://creativecommons.org/licenses/by/4.0/
 ```
 
-### Part 6: Behind Door 403 (1:31)
+### Part 6: Behind Door 403 (1:32)
 
 File: `out/ep001-part06-9x16.mp4`
 
