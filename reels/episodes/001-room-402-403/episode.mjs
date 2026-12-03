@@ -381,8 +381,8 @@ export default {
       beats: [
         H(1.4, { shot: 'both', label: 'NEXT MORNING · 7:45 AM', sfx: { name: 'real/keys', volume: 0.5 } }),
         H(1.2, { shot: 'd402', cut: true, door: { '402': { open: 1, dur: 0.4 } }, show: ['ethan'], move: { ethan: { x: -1.5, z: -1.25, dur: 0.6 } }, sfx: { name: 'real/door_open', volume: 0.6 }, face: { ethan: 'deadpan' } }),
-        H(1.4, { shot: 'gift', cut: true, label: 'A HOT COFFEE' }),
-        { say: 'narrator', text: "There's a coffee outside my door. And a note.", shot: 'close:ethan', cut: true, face: { ethan: 'stunned' } },
+        H(1.4, { shot: 'gift', cut: true, hide: ['ethan'], label: 'A HOT COFFEE' }),
+        { say: 'narrator', text: "There's a coffee outside my door. And a note.", shot: 'close:ethan', cut: true, show: ['ethan'], face: { ethan: 'stunned' } },
         H(2.8, { shot: 'd402', overlay: 'note', label: 'ON DOOR 402' }),
         { say: 'narrator', text: 'Four-oh-three. Four-oh-three wrote me a note.', shot: 'close:ethan', cut: true, face: { ethan: 'smitten' } },
         { say: 'narrator', text: 'She underlined sometimes. Twice.', shot: 'close:ethan', face: { ethan: 'tender' } },
